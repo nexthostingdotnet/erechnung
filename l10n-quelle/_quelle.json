@@ -1,0 +1,5034 @@
+{
+	"_hinweis": "Erzeugt von node ops/l10n.mjs sammeln – nicht von Hand ändern. Übersetzt wird in <sprache>.json.",
+	"texte": {
+		"_%n document_::_%n documents_": {
+			"plural": true,
+			"fundstellen": [
+				"src/verwaltung/AblagenAbschnitt.vue:27"
+			]
+		},
+		"_%n invoice marked as paid_::_%n invoices marked as paid_": {
+			"plural": true,
+			"fundstellen": [
+				"src/App.vue:469"
+			]
+		},
+		"_%n mail was skipped because processing it stopped twice. It is still in the mailbox._::_%n mails were skipped because processing them stopped twice. They are still in the mailbox._": {
+			"plural": true,
+			"fundstellen": [
+				"src/verwaltung/Postfaecher.vue:35"
+			]
+		},
+		"_%n new document collected._::_%n new documents collected._": {
+			"plural": true,
+			"fundstellen": [
+				"src/verwaltung/Postfaecher.vue:158"
+			]
+		},
+		"_%n new invoice in the inbox_::_%n new invoices in the inbox_": {
+			"plural": true,
+			"fundstellen": [
+				"lib/Notification/Notifier.php:63"
+			]
+		},
+		"_%n selected_::_%n selected_": {
+			"plural": true,
+			"fundstellen": [
+				"src/App.vue:116"
+			]
+		},
+		"_Keep %n year_::_Keep %n years_": {
+			"plural": true,
+			"fundstellen": [
+				"src/verwaltung/AblagenAbschnitt.vue:126"
+			]
+		},
+		"_Mark %n invoice as paid_::_Mark %n invoices as paid_": {
+			"plural": true,
+			"fundstellen": [
+				"src/seiten/BezahltDialog.vue:9"
+			]
+		},
+		"_Quick check: %n issue_::_Quick check: %n issues_": {
+			"plural": true,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:249"
+			]
+		},
+		"_You selected %n invoice. The export contains all invoices that match the filters above._::_You selected %n invoices. The export contains all invoices that match the filters above._": {
+			"plural": true,
+			"fundstellen": [
+				"src/seiten/ExportDialog.vue:78"
+			]
+		},
+		"…": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/l10n.ts:6"
+			]
+		},
+		"{name}, version {version}": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Pruefbericht.vue:110"
+			]
+		},
+		"{nummer} of {datum}": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:273"
+			]
+		},
+		"{von} to {bis}": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:264"
+			]
+		},
+		"A lock on an invoice file was lifted before the end of the retention period": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Notification/Notifier.php:69"
+			]
+		},
+		"A mail was skipped because processing it stopped twice. You can try it again at the mailbox.": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Notification/Notifier.php:67"
+			]
+		},
+		"A selected person is in a group with group administrators. They could set a new password for this person and sign in as them, so this person cannot get a role. Please remove the group administrators or choose someone else.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:130"
+			]
+		},
+		"A selected user or group no longer exists.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:132"
+			]
+		},
+		"A VAT amount should be {soll}, but the invoice states {ist}.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:120"
+			]
+		},
+		"Account name": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:194"
+			]
+		},
+		"Accounting": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:61"
+			]
+		},
+		"Actions": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/SperrenAbschnitt.vue:54"
+			]
+		},
+		"Add": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:132"
+			]
+		},
+		"Add mailbox": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PostfachDialog.vue:9",
+				"src/verwaltung/Postfaecher.vue:66"
+			]
+		},
+		"Address": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Partei.vue:17",
+				"src/ansicht/RechnungsInhalt.vue:34"
+			]
+		},
+		"After collecting": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PostfachDialog.vue:65"
+			]
+		},
+		"After lifting, the file can be changed or deleted again. Lifting a lock before the end of the retention period can violate legal obligations.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/SperrenAbschnitt.vue:94"
+			]
+		},
+		"Agreed by {user} on {date}": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:13"
+			]
+		},
+		"All documents": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:267",
+				"src/seiten/filter.ts:23"
+			]
+		},
+		"All inboxes": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:14"
+			]
+		},
+		"Allowance": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:78"
+			]
+		},
+		"Allowances": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:139"
+			]
+		},
+		"Allowances and charges": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:75"
+			]
+		},
+		"Also save the whole mail (.eml) next to the invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PostfachDialog.vue:85"
+			]
+		},
+		"Amount due": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:46",
+				"src/ansicht/RechnungsInhalt.vue:159"
+			]
+		},
+		"An administrator has to give you a role in an inbox. You can still open e-invoices from the Files app.": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:63"
+			]
+		},
+		"An amount cannot be read: {ist}": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:115"
+			]
+		},
+		"An inbox is a pair of folders: new invoices arrive in the inbox folder, checked invoices are filed in the archive folder. People get roles per inbox.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblagenAbschnitt.vue:9"
+			]
+		},
+		"Approve": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/aktionen.ts:26"
+			]
+		},
+		"Approved": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:48",
+				"src/dienste/texte.ts:134",
+				"src/seiten/BelegAnsicht.vue:67",
+				"src/seiten/filter.ts:26"
+			]
+		},
+		"Approver": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:60"
+			]
+		},
+		"Approves checked invoices.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:70"
+			]
+		},
+		"Approving, paying and handling duplicates in the inbox need Plus. Everything stays readable.": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/BelegAnsicht.vue:124"
+			]
+		},
+		"Archive folder": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:57",
+				"src/verwaltung/AblageAssistent.vue:68",
+				"src/verwaltung/AblagenAbschnitt.vue:34"
+			]
+		},
+		"Attachment {nr}": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:213",
+				"src/ansicht/RechnungsInhalt.vue:215"
+			]
+		},
+		"Attachments": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:209"
+			]
+		},
+		"automatic check": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblagenAbschnitt.vue:128"
+			]
+		},
+		"Back": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:149"
+			]
+		},
+		"Back to the list": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/BelegAnsicht.vue:17"
+			]
+		},
+		"bag": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:193"
+			]
+		},
+		"Bank card": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:83"
+			]
+		},
+		"BIC": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:195"
+			]
+		},
+		"bottle": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:192"
+			]
+		},
+		"box": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:187"
+			]
+		},
+		"bundle": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:200"
+			]
+		},
+		"Business process": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:58"
+			]
+		},
+		"Business rules": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Pruefbericht.vue:125"
+			]
+		},
+		"Buyer": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:15"
+			]
+		},
+		"Buyer reference (Leitweg-ID)": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:44"
+			]
+		},
+		"Buyer's item number: {nr}": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Positionen.vue:46"
+			]
+		},
+		"byte": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:181"
+			]
+		},
+		"cac:AddressLine/cbc:Line": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:245"
+			]
+		},
+		"cac:Attachment/cac:ExternalReference/cbc:URI": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:177"
+			]
+		},
+		"cac:BillingReference/cac:InvoiceDocumentReference/cbc:ID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:37"
+			]
+		},
+		"cac:CardAccount/cbc:PrimaryAccountNumberID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:83"
+			]
+		},
+		"cac:Contact/cbc:ElectronicMail": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:233"
+			]
+		},
+		"cac:Contact/cbc:Name": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:231"
+			]
+		},
+		"cac:Contact/cbc:Telephone": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:232"
+			]
+		},
+		"cac:ContractDocumentReference/cbc:ID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:35"
+			]
+		},
+		"cac:Country/cbc:IdentificationCode": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:249"
+			]
+		},
+		"cac:DeliveryLocation/cbc:ID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:72"
+			]
+		},
+		"cac:DeliveryParty/cac:PartyName/cbc:Name": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:71"
+			]
+		},
+		"cac:FinancialInstitutionBranch/cbc:ID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:91"
+			]
+		},
+		"cac:Item/cac:BuyersItemIdentification/cbc:ID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:162"
+			]
+		},
+		"cac:Item/cac:ClassifiedTaxCategory/cbc:ID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:163"
+			]
+		},
+		"cac:Item/cac:ClassifiedTaxCategory/cbc:Percent": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:164"
+			]
+		},
+		"cac:Item/cac:SellersItemIdentification/cbc:ID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:161"
+			]
+		},
+		"cac:Item/cbc:Description": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:160"
+			]
+		},
+		"cac:Item/cbc:Name": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:159"
+			]
+		},
+		"cac:OrderLineReference/cbc:LineID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:167"
+			]
+		},
+		"cac:OrderReference/cbc:ID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:33"
+			]
+		},
+		"cac:OrderReference/cbc:SalesOrderID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:34"
+			]
+		},
+		"cac:PartyIdentification/cbc:ID[@schemeID=\"SEPA\"]": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:54"
+			]
+		},
+		"cac:PartyIdentification/cbc:ID[not(@schemeID=\"SEPA\")]": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:224"
+			]
+		},
+		"cac:PartyLegalEntity/cbc:CompanyID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:225"
+			]
+		},
+		"cac:PartyLegalEntity/cbc:RegistrationName": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:220"
+			]
+		},
+		"cac:PartyName/cbc:Name": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:220",
+				"lib/Leser/UblLeser.php:223"
+			]
+		},
+		"cac:PaymentMandate/cac:PayerFinancialAccount/cbc:ID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:85"
+			]
+		},
+		"cac:PaymentMandate/cbc:ID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:84"
+			]
+		},
+		"cac:PaymentTerms/cbc:Note": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:97"
+			]
+		},
+		"cac:Price/cbc:BaseQuantity": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:158"
+			]
+		},
+		"cac:ProjectReference/cbc:ID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:36"
+			]
+		},
+		"cac:TaxCategory/cbc:ID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:107",
+				"lib/Leser/UblLeser.php:123"
+			]
+		},
+		"cac:TaxCategory/cbc:Percent": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:108",
+				"lib/Leser/UblLeser.php:124"
+			]
+		},
+		"cac:TaxCategory/cbc:TaxExemptionReason": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:127"
+			]
+		},
+		"cac:TaxCategory/cbc:TaxExemptionReasonCode": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:128"
+			]
+		},
+		"can": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:201"
+			]
+		},
+		"Canary Islands general indirect tax (IGIC)": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:106"
+			]
+		},
+		"Cancel": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/BezahltDialog.vue:24",
+				"src/seiten/ExportDialog.vue:88",
+				"src/teile/GrundDialog.vue:30",
+				"src/verwaltung/AblagenAbschnitt.vue:144",
+				"src/verwaltung/PostfachDialog.vue:99",
+				"src/verwaltung/Postfaecher.vue:191"
+			]
+		},
+		"Cancelled.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:138"
+			]
+		},
+		"Card": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:172"
+			]
+		},
+		"carton": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:188"
+			]
+		},
+		"Cash": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:78"
+			]
+		},
+		"Category": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:98"
+			]
+		},
+		"cbc:AdditionalStreetName": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:245"
+			]
+		},
+		"cbc:AllowanceChargeReason": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:105"
+			]
+		},
+		"cbc:AllowanceChargeReasonCode": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:106"
+			]
+		},
+		"cbc:BuyerReference": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:32"
+			]
+		},
+		"cbc:CityName": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:247"
+			]
+		},
+		"cbc:CompanyID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:213"
+			]
+		},
+		"cbc:CountrySubentity": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:248"
+			]
+		},
+		"cbc:CustomizationID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:40"
+			]
+		},
+		"cbc:DocumentCurrencyCode": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:30"
+			]
+		},
+		"cbc:DocumentDescription": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:184"
+			]
+		},
+		"cbc:EndpointID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:228"
+			]
+		},
+		"cbc:ID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:26",
+				"lib/Leser/UblLeser.php:89",
+				"lib/Leser/UblLeser.php:152",
+				"lib/Leser/UblLeser.php:183"
+			]
+		},
+		"cbc:MultiplierFactorNumeric": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:104"
+			]
+		},
+		"cbc:Name": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:90"
+			]
+		},
+		"cbc:Note": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:153"
+			]
+		},
+		"cbc:PaymentID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:82"
+			]
+		},
+		"cbc:PaymentMeansCode": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:80"
+			]
+		},
+		"cbc:PostalZone": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:246"
+			]
+		},
+		"cbc:ProfileID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:39"
+			]
+		},
+		"cbc:StreetName": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:244"
+			]
+		},
+		"cbc:TaxCurrencyCode": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/UblLeser.php:31"
+			]
+		},
+		"centilitre": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:173"
+			]
+		},
+		"centimetre": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:159"
+			]
+		},
+		"change lock": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblagenAbschnitt.vue:129"
+			]
+		},
+		"Change locks": {
+			"plural": false,
+			"fundstellen": [
+				"src/Einstellungen.vue:41",
+				"src/verwaltung/SperrenAbschnitt.vue:8"
+			]
+		},
+		"Changed": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/SperrenAbschnitt.vue:163"
+			]
+		},
+		"Changes to invoices in the E-Invoice Inbox": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Activity/Einstellung.php:27"
+			]
+		},
+		"Charge": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:78"
+			]
+		},
+		"Charges": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:143"
+			]
+		},
+		"Check": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/Eingang.vue:41",
+				"src/seiten/Eingang.vue:82"
+			]
+		},
+		"Check (EN 16931)": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:84",
+				"src/seiten/BelegAnsicht.vue:130",
+				"src/seiten/BelegAnsicht.vue:150"
+			]
+		},
+		"Check again": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/BelegAnsicht.vue:150"
+			]
+		},
+		"Check against EN 16931": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Pruefbericht.vue:11"
+			]
+		},
+		"Check failed": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:83",
+				"src/seiten/filter.ts:30"
+			]
+		},
+		"Check new e-invoices automatically with the check service": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:92"
+			]
+		},
+		"Check service (EN 16931)": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:8"
+			]
+		},
+		"Checked": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:47",
+				"src/seiten/BelegAnsicht.vue:63",
+				"src/seiten/filter.ts:25"
+			]
+		},
+		"Checked by the check service": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:146"
+			]
+		},
+		"Checked on": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Pruefbericht.vue:50"
+			]
+		},
+		"Checking …": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Pruefbericht.vue:16"
+			]
+		},
+		"Checking against EN 16931 and an invoice inbox are available with Plus.": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:96"
+			]
+		},
+		"Checking against EN 16931 is available with Plus.": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/BelegAnsicht.vue:154"
+			]
+		},
+		"Checking against EN 16931 is part of Plus.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:13"
+			]
+		},
+		"Checks e-invoices against the standard EN 16931 and XRechnung with the official rules. For each check, the invoice XML is sent to the check service of Nexthosting in Germany, checked in memory and deleted right away. Nothing is stored.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:9"
+			]
+		},
+		"Cheque": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:79"
+			]
+		},
+		"Choose files": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/HochladenDialog.vue:27"
+			]
+		},
+		"Claim notification": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:65"
+			]
+		},
+		"Clear selection": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:127"
+			]
+		},
+		"Clearing between partners": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:91"
+			]
+		},
+		"Clerk": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:59"
+			]
+		},
+		"Close": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/HochladenDialog.vue:53"
+			]
+		},
+		"Collect automatically every few minutes": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PostfachDialog.vue:88"
+			]
+		},
+		"Collect now": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/Postfaecher.vue:45"
+			]
+		},
+		"Collecting invoices from mailboxes is part of Plus.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/Postfaecher.vue:68"
+			]
+		},
+		"Commercial invoice which includes a packing list": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:37"
+			]
+		},
+		"Commission note": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:40"
+			]
+		},
+		"Connection works. Login and folders are fine.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/Postfaecher.vue:144"
+			]
+		},
+		"Consignment invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:51"
+			]
+		},
+		"Consolidated credit note": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:31"
+			]
+		},
+		"Consolidated invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:43"
+			]
+		},
+		"Consular invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:66"
+			]
+		},
+		"Contact": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Partei.vue:25"
+			]
+		},
+		"container": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:198"
+			]
+		},
+		"Contract": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:47"
+			]
+		},
+		"Copy IBAN": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:185",
+				"src/ansicht/RechnungsInhalt.vue:186"
+			]
+		},
+		"Corrected invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:42"
+			]
+		},
+		"Could not copy. Please select the IBAN and copy it by hand.": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:303"
+			]
+		},
+		"crate": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:195"
+			]
+		},
+		"Create an inbox in the settings to start.": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:141"
+			]
+		},
+		"Create inbox": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:155"
+			]
+		},
+		"Credit card": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:85"
+			]
+		},
+		"Credit note": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:39"
+			]
+		},
+		"Credit note for price variation": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:33"
+			]
+		},
+		"Credit transfer": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:80"
+			]
+		},
+		"Creditor ID": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:174"
+			]
+		},
+		"CSV (overview table)": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/ExportDialog.vue:61"
+			]
+		},
+		"cubic centimetre": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:170"
+			]
+		},
+		"cubic metre": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:171"
+			]
+		},
+		"Customs invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:70"
+			]
+		},
+		"Date": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/Eingang.vue:32",
+				"src/seiten/Eingang.vue:73"
+			]
+		},
+		"DATEV package (ZIP)": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/ExportDialog.vue:69"
+			]
+		},
+		"day": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:146"
+			]
+		},
+		"Debit advice": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:54"
+			]
+		},
+		"Debit card": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:86"
+			]
+		},
+		"Debit note": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:41"
+			]
+		},
+		"Debit note related to financial adjustments": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:26"
+			]
+		},
+		"Debit note related to goods or services": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:24"
+			]
+		},
+		"Debit transfer": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:81"
+			]
+		},
+		"Debited account": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:175"
+			]
+		},
+		"decimetre": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:160"
+			]
+		},
+		"Delcredere credit note": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:34"
+			]
+		},
+		"Delcredere invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:48"
+			]
+		},
+		"Delete": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblagenAbschnitt.vue:59",
+				"src/verwaltung/AblagenAbschnitt.vue:143",
+				"src/verwaltung/Postfaecher.vue:51",
+				"src/verwaltung/Postfaecher.vue:190"
+			]
+		},
+		"Delete inbox?": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblagenAbschnitt.vue:141"
+			]
+		},
+		"Delete mailbox?": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/Postfaecher.vue:188"
+			]
+		},
+		"Deliver to": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:32"
+			]
+		},
+		"Delivery": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:30"
+			]
+		},
+		"Delivery date": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:35",
+				"src/ansicht/RechnungsInhalt.vue:51"
+			]
+		},
+		"Details and actions": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/BelegAnsicht.vue:51"
+			]
+		},
+		"Direct debit": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:84"
+			]
+		},
+		"Discard duplicate": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/aktionen.ts:29"
+			]
+		},
+		"Discarded": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:52"
+			]
+		},
+		"Download": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/ExportDialog.vue:97"
+			]
+		},
+		"Download log (CSV)": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/SperrenAbschnitt.vue:28"
+			]
+		},
+		"Download original file": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/BelegAnsicht.vue:41"
+			]
+		},
+		"Download PDF": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:130"
+			]
+		},
+		"dozen": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:138"
+			]
+		},
+		"Drop files to upload them to the inbox": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:173"
+			]
+		},
+		"drum": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:202"
+			]
+		},
+		"Due": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/Eingang.vue:35",
+				"src/seiten/Eingang.vue:76"
+			]
+		},
+		"Due date": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:44",
+				"src/ansicht/RechnungsInhalt.vue:168"
+			]
+		},
+		"Due date (optional)": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/FelderFormular.vue:29"
+			]
+		},
+		"Due in 7 days": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/filter.ts:31"
+			]
+		},
+		"Duplicate": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:51",
+				"src/seiten/filter.ts:29"
+			]
+		},
+		"Duplicate discarded": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:138"
+			]
+		},
+		"Duplicate discarded: %s": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Activity/Provider.php:46"
+			]
+		},
+		"Duplicate kept and filed": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:137"
+			]
+		},
+		"Duplicate kept as a separate invoice: %s": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Activity/Provider.php:45"
+			]
+		},
+		"E-invoice": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Settings/AdminSettings.php:56",
+				"src/ansicht/RechnungsAnsicht.vue:238"
+			]
+		},
+		"E-Invoice Inbox": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Notification/Notifier.php:42",
+				"lib/Settings/AdminSection.php:35",
+				"appinfo/info.xml:9"
+			]
+		},
+		"E-Invoice Inbox: background jobs": {
+			"plural": false,
+			"fundstellen": [
+				"lib/SetupChecks/CronCheck.php:36"
+			]
+		},
+		"E-Invoice Inbox: storage folders": {
+			"plural": false,
+			"fundstellen": [
+				"lib/SetupChecks/BesitzerCheck.php:39"
+			]
+		},
+		"E-invoices": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Search/BelegSuche.php:44",
+				"src/Einstellungen.vue:13"
+			]
+		},
+		"E-invoices are recognized when they are uploaded. Files that were already there before the app was installed can be searched once in the background. This only marks them as e-invoices in Files; nothing is moved.": {
+			"plural": false,
+			"fundstellen": [
+				"src/Einstellungen.vue:31"
+			]
+		},
+		"each": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:133"
+			]
+		},
+		"Edit": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblagenAbschnitt.vue:52",
+				"src/verwaltung/Postfaecher.vue:48"
+			]
+		},
+		"Edit inbox": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:9"
+			]
+		},
+		"Edit mailbox": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PostfachDialog.vue:9"
+			]
+		},
+		"Electronic address": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Partei.vue:24"
+			]
+		},
+		"Email": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Partei.vue:27"
+			]
+		},
+		"Encryption": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PostfachDialog.vue:35"
+			]
+		},
+		"Enter invoice details": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/FelderFormular.vue:9"
+			]
+		},
+		"Error": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Pruefbericht.vue:135"
+			]
+		},
+		"Errors": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:81"
+			]
+		},
+		"Errors found. The invoice does not meet the checked rules.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:94"
+			]
+		},
+		"Exempt from tax": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:101"
+			]
+		},
+		"Exempt under article {artikel} of the VAT Directive 2006/112/EC": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:239"
+			]
+		},
+		"Existing files": {
+			"plural": false,
+			"fundstellen": [
+				"src/Einstellungen.vue:30"
+			]
+		},
+		"Export": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:104",
+				"src/App.vue:124",
+				"src/seiten/ExportDialog.vue:9"
+			]
+		},
+		"Export (CSV, DATEV)": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Plus/Funktionen.php:35"
+			]
+		},
+		"Export outside the EU": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:118"
+			]
+		},
+		"Export outside the EU (tax not charged)": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:104"
+			]
+		},
+		"Exported": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:150"
+			]
+		},
+		"External address (not opened): {url}": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:218"
+			]
+		},
+		"Factored credit note": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:52"
+			]
+		},
+		"Factored invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:49"
+			]
+		},
+		"Fields entered by hand": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:145"
+			]
+		},
+		"File": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/SperrenAbschnitt.vue:45"
+			]
+		},
+		"File not found (ID {id})": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/SperrenAbschnitt.vue:61"
+			]
+		},
+		"Filed invoices can be locked against changing, moving and deleting until the end of the retention period. Every lock and every lifting is logged.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/SperrenAbschnitt.vue:9"
+			]
+		},
+		"Filing pattern": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:80"
+			]
+		},
+		"Filter": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:31"
+			]
+		},
+		"Final construction invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:69"
+			]
+		},
+		"Final payment request based on completion of work": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:28"
+			]
+		},
+		"Folder not found": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:67",
+				"src/verwaltung/AblageAssistent.vue:69",
+				"src/verwaltung/AblagenAbschnitt.vue:33",
+				"src/verwaltung/AblagenAbschnitt.vue:35"
+			]
+		},
+		"Folder to collect from": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PostfachDialog.vue:61"
+			]
+		},
+		"Folders": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:185"
+			]
+		},
+		"Folders in this mailbox: {list}": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/Postfaecher.vue:57"
+			]
+		},
+		"foot": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:164"
+			]
+		},
+		"For example 1234.50": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/FelderFormular.vue:24"
+			]
+		},
+		"For example imap.example.com": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PostfachDialog.vue:23"
+			]
+		},
+		"For example the company or department.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:28"
+			]
+		},
+		"Format": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/ExportDialog.vue:56"
+			]
+		},
+		"Format (XML structure)": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Pruefbericht.vue:124"
+			]
+		},
+		"Format errors: {format} · Business rule errors: {regel} · Warnings: {warnung} · Notes: {hinweis}": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Pruefbericht.vue:33"
+			]
+		},
+		"Forwarder's credit note": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:58"
+			]
+		},
+		"Forwarder's invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:61"
+			]
+		},
+		"Forwarder's invoice discrepancy report": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:59"
+			]
+		},
+		"four-eyes rule": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblagenAbschnitt.vue:127"
+			]
+		},
+		"Four-eyes rule: the person who checked an invoice cannot approve it": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:89"
+			]
+		},
+		"Four-eyes rule: you checked this invoice yourself, so another person has to approve it.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:158"
+			]
+		},
+		"France: domestic credit note without VAT": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:124"
+			]
+		},
+		"France: VAT exemption for small businesses": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:123"
+			]
+		},
+		"Freight invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:64"
+			]
+		},
+		"From": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/ExportDialog.vue:28"
+			]
+		},
+		"gallon (US)": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:176"
+			]
+		},
+		"gigabyte": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:184"
+			]
+		},
+		"gram": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:153"
+			]
+		},
+		"Gross": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/Eingang.vue:38",
+				"src/seiten/Eingang.vue:79"
+			]
+		},
+		"Gross amount": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/FelderFormular.vue:23"
+			]
+		},
+		"Group": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/WerSuche.vue:19"
+			]
+		},
+		"Group {name}": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:112",
+				"src/verwaltung/AblagenAbschnitt.vue:45"
+			]
+		},
+		"hectare": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:169"
+			]
+		},
+		"hectolitre": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:175"
+			]
+		},
+		"Hire invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:45"
+			]
+		},
+		"History": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/BelegAnsicht.vue:165"
+			]
+		},
+		"hour": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:145"
+			]
+		},
+		"I agree that invoice XML files are sent to the check service for checking (data processing on behalf, Art. 28 GDPR).": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:20"
+			]
+		},
+		"I understand that this file is then no longer protected.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/SperrenAbschnitt.vue:95"
+			]
+		},
+		"IBAN": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:180"
+			]
+		},
+		"IBAN copied": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:301"
+			]
+		},
+		"Identifier": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Partei.vue:23"
+			]
+		},
+		"IMAP server": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PostfachDialog.vue:22"
+			]
+		},
+		"In the free test, invoices are only checked locally (quick check). The full check against EN 16931 and XRechnung with the official rules comes with Plus.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/pruefdienstTest.ts:22"
+			]
+		},
+		"In the inbox: status {status}": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:57"
+			]
+		},
+		"Inbox": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/Eingang.vue:47",
+				"src/seiten/Eingang.vue:89",
+				"src/seiten/ExportDialog.vue:19",
+				"src/seiten/HochladenDialog.vue:18",
+				"src/verwaltung/SperrenAbschnitt.vue:18"
+			]
+		},
+		"Inbox folder": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:53",
+				"src/verwaltung/AblageAssistent.vue:66",
+				"src/verwaltung/AblagenAbschnitt.vue:32"
+			]
+		},
+		"Inbox folders with automatic filing and duplicate detection": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Plus/Funktionen.php:32"
+			]
+		},
+		"Inboxes": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:12",
+				"src/verwaltung/AblagenAbschnitt.vue:8"
+			]
+		},
+		"Inboxes and filters": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:10"
+			]
+		},
+		"Inboxes with documents cannot be deleted.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblagenAbschnitt.vue:62"
+			]
+		},
+		"inch": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:163"
+			]
+		},
+		"Incoming invoices": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/Eingang.vue:11"
+			]
+		},
+		"Insurer's invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:60"
+			]
+		},
+		"Integrity check": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:149"
+			]
+		},
+		"Integrity check: a locked invoice file is missing or was changed": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Notification/Notifier.php:68"
+			]
+		},
+		"Integrity check: the check of locked invoice files stopped several times at the same place. Please look at the Nextcloud log.": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Notification/Notifier.php:74"
+			]
+		},
+		"Integrity check: the history of an invoice inbox could not be checked or saved outside the database. Please look at the Nextcloud log.": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Notification/Notifier.php:73"
+			]
+		},
+		"Integrity check: the history of an invoice inbox was changed or shortened": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Notification/Notifier.php:72"
+			]
+		},
+		"Intra-community acquisition of collectors items and antiques": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:121"
+			]
+		},
+		"Intra-community acquisition of second hand goods": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:117"
+			]
+		},
+		"Intra-community acquisition of second hand means of transport": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:116"
+			]
+		},
+		"Intra-community acquisition of works of art": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:119"
+			]
+		},
+		"Intra-community supply": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:120"
+			]
+		},
+		"Intra-community supply (VAT exempt)": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:103"
+			]
+		},
+		"Invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:63",
+				"src/dienste/codes.ts:38",
+				"src/seiten/BelegAnsicht.vue:29"
+			]
+		},
+		"Invoice %s is waiting for approval": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Notification/Notifier.php:64"
+			]
+		},
+		"Invoice %s was rejected": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Notification/Notifier.php:65"
+			]
+		},
+		"Invoice approved: %s": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Activity/Provider.php:42"
+			]
+		},
+		"Invoice checked: %s": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Activity/Provider.php:41"
+			]
+		},
+		"Invoice date": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:43",
+				"src/seiten/ExportDialog.vue:24",
+				"src/seiten/FelderFormular.vue:21"
+			]
+		},
+		"Invoice inbox": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:54"
+			]
+		},
+		"Invoice information for accounting purposes": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:63"
+			]
+		},
+		"Invoice marked as paid: %s": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Activity/Provider.php:43"
+			]
+		},
+		"Invoice number": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/FelderFormular.vue:18"
+			]
+		},
+		"Invoice rejected: %s": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Activity/Provider.php:44"
+			]
+		},
+		"Invoice status reset: %s": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Activity/Provider.php:47"
+			]
+		},
+		"Invoicing period": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:36",
+				"src/ansicht/RechnungsInhalt.vue:55"
+			]
+		},
+		"Item": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Positionen.vue:23"
+			]
+		},
+		"Item number: {nr}": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Positionen.vue:45"
+			]
+		},
+		"keg": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:203"
+			]
+		},
+		"kilobyte": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:182"
+			]
+		},
+		"kilogram": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:154"
+			]
+		},
+		"kilometre": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:162"
+			]
+		},
+		"kilowatt": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:180"
+			]
+		},
+		"kilowatt hour": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:178"
+			]
+		},
+		"Last check": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/SperrenAbschnitt.vue:51"
+			]
+		},
+		"Last collected: {time}": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/Postfaecher.vue:25"
+			]
+		},
+		"Last error: {error}": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/Postfaecher.vue:32"
+			]
+		},
+		"Learn more about Plus": {
+			"plural": false,
+			"fundstellen": [
+				"src/teile/PlusHinweis.vue:10"
+			]
+		},
+		"Lease invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:50"
+			]
+		},
+		"Leave empty to keep the saved password.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PostfachDialog.vue:57"
+			]
+		},
+		"Lift lock": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/SperrenAbschnitt.vue:76",
+				"src/verwaltung/SperrenAbschnitt.vue:92",
+				"src/verwaltung/SperrenAbschnitt.vue:93"
+			]
+		},
+		"Lifted by {user} on {date}: {reason}": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/SperrenAbschnitt.vue:70"
+			]
+		},
+		"Line items": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Positionen.vue:12",
+				"src/ansicht/Positionen.vue:15",
+				"src/ansicht/RechnungsInhalt.vue:64"
+			]
+		},
+		"litre": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:174"
+			]
+		},
+		"Load more": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:167"
+			]
+		},
+		"Loading invoice …": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:11"
+			]
+		},
+		"Local plausibility check, not a standard validation.": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Schnellcheck.vue:13"
+			]
+		},
+		"Location identifier": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:33"
+			]
+		},
+		"Lock against changes and deletion": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Plus/Funktionen.php:36"
+			]
+		},
+		"Lock filed invoices against changes until the end of the retention period": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:95"
+			]
+		},
+		"Lock lifted": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:148",
+				"src/verwaltung/SperrenAbschnitt.vue:182"
+			]
+		},
+		"Locked against changes": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:147"
+			]
+		},
+		"Locked until": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/SperrenAbschnitt.vue:48"
+			]
+		},
+		"Locking filed invoices against changes until the end of the retention period is part of Plus.": {
+			"plural": false,
+			"fundstellen": [
+				"src/Einstellungen.vue:42"
+			]
+		},
+		"Locks": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/SperrenAbschnitt.vue:40"
+			]
+		},
+		"Login failed. Please check user name and password.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:160"
+			]
+		},
+		"lump sum": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:139"
+			]
+		},
+		"Mail import (IMAP)": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Plus/Funktionen.php:34"
+			]
+		},
+		"Mail import failed repeatedly for a mailbox": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Notification/Notifier.php:66"
+			]
+		},
+		"Mailboxes": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/Postfaecher.vue:10"
+			]
+		},
+		"Mandate reference": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:173"
+			]
+		},
+		"Mark as checked": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/aktionen.ts:25"
+			]
+		},
+		"Mark as paid": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:121",
+				"src/seiten/BezahltDialog.vue:9",
+				"src/seiten/BezahltDialog.vue:30",
+				"src/seiten/aktionen.ts:27"
+			]
+		},
+		"Marked as checked": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:133"
+			]
+		},
+		"Marked as paid": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:135"
+			]
+		},
+		"Marks invoices as paid and exports them.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:71"
+			]
+		},
+		"megabyte": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:183"
+			]
+		},
+		"megawatt hour": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:179"
+			]
+		},
+		"Metered services invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:25"
+			]
+		},
+		"metre": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:161"
+			]
+		},
+		"mile": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:165"
+			]
+		},
+		"milligram": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:152"
+			]
+		},
+		"millilitre": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:172"
+			]
+		},
+		"millimetre": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:158"
+			]
+		},
+		"minute": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:144"
+			]
+		},
+		"Missing": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/SperrenAbschnitt.vue:162"
+			]
+		},
+		"month": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:149"
+			]
+		},
+		"More people have a working role than your Plus plan allows. Remove roles or get more seats.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblagenAbschnitt.vue:14"
+			]
+		},
+		"More users have a role in the E-Invoice Inbox than the licence allows": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Notification/Notifier.php:70"
+			]
+		},
+		"Move the mail to another folder": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PostfachDialog.vue:70"
+			]
+		},
+		"Must already exist in the mailbox, for example INBOX/Collected.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PostfachDialog.vue:82"
+			]
+		},
+		"mutually defined": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:142"
+			]
+		},
+		"Mutually defined": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:92"
+			]
+		},
+		"Name": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Partei.vue:14",
+				"src/verwaltung/AblageAssistent.vue:184",
+				"src/verwaltung/PostfachDialog.vue:16"
+			]
+		},
+		"Name of the inbox": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:27"
+			]
+		},
+		"Net amount": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Positionen.vue:35"
+			]
+		},
+		"New": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:46",
+				"src/seiten/filter.ts:24"
+			]
+		},
+		"New IBAN": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/Eingang.vue:87"
+			]
+		},
+		"New inbox": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:9",
+				"src/verwaltung/AblagenAbschnitt.vue:76"
+			]
+		},
+		"New invoice in the inbox: %s": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Activity/Provider.php:39"
+			]
+		},
+		"New invoices land here: by upload, from mailboxes or copied by hand.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:54"
+			]
+		},
+		"Next": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Positionen.vue:77",
+				"src/verwaltung/AblageAssistent.vue:155"
+			]
+		},
+		"No access to the invoice inbox": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:62"
+			]
+		},
+		"No e-invoice data": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/Eingang.vue:68"
+			]
+		},
+		"No errors found, but there are notes.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:93"
+			]
+		},
+		"No errors found. The invoice meets the checked rules.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:92"
+			]
+		},
+		"No inbox yet": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:140"
+			]
+		},
+		"No inbox yet.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblagenAbschnitt.vue:18",
+				"src/verwaltung/SperrenAbschnitt.vue:11"
+			]
+		},
+		"No invoice found. The file was put into the folder “Not recognized”.": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/HochladenDialog.vue:136"
+			]
+		},
+		"No invoices here": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:152"
+			]
+		},
+		"No invoices match your search": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:152"
+			]
+		},
+		"No issues found.": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Schnellcheck.vue:16"
+			]
+		},
+		"No license key is stored.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:25"
+			]
+		},
+		"No line items.": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:66"
+			]
+		},
+		"No locks in this inbox.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/SperrenAbschnitt.vue:34"
+			]
+		},
+		"No mailbox yet. Invoices sent to a mailbox can be collected automatically.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/Postfaecher.vue:14"
+			]
+		},
+		"No matches": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/WerSuche.vue:22"
+			]
+		},
+		"No messages.": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Pruefbericht.vue:56"
+			]
+		},
+		"No new invoices in this mailbox.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/Postfaecher.vue:158"
+			]
+		},
+		"No roles yet. Only administrators can see this inbox.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:121"
+			]
+		},
+		"No.": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Positionen.vue:20"
+			]
+		},
+		"None yet": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblagenAbschnitt.vue:41"
+			]
+		},
+		"Not a duplicate: file it": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/aktionen.ts:28"
+			]
+		},
+		"Not checked": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:85"
+			]
+		},
+		"Not checked yet": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/SperrenAbschnitt.vue:164"
+			]
+		},
+		"Not checked yet.": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/BelegAnsicht.vue:144"
+			]
+		},
+		"Not collected yet": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/Postfaecher.vue:28"
+			]
+		},
+		"Not defined": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:77"
+			]
+		},
+		"Not found, or you no longer have access.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:76"
+			]
+		},
+		"Not included: {list}": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:66"
+			]
+		},
+		"Not possible in the current status.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:160"
+			]
+		},
+		"Not possible right now.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:162"
+			]
+		},
+		"Not subject to VAT": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:105",
+				"src/dienste/codes.ts:122"
+			]
+		},
+		"Note": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Pruefbericht.vue:137",
+				"src/ansicht/Schnellcheck.vue:20"
+			]
+		},
+		"Note (optional)": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/BezahltDialog.vue:19"
+			]
+		},
+		"Notes": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:202"
+			]
+		},
+		"Number": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/Eingang.vue:29",
+				"src/seiten/Eingang.vue:70"
+			]
+		},
+		"number of articles": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:134"
+			]
+		},
+		"number of pairs": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:135"
+			]
+		},
+		"of {basis}": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:80"
+			]
+		},
+		"Old format (ZUGFeRD 1.0). Only limited display is possible.": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:53",
+				"src/dienste/texte.ts:104"
+			]
+		},
+		"Online payment service": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:90"
+			]
+		},
+		"Only administrators can assign roles. Delegated administration is not enough for this.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:103"
+			]
+		},
+		"Only administrators can switch on the check service. Delegated administration is not enough for this.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:30"
+			]
+		},
+		"Only approved invoices can be marked as paid.": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:130"
+			]
+		},
+		"Only attachments that are e-invoices or PDF files are taken. The password is never shown again.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PostfachDialog.vue:91"
+			]
+		},
+		"Only invoices not exported yet": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/ExportDialog.vue:52"
+			]
+		},
+		"Only mark the mail as read": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PostfachDialog.vue:76"
+			]
+		},
+		"Only the IMAP ports 143 (STARTTLS) and 993 (SSL/TLS) are allowed.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:183"
+			]
+		},
+		"Only the latest 500 locks are shown. The log contains all of them.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/SperrenAbschnitt.vue:84"
+			]
+		},
+		"Only this folder is read, for example INBOX or a folder just for invoices.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PostfachDialog.vue:62"
+			]
+		},
+		"Only XML, PDF and image files can be uploaded.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:100"
+			]
+		},
+		"Open as e-invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/dateien.ts:46"
+			]
+		},
+		"Open in inbox": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:58"
+			]
+		},
+		"Open settings": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:147"
+			]
+		},
+		"Open the original: {name}": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/BelegAnsicht.vue:95"
+			]
+		},
+		"Optical character reading (OCR) payment credit note": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:53"
+			]
+		},
+		"Other activities": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Activity/Einstellung.php:37"
+			]
+		},
+		"ounce": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:157"
+			]
+		},
+		"Owner": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblagenAbschnitt.vue:30"
+			]
+		},
+		"Owner of the folders": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:38"
+			]
+		},
+		"Owner: {user}": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:45"
+			]
+		},
+		"package": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:189"
+			]
+		},
+		"packet": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:190"
+			]
+		},
+		"Pages of line items": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Positionen.vue:71"
+			]
+		},
+		"Paid": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:49",
+				"src/seiten/filter.ts:27"
+			]
+		},
+		"Paid in advance": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:151"
+			]
+		},
+		"Paid on": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/BelegAnsicht.vue:71",
+				"src/seiten/BezahltDialog.vue:15"
+			]
+		},
+		"pair": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:136"
+			]
+		},
+		"pallet": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:191"
+			]
+		},
+		"parcel": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:197"
+			]
+		},
+		"Partial construction invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:67"
+			]
+		},
+		"Partial final construction invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:68"
+			]
+		},
+		"Partial invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:36"
+			]
+		},
+		"Password": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PostfachDialog.vue:56"
+			]
+		},
+		"Paths in the files of the owner. Missing folders are created.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:61"
+			]
+		},
+		"Paused": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/Postfaecher.vue:21"
+			]
+		},
+		"Payee": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:20"
+			]
+		},
+		"Payment": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:166"
+			]
+		},
+		"Payment means": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:169"
+			]
+		},
+		"Payment reference": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:170"
+			]
+		},
+		"Payment request for completed units": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:29"
+			]
+		},
+		"Payment terms": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:171"
+			]
+		},
+		"Payment to bank account": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:82"
+			]
+		},
+		"PDF": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:64"
+			]
+		},
+		"PDF of the invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:119"
+			]
+		},
+		"per {menge}": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Positionen.vue:55"
+			]
+		},
+		"percent": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:141"
+			]
+		},
+		"Period: {von} to {bis}": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Positionen.vue:116"
+			]
+		},
+		"Phone": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Partei.vue:26"
+			]
+		},
+		"piece": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:131",
+				"src/dienste/codes.ts:132"
+			]
+		},
+		"Placeholders: {list}": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:81"
+			]
+		},
+		"Please check the entries.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:166",
+				"src/dienste/fehler.ts:190"
+			]
+		},
+		"Please choose a new or empty folder. Files that are already in it are not taken over.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:114"
+			]
+		},
+		"Please choose SSL/TLS or STARTTLS.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:184"
+			]
+		},
+		"Please choose what happens with collected mails.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:188"
+			]
+		},
+		"Please confirm the data processing first.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:134"
+			]
+		},
+		"Please confirm your password.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:140"
+			]
+		},
+		"Please enter a name (up to 200 characters).": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:104"
+			]
+		},
+		"Please enter a name.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:181"
+			]
+		},
+		"Please enter a reason.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:87"
+			]
+		},
+		"Please enter a target folder that differs from the folder to collect from.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:189"
+			]
+		},
+		"Please enter a valid date.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:90"
+			]
+		},
+		"Please enter a valid server name. Internal addresses are not allowed.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:182"
+			]
+		},
+		"Please enter the folder to collect from.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:187"
+			]
+		},
+		"Please enter the password.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:186"
+			]
+		},
+		"Please enter the user name.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:185"
+			]
+		},
+		"Please fill in supplier, number, date and gross amount correctly.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:96"
+			]
+		},
+		"Port": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PostfachDialog.vue:31"
+			]
+		},
+		"Port charges document": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:62"
+			]
+		},
+		"Position in the XML": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Pruefbericht.vue:64"
+			]
+		},
+		"Possible duplicate received: %s": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Activity/Provider.php:40"
+			]
+		},
+		"pound": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:156"
+			]
+		},
+		"Preceding invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:49"
+			]
+		},
+		"Prepayment invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:44"
+			]
+		},
+		"Previous": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Positionen.vue:73"
+			]
+		},
+		"Price variation invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:32"
+			]
+		},
+		"Print": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:74"
+			]
+		},
+		"Proforma invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:35"
+			]
+		},
+		"Project": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:48"
+			]
+		},
+		"Purchase order": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:45"
+			]
+		},
+		"Quantity": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Positionen.vue:26"
+			]
+		},
+		"quarter": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:150"
+			]
+		},
+		"Quick check": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Schnellcheck.vue:10"
+			]
+		},
+		"Quick check: no issues": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:247"
+			]
+		},
+		"ram:AccountName": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:121"
+			]
+		},
+		"ram:ApplicableTradeSettlementFinancialCard/ram:ID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:113"
+			]
+		},
+		"ram:AssociatedDocumentLineDocument/ram:IncludedNote/ram:Content": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:191"
+			]
+		},
+		"ram:AssociatedDocumentLineDocument/ram:LineID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:190"
+			]
+		},
+		"ram:AssociatedDocumentLineDocument/ram:LineStatusReasonCode": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:206"
+			]
+		},
+		"ram:AssociatedDocumentLineDocument/ram:ParentLineID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:207"
+			]
+		},
+		"ram:BuyerOrderReferencedDocument/ram:IssuerAssignedID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:63"
+			]
+		},
+		"ram:BuyerReference": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:50"
+			]
+		},
+		"ram:CalculationPercent": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:143"
+			]
+		},
+		"ram:CategoryCode": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:128"
+			]
+		},
+		"ram:CategoryTradeTax/ram:CategoryCode": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:146"
+			]
+		},
+		"ram:CategoryTradeTax/ram:RateApplicablePercent": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:147"
+			]
+		},
+		"ram:CityName": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:274"
+			]
+		},
+		"ram:Content": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:33"
+			]
+		},
+		"ram:ContractReferencedDocument/ram:IssuerAssignedID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:65"
+			]
+		},
+		"ram:CountryID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:276"
+			]
+		},
+		"ram:CountrySubDivisionName": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:275"
+			]
+		},
+		"ram:CreditorReferenceID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:103"
+			]
+		},
+		"ram:DefinedTradeContact/ram:DepartmentName": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:258"
+			]
+		},
+		"ram:DefinedTradeContact/ram:EmailURIUniversalCommunication/ram:URIID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:260"
+			]
+		},
+		"ram:DefinedTradeContact/ram:PersonName": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:258"
+			]
+		},
+		"ram:DefinedTradeContact/ram:TelephoneUniversalCommunication/ram:CompleteNumber": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:259"
+			]
+		},
+		"ram:Description": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:152"
+			]
+		},
+		"ram:DirectDebitMandateID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:157"
+			]
+		},
+		"ram:ExemptionReason": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:132"
+			]
+		},
+		"ram:ExemptionReasonCode": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:133"
+			]
+		},
+		"ram:GlobalID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:92",
+				"lib/Leser/CiiLeser.php:251"
+			]
+		},
+		"ram:IBANID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:120"
+			]
+		},
+		"ram:ID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:29",
+				"lib/Leser/CiiLeser.php:92",
+				"lib/Leser/CiiLeser.php:251"
+			]
+		},
+		"ram:Information": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:112"
+			]
+		},
+		"ram:InvoiceCurrencyCode": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:100"
+			]
+		},
+		"ram:InvoiceReferencedDocument/ram:IssuerAssignedID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:180"
+			]
+		},
+		"ram:IssuerAssignedID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:77"
+			]
+		},
+		"ram:LineOne": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:271"
+			]
+		},
+		"ram:LineTwo": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:272"
+			]
+		},
+		"ram:Name": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:78",
+				"lib/Leser/CiiLeser.php:91",
+				"lib/Leser/CiiLeser.php:249"
+			]
+		},
+		"ram:PayeeSpecifiedCreditorFinancialInstitution/ram:BICID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:122"
+			]
+		},
+		"ram:PayerPartyDebtorFinancialAccount/ram:IBANID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:114"
+			]
+		},
+		"ram:PaymentReference": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:102"
+			]
+		},
+		"ram:PostcodeCode": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:273"
+			]
+		},
+		"ram:ProprietaryID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:120"
+			]
+		},
+		"ram:RateApplicablePercent": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:129"
+			]
+		},
+		"ram:Reason": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:144"
+			]
+		},
+		"ram:ReasonCode": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:145"
+			]
+		},
+		"ram:SellerOrderReferencedDocument/ram:IssuerAssignedID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:64"
+			]
+		},
+		"ram:SpecifiedLegalOrganization/ram:ID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:252"
+			]
+		},
+		"ram:SpecifiedLegalOrganization/ram:TradingBusinessName": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:250"
+			]
+		},
+		"ram:SpecifiedLineTradeAgreement/ram:BuyerOrderReferencedDocument/ram:LineID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:205"
+			]
+		},
+		"ram:SpecifiedLineTradeAgreement/ram:NetPriceProductTradePrice/ram:BasisQuantity": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:196"
+			]
+		},
+		"ram:SpecifiedLineTradeDelivery/ram:BilledQuantity": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:192"
+			]
+		},
+		"ram:SpecifiedLineTradeSettlement/ram:ApplicableTradeTax/ram:CategoryCode": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:201"
+			]
+		},
+		"ram:SpecifiedLineTradeSettlement/ram:ApplicableTradeTax/ram:RateApplicablePercent": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:202"
+			]
+		},
+		"ram:SpecifiedProcuringProject/ram:ID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:66"
+			]
+		},
+		"ram:SpecifiedTradeProduct/ram:BuyerAssignedID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:200"
+			]
+		},
+		"ram:SpecifiedTradeProduct/ram:Description": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:198"
+			]
+		},
+		"ram:SpecifiedTradeProduct/ram:Name": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:197"
+			]
+		},
+		"ram:SpecifiedTradeProduct/ram:SellerAssignedID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:199"
+			]
+		},
+		"ram:TaxCurrencyCode": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:101"
+			]
+		},
+		"ram:TypeCode": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:30",
+				"lib/Leser/CiiLeser.php:111"
+			]
+		},
+		"ram:URIID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:71"
+			]
+		},
+		"ram:URIUniversalCommunication/ram:URIID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:255"
+			]
+		},
+		"Rate": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:101"
+			]
+		},
+		"Raw data": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:65"
+			]
+		},
+		"Raw data (XML)": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:141"
+			]
+		},
+		"Read incoming e-invoices (XRechnung, ZUGFeRD/Factur-X, Peppol UBL) as a readable invoice": {
+			"plural": false,
+			"fundstellen": [
+				"appinfo/info.xml:10"
+			]
+		},
+		"Reader": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:62"
+			]
+		},
+		"Reason": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/BelegAnsicht.vue:79",
+				"src/teile/GrundDialog.vue:18"
+			]
+		},
+		"Received": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:143",
+				"src/seiten/Eingang.vue:23",
+				"src/seiten/Eingang.vue:61",
+				"src/seiten/HochladenDialog.vue:143"
+			]
+		},
+		"Received as possible duplicate": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:144"
+			]
+		},
+		"Received, possibly a duplicate.": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/HochladenDialog.vue:139"
+			]
+		},
+		"Recognized invoices are filed here by supplier and date.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:58"
+			]
+		},
+		"reel": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:205"
+			]
+		},
+		"References": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:42"
+			]
+		},
+		"Registration number": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Partei.vue:22"
+			]
+		},
+		"Reject": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/aktionen.ts:30"
+			]
+		},
+		"Rejected": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:50",
+				"src/dienste/texte.ts:136",
+				"src/seiten/filter.ts:28"
+			]
+		},
+		"Remove {name} as {role}": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:114"
+			]
+		},
+		"Request for payment": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:23"
+			]
+		},
+		"Required. It is saved in the history.": {
+			"plural": false,
+			"fundstellen": [
+				"src/teile/GrundDialog.vue:19"
+			]
+		},
+		"Reset status by one step": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/aktionen.ts:31"
+			]
+		},
+		"Retention period in years": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:86"
+			]
+		},
+		"Reversal of credit": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:56"
+			]
+		},
+		"Reversal of debit": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:55"
+			]
+		},
+		"Reverse charge": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:102",
+				"src/dienste/codes.ts:115"
+			]
+		},
+		"Role": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:128"
+			]
+		},
+		"Roles": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:187",
+				"src/verwaltung/AblagenAbschnitt.vue:38"
+			]
+		},
+		"roll": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:196"
+			]
+		},
+		"Rounding": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:155"
+			]
+		},
+		"Rows {von} to {bis} of {gesamt}": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Positionen.vue:75"
+			]
+		},
+		"rsm:ExchangedDocumentContext/ram:BusinessProcessSpecifiedDocumentContextParameter/ram:ID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:26"
+			]
+		},
+		"rsm:ExchangedDocumentContext/ram:GuidelineSpecifiedDocumentContextParameter/ram:ID": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Leser/CiiLeser.php:25"
+			]
+		},
+		"Rule set": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Pruefbericht.vue:47"
+			]
+		},
+		"Rules": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:186",
+				"src/verwaltung/AblagenAbschnitt.vue:36"
+			]
+		},
+		"Rules as of {date}": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:62"
+			]
+		},
+		"sack": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:194"
+			]
+		},
+		"Sales order": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:46"
+			]
+		},
+		"Save": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:155",
+				"src/verwaltung/PostfachDialog.vue:105"
+			]
+		},
+		"Save and file": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/FelderFormular.vue:35"
+			]
+		},
+		"Saved encrypted. Use an app password if your provider offers one.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PostfachDialog.vue:57"
+			]
+		},
+		"Saved: {status}": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/BelegAnsicht.vue:310"
+			]
+		},
+		"Scenario": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Pruefbericht.vue:48"
+			]
+		},
+		"Search existing files": {
+			"plural": false,
+			"fundstellen": [
+				"src/Einstellungen.vue:33"
+			]
+		},
+		"Search supplier, number or amount": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:84"
+			]
+		},
+		"Seats in use: {used} of {limit}": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblagenAbschnitt.vue:11"
+			]
+		},
+		"Seats in your Plus plan: {used} of {limit} in use. Readers do not need a seat.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:139"
+			]
+		},
+		"second": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:143"
+			]
+		},
+		"Sees everything and can export a CSV, for example the tax advisor. Does not use a seat.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:72"
+			]
+		},
+		"Select {name}": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/Eingang.vue:58"
+			]
+		},
+		"Select all": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/Eingang.vue:18"
+			]
+		},
+		"Selection": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:115"
+			]
+		},
+		"Self billed credit note": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:30"
+			]
+		},
+		"Self billed debit note": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:57"
+			]
+		},
+		"Self-billed invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:47"
+			]
+		},
+		"Seller": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:45",
+				"src/ansicht/RechnungsInhalt.vue:11"
+			]
+		},
+		"SEPA credit transfer": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:88"
+			]
+		},
+		"SEPA direct debit": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:89"
+			]
+		},
+		"service unit": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:140"
+			]
+		},
+		"set": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:137"
+			]
+		},
+		"Settings": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:45"
+			]
+		},
+		"sheet": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:204"
+			]
+		},
+		"Show as e-invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/dateien.ts:27",
+				"src/dateien.ts:37"
+			]
+		},
+		"Show field numbers": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:68"
+			]
+		},
+		"Something went wrong. Please try again.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:148"
+			]
+		},
+		"Specification": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:59"
+			]
+		},
+		"square centimetre": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:166"
+			]
+		},
+		"square kilometre": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:168"
+			]
+		},
+		"square metre": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:167"
+			]
+		},
+		"SSL/TLS (usually port 993)": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PostfachDialog.vue:41"
+			]
+		},
+		"Standard rate": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:99"
+			]
+		},
+		"Standing agreement": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:87"
+			]
+		},
+		"STARTTLS (usually port 143)": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PostfachDialog.vue:48"
+			]
+		},
+		"Status": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/BelegAnsicht.vue:55",
+				"src/seiten/Eingang.vue:44",
+				"src/seiten/Eingang.vue:85",
+				"src/seiten/ExportDialog.vue:38"
+			]
+		},
+		"Status reset": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:139"
+			]
+		},
+		"Status, approval by a second person and history": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Plus/Funktionen.php:33"
+			]
+		},
+		"Steps": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:14"
+			]
+		},
+		"Sum of line items": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:137"
+			]
+		},
+		"Supplier": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/Eingang.vue:26",
+				"src/seiten/Eingang.vue:64",
+				"src/seiten/FelderFormular.vue:14"
+			]
+		},
+		"Switch off": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:37"
+			]
+		},
+		"Switch on": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:26"
+			]
+		},
+		"Switched off": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:11"
+			]
+		},
+		"Switched on": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:11"
+			]
+		},
+		"Target folder": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PostfachDialog.vue:81"
+			]
+		},
+		"Tax for production, services and importation in Ceuta and Melilla (IPSI)": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:107"
+			]
+		},
+		"Tax invoice": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:46"
+			]
+		},
+		"Tax notification": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:27"
+			]
+		},
+		"Tax number": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Partei.vue:21"
+			]
+		},
+		"Tax representative": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:25"
+			]
+		},
+		"Taxable amount": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:104"
+			]
+		},
+		"terabyte": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:185"
+			]
+		},
+		"Test connection": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/Postfaecher.vue:42",
+				"src/verwaltung/PruefdienstAbschnitt.vue:48"
+			]
+		},
+		"The amount due should be {soll}, but the invoice states {ist}.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:119"
+			]
+		},
+		"The buyer name is missing.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:111"
+			]
+		},
+		"The certificate of the mail server is not valid.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:158"
+			]
+		},
+		"The change lock is part of Plus.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:97"
+			]
+		},
+		"The check against EN 16931 is switched off. An administrator can switch it on in the settings.": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:94",
+				"src/seiten/BelegAnsicht.vue:156"
+			]
+		},
+		"The check digits of the IBAN {ist} are wrong.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:124"
+			]
+		},
+		"The check is queued and runs in the background.": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/BelegAnsicht.vue:137"
+			]
+		},
+		"The check result could not be verified and was discarded. Please try again later.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:44"
+			]
+		},
+		"The check service could not be reached.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:146"
+			]
+		},
+		"The check service is busy. Please try again in a few seconds.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:39"
+			]
+		},
+		"The check service is not available right now. Please try again later.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:51"
+			]
+		},
+		"The check service is part of Plus.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:28"
+			]
+		},
+		"The check service is reachable.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:52"
+			]
+		},
+		"The check service is switched off. An administrator can switch it on in the settings.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:17"
+			]
+		},
+		"The check took too long. Please try again later.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:41"
+			]
+		},
+		"The connection must be encrypted (SSL/TLS or STARTTLS).": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:164"
+			]
+		},
+		"The currency is missing.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:109"
+			]
+		},
+		"The daily quota of checks is used up. It starts again at midnight.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:37"
+			]
+		},
+		"The DATEV package is part of Plus. The CSV export always works.": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/ExportDialog.vue:74",
+				"src/seiten/ExportDialog.vue:81"
+			]
+		},
+		"The document type is missing.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:108"
+			]
+		},
+		"The due date is before the invoice date.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:123"
+			]
+		},
+		"The duplicate is discarded and not filed. The file stays in the inbox folder.": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/BelegAnsicht.vue:271"
+			]
+		},
+		"The E-Invoice Inbox processes incoming invoices, validation and mail import in background jobs. Please switch background jobs to \"Cron\".": {
+			"plural": false,
+			"fundstellen": [
+				"lib/SetupChecks/CronCheck.php:46"
+			]
+		},
+		"The file is too large (at most 50 MB).": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:80"
+			]
+		},
+		"The file is too large for the check.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:33"
+			]
+		},
+		"The file was not found or you no longer have access to it.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:46"
+			]
+		},
+		"The filing pattern contains an unknown placeholder.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:122"
+			]
+		},
+		"The folder does not exist in this mailbox.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:162"
+			]
+		},
+		"The folders are created in the files of this account. Use a separate account for the company if possible, not a personal one.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:41"
+			]
+		},
+		"The folders of an existing inbox cannot be changed here. Rename or move them in Files; the inbox follows.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:72"
+			]
+		},
+		"The gross total should be {soll}, but the invoice states {ist}.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:118"
+			]
+		},
+		"The inbox “{name}” and its roles and mailboxes are removed. The folders and files stay in Files.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblagenAbschnitt.vue:142"
+			]
+		},
+		"The inbox folder and the archive folder must not be inside each other.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:110"
+			]
+		},
+		"The inbox folder of this inbox no longer exists.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:170"
+			]
+		},
+		"The invoice cannot be shown": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:15"
+			]
+		},
+		"The invoice date is missing.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:107"
+			]
+		},
+		"The invoice date is not a valid date: {ist}": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:114"
+			]
+		},
+		"The invoice has no line items.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:113"
+			]
+		},
+		"The invoice inbox with roles and approval is part of Plus. Viewing e-invoices in Files is always free.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblagenAbschnitt.vue:78"
+			]
+		},
+		"The invoice is marked as rejected. Please tell why.": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/BelegAnsicht.vue:269"
+			]
+		},
+		"The invoice number is missing.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:106"
+			]
+		},
+		"The license does not allow the check service at the moment. An administrator can look at the Plus page in the settings.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:21"
+			]
+		},
+		"The line items add up to {soll}, but the invoice states {ist}.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:116"
+			]
+		},
+		"The mail server could not be reached. Please check server and port.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:156"
+			]
+		},
+		"The mailbox “{name}” is no longer collected. Mails and invoices already collected stay where they are.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/Postfaecher.vue:189"
+			]
+		},
+		"The net total should be {soll}, but the invoice states {ist}.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:117"
+			]
+		},
+		"The owner account of this inbox was deleted. The mailbox is paused and its password was removed.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:172"
+			]
+		},
+		"The package contains the unchanged original files and the overview table. You upload it to DATEV yourself.": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/ExportDialog.vue:72"
+			]
+		},
+		"The PDF cannot be shown here.": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:122"
+			]
+		},
+		"The retention period must be between 0 and 30 years.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:124"
+			]
+		},
+		"The search runs in the background. Depending on the number of files this can take a while.": {
+			"plural": false,
+			"fundstellen": [
+				"src/Einstellungen.vue:36"
+			]
+		},
+		"The seller has neither a VAT ID nor a tax number.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:112"
+			]
+		},
+		"The seller name is missing.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:110"
+			]
+		},
+		"The server could not be reached. Please check your connection.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:144"
+			]
+		},
+		"The skipped mails will be collected again with the next run.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/Postfaecher.vue:175"
+			]
+		},
+		"The status goes back by one step. Please tell why.": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/BelegAnsicht.vue:270"
+			]
+		},
+		"The status has changed in the meantime. Please reload.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:92"
+			]
+		},
+		"The taxable amounts add up to {soll}, but the net total is {ist}.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:122"
+			]
+		},
+		"The upload failed.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:98"
+			]
+		},
+		"The VAT breakdown adds up to {soll}, but the total VAT is {ist}.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:121"
+			]
+		},
+		"The XML is too large to show here.": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:137"
+			]
+		},
+		"These invoice archives have no owner account or their folders are missing: %s": {
+			"plural": false,
+			"fundstellen": [
+				"lib/SetupChecks/BesitzerCheck.php:58"
+			]
+		},
+		"This account does not exist.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:106"
+			]
+		},
+		"This action is not possible.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:94"
+			]
+		},
+		"This action needs Plus.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:161"
+			]
+		},
+		"This document contains no e-invoice data (for example a scan or a plain PDF).": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/BelegAnsicht.vue:37"
+			]
+		},
+		"This document contains no e-invoice data. Enter the details by hand so it can be filed.": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/FelderFormular.vue:11"
+			]
+		},
+		"This file contains no readable invoice data.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:27"
+			]
+		},
+		"This file is not an e-invoice in a supported format.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:29",
+				"src/dienste/fehler.ts:67",
+				"src/dienste/fehler.ts:78"
+			]
+		},
+		"This folder is shared with you by another account. Please choose a folder of your own.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:116"
+			]
+		},
+		"This folder path is not valid or cannot be written.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:108"
+			]
+		},
+		"This format is recognized but cannot be shown in detail. Use the raw data tab.": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:112"
+			]
+		},
+		"This function is part of Plus.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:74",
+				"src/teile/PlusHinweis.vue:9"
+			]
+		},
+		"This group has group administrators. They could add accounts to it, so it cannot get a role. Please choose the people directly or a group without group administrators.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:128"
+			]
+		},
+		"This inbox folder already belongs to another inbox.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:112"
+			]
+		},
+		"This inbox still contains documents and cannot be deleted.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:126"
+			]
+		},
+		"This invoice format cannot be checked yet.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:31"
+			]
+		},
+		"This invoice has very many line items. Only the first 10,000 are shown.": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Positionen.vue:69"
+			]
+		},
+		"This invoice is locked against changes and deletion until the end of its retention period.": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Sperre/SperrPruefer.php:110"
+			]
+		},
+		"This lock has already been lifted.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:136"
+			]
+		},
+		"This mailbox is being collected right now. Please try again in a minute.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:168"
+			]
+		},
+		"This may be a duplicate of an invoice that is already in the inbox.": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/BelegAnsicht.vue:89"
+			]
+		},
+		"This PDF contains no embedded e-invoice.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:59"
+			]
+		},
+		"This PDF could not be read.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:62"
+			]
+		},
+		"This profile (MINIMUM or BASIC WL) is not a complete invoice in Germany. It only helps with booking.": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:50"
+			]
+		},
+		"This profile is not a complete invoice in Germany. It only helps with booking.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:105"
+			]
+		},
+		"This supplier uses a new IBAN. Confirm it with the supplier before paying.": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/BelegAnsicht.vue:85"
+			]
+		},
+		"This XML file could not be read safely.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:65"
+			]
+		},
+		"To": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/ExportDialog.vue:32"
+			]
+		},
+		"tonne": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:155"
+			]
+		},
+		"tonne kilometre": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:186"
+			]
+		},
+		"Too many checks in a short time. Please try again in a minute.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:35"
+			]
+		},
+		"Too many requests. Please wait a moment.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:142"
+			]
+		},
+		"Total VAT": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:147"
+			]
+		},
+		"Total VAT in accounting currency": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:148"
+			]
+		},
+		"Total with VAT": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:149"
+			]
+		},
+		"Total without VAT": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:146"
+			]
+		},
+		"Totals": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:135"
+			]
+		},
+		"Trading name": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Partei.vue:15"
+			]
+		},
+		"Transferred VAT (Italy)": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:108"
+			]
+		},
+		"Try again": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/Postfaecher.vue:37"
+			]
+		},
+		"tube": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:199"
+			]
+		},
+		"Type to search": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/WerSuche.vue:13"
+			]
+		},
+		"Unchanged": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/SperrenAbschnitt.vue:161"
+			]
+		},
+		"unit": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:206"
+			]
+		},
+		"Unit price": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Positionen.vue:29"
+			]
+		},
+		"Unknown supplier": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/Eingang.vue:66"
+			]
+		},
+		"Upload": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:98"
+			]
+		},
+		"Upload invoices": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/HochladenDialog.vue:10"
+			]
+		},
+		"Uploading …": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/HochladenDialog.vue:131"
+			]
+		},
+		"Uploading and collecting invoices from mailboxes are part of Plus. Invoices already in the inbox stay readable.": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:110"
+			]
+		},
+		"Uploads invoices, checks them, rejects them and decides on duplicates.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:69"
+			]
+		},
+		"User name": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PostfachDialog.vue:52"
+			]
+		},
+		"User or group": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:125"
+			]
+		},
+		"users with a role in the app": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Plus/Funktionen.php:53"
+			]
+		},
+		"Usually 8 or 10 years for invoices in Germany. Ask your tax advisor.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:87"
+			]
+		},
+		"Valid": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:79"
+			]
+		},
+		"Valid with notes": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:80"
+			]
+		},
+		"Validation against EN 16931, XRechnung and Peppol": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Plus/Funktionen.php:31"
+			]
+		},
+		"Validator": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Pruefbericht.vue:49"
+			]
+		},
+		"Validator: {name} {version}": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:56"
+			]
+		},
+		"VAT": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Positionen.vue:32"
+			]
+		},
+		"VAT amount": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:107"
+			]
+		},
+		"VAT breakdown": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsInhalt.vue:89",
+				"src/ansicht/RechnungsInhalt.vue:93"
+			]
+		},
+		"VAT ID": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Partei.vue:20"
+			]
+		},
+		"View": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/RechnungsAnsicht.vue:62"
+			]
+		},
+		"Waiting": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/HochladenDialog.vue:126"
+			]
+		},
+		"Waiting for check": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:84"
+			]
+		},
+		"Warning": {
+			"plural": false,
+			"fundstellen": [
+				"src/ansicht/Pruefbericht.vue:136",
+				"src/ansicht/Schnellcheck.vue:20"
+			]
+		},
+		"watt hour": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:177"
+			]
+		},
+		"week": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:148"
+			]
+		},
+		"Who may work in this inbox? Users and groups can have several roles.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:108"
+			]
+		},
+		"With delegated administration the folders are created in your own account.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:34"
+			]
+		},
+		"With delegated administration you can only create inboxes in your own account.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:118"
+			]
+		},
+		"With delegated administration you cannot give yourself a role. Please ask an administrator.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:120"
+			]
+		},
+		"Without a selection, approved and paid invoices are exported.": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/ExportDialog.vue:47"
+			]
+		},
+		"working day": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:147"
+			]
+		},
+		"XML, PDF or images, up to 50 MB each.": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/HochladenDialog.vue:38"
+			]
+		},
+		"year": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:151"
+			]
+		},
+		"You checked this invoice yourself. Another person has to approve it.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:85"
+			]
+		},
+		"You do not have a role in any inbox yet.": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:141"
+			]
+		},
+		"Your administrator can activate Plus.": {
+			"plural": false,
+			"fundstellen": [
+				"src/teile/PlusHinweis.vue:11"
+			]
+		},
+		"Your export is ready": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Notification/Notifier.php:71"
+			]
+		},
+		"Your Nextcloud has not checked its license for more than 48 hours. The check is being repeated now; please try again in a few minutes.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:15"
+			]
+		},
+		"Your Plus plan has no free seats for more people with a working role.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:102"
+			]
+		},
+		"Your role does not allow this action.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:83"
+			]
+		},
+		"Your role in this inbox does not allow this action.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:23",
+				"src/dienste/texte.ts:159"
+			]
+		},
+		"Zero rated goods": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/codes.ts:100"
+			]
+		}
+	}
+}

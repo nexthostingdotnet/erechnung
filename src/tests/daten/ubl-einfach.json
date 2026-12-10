@@ -1,0 +1,198 @@
+{
+    "datei": {
+        "id": 101,
+        "name": "ubl-einfach.xml",
+        "mime": "application/xml",
+        "groesse": 4794,
+        "pdf": false
+    },
+    "erkennung": {
+        "syntax": "ubl",
+        "profil": "xrechnung",
+        "version": "3.0",
+        "gutschrift": false,
+        "kennung": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+        "format": "xrechnung-ubl",
+        "nur_buchungshilfe": false,
+        "eingeschraenkt": false
+    },
+    "rechnung": {
+        "belegtyp": "380",
+        "nummer": "RE-2026-0042",
+        "datum": "2026-11-03",
+        "faellig": "2026-12-03",
+        "waehrung": "EUR",
+        "steuerwaehrung": null,
+        "kaeufer_referenz": "04011000-12345-67",
+        "bestellnr": "B-77",
+        "auftragsnr": null,
+        "vertragsnr": null,
+        "projekt": null,
+        "vorherige_rechnung": null,
+        "vorherige_datum": null,
+        "prozess": "urn:fdc:peppol.eu:2017:poacc:billing:01:1.0",
+        "kennung": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+        "bemerkungen": [
+            "Testrechnung"
+        ],
+        "leistungsdatum": null,
+        "zeitraum_von": null,
+        "zeitraum_bis": null,
+        "verkaeufer": {
+            "name": "Muster Lieferant GmbH",
+            "handelsname": null,
+            "kennung": null,
+            "register": null,
+            "ust_id": "DE123456789",
+            "steuernr": null,
+            "e_adresse": "rechnung@lieferant.example",
+            "anschrift": {
+                "strasse": "Musterweg 1",
+                "zusatz": null,
+                "plz": "01067",
+                "ort": "Dresden",
+                "region": null,
+                "land": "DE"
+            },
+            "kontakt": {
+                "name": "Anna Beispiel",
+                "telefon": "+49 351 000000",
+                "email": "anna@lieferant.example"
+            }
+        },
+        "kaeufer": {
+            "name": "Kunde AG",
+            "handelsname": null,
+            "kennung": null,
+            "register": null,
+            "ust_id": null,
+            "steuernr": null,
+            "e_adresse": "eingang@kunde.example",
+            "anschrift": {
+                "strasse": "Kundenstr. 5",
+                "zusatz": null,
+                "plz": "10115",
+                "ort": "Berlin",
+                "region": null,
+                "land": "DE"
+            },
+            "kontakt": {
+                "name": null,
+                "telefon": null,
+                "email": null
+            }
+        },
+        "zahlungsempfaenger": null,
+        "steuervertreter": null,
+        "lieferung": {
+            "name": null,
+            "ort_kennung": null,
+            "anschrift": {
+                "strasse": null,
+                "zusatz": null,
+                "plz": null,
+                "ort": null,
+                "region": null,
+                "land": null
+            }
+        },
+        "zahlung": {
+            "art_code": "58",
+            "art_text": null,
+            "verwendungszweck": "RE-2026-0042",
+            "konten": [
+                {
+                    "iban": "DE02120300000000202051",
+                    "name": "Muster Lieferant GmbH",
+                    "bic": null
+                }
+            ],
+            "karte": null,
+            "mandat": null,
+            "glaeubiger_id": null,
+            "belastetes_konto": null,
+            "bedingungen": "Zahlbar innerhalb 30 Tagen"
+        },
+        "zuabschlaege": [],
+        "steuern": [
+            {
+                "kategorie": "S",
+                "satz": "19",
+                "basis": "200.00",
+                "betrag": "38.00",
+                "befreiungsgrund": null,
+                "befreiungs_code": null
+            }
+        ],
+        "summen": {
+            "positionen": "200.00",
+            "abschlaege": null,
+            "zuschlaege": null,
+            "netto": "200.00",
+            "steuer": "38.00",
+            "steuer_steuerwaehrung": null,
+            "brutto": "238.00",
+            "vorausbezahlt": null,
+            "rundung": null,
+            "zahlbetrag": "238.00"
+        },
+        "positionen": [
+            {
+                "id": "1",
+                "notiz": null,
+                "menge": "2",
+                "einheit": "HUR",
+                "netto": "150.00",
+                "preis": "75.00",
+                "preisbasis": null,
+                "name": "Beratung",
+                "beschreibung": null,
+                "artikelnr": null,
+                "kaeufer_artikelnr": null,
+                "steuerkategorie": "S",
+                "steuersatz": "19",
+                "von": null,
+                "bis": null,
+                "bestellposition": null,
+                "art": null,
+                "eltern": null
+            },
+            {
+                "id": "2",
+                "notiz": null,
+                "menge": "1",
+                "einheit": "C62",
+                "netto": "50.00",
+                "preis": "50.00",
+                "preisbasis": null,
+                "name": "Anfahrt",
+                "beschreibung": null,
+                "artikelnr": null,
+                "kaeufer_artikelnr": null,
+                "steuerkategorie": "S",
+                "steuersatz": "19",
+                "von": null,
+                "bis": null,
+                "bestellposition": null,
+                "art": null,
+                "eltern": null
+            }
+        ],
+        "positionen_gekuerzt": false,
+        "anhaenge": [
+            {
+                "nr": 1,
+                "id": "Anlage-1",
+                "beschreibung": "Stundenzettel",
+                "url": null,
+                "dateiname": "stunden.csv",
+                "mime": "text/csv",
+                "groesse": 27
+            }
+        ]
+    },
+    "auffaellig": [],
+    "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- Synthetische Testrechnung (frei erfunden), Nexthosting, AGPL-3.0-or-later -->\n<ubl:Invoice xmlns:ubl=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\">\n  <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</cbc:CustomizationID>\n  <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>\n  <cbc:ID>RE-2026-0042</cbc:ID>\n  <cbc:IssueDate>2026-11-03</cbc:IssueDate>\n  <cbc:DueDate>2026-12-03</cbc:DueDate>\n  <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>\n  <cbc:Note>Testrechnung</cbc:Note>\n  <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>\n  <cbc:BuyerReference>04011000-12345-67</cbc:BuyerReference>\n  <cac:OrderReference><cbc:ID>B-77</cbc:ID></cac:OrderReference>\n  <cac:AdditionalDocumentReference>\n    <cbc:ID>Anlage-1</cbc:ID>\n    <cbc:DocumentDescription>Stundenzettel</cbc:DocumentDescription>\n    <cac:Attachment><cbc:EmbeddedDocumentBinaryObject mimeCode=\"text/csv\" filename=\"stunden.csv\">ZGF0dW07c3R1bmRlbgoyMDI2LTExLTAxOzgK</cbc:EmbeddedDocumentBinaryObject></cac:Attachment>\n  </cac:AdditionalDocumentReference>\n  <cac:AccountingSupplierParty><cac:Party>\n    <cbc:EndpointID schemeID=\"EM\">rechnung@lieferant.example</cbc:EndpointID>\n    <cac:PostalAddress><cbc:StreetName>Musterweg 1</cbc:StreetName><cbc:CityName>Dresden</cbc:CityName><cbc:PostalZone>01067</cbc:PostalZone><cac:Country><cbc:IdentificationCode>DE</cbc:IdentificationCode></cac:Country></cac:PostalAddress>\n    <cac:PartyTaxScheme><cbc:CompanyID>DE123456789</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>\n    <cac:PartyLegalEntity><cbc:RegistrationName>Muster Lieferant GmbH</cbc:RegistrationName></cac:PartyLegalEntity>\n    <cac:Contact><cbc:Name>Anna Beispiel</cbc:Name><cbc:Telephone>+49 351 000000</cbc:Telephone><cbc:ElectronicMail>anna@lieferant.example</cbc:ElectronicMail></cac:Contact>\n  </cac:Party></cac:AccountingSupplierParty>\n  <cac:AccountingCustomerParty><cac:Party>\n    <cbc:EndpointID schemeID=\"EM\">eingang@kunde.example</cbc:EndpointID>\n    <cac:PostalAddress><cbc:StreetName>Kundenstr. 5</cbc:StreetName><cbc:CityName>Berlin</cbc:CityName><cbc:PostalZone>10115</cbc:PostalZone><cac:Country><cbc:IdentificationCode>DE</cbc:IdentificationCode></cac:Country></cac:PostalAddress>\n    <cac:PartyLegalEntity><cbc:RegistrationName>Kunde AG</cbc:RegistrationName></cac:PartyLegalEntity>\n  </cac:Party></cac:AccountingCustomerParty>\n  <cac:PaymentMeans>\n    <cbc:PaymentMeansCode>58</cbc:PaymentMeansCode>\n    <cbc:PaymentID>RE-2026-0042</cbc:PaymentID>\n    <cac:PayeeFinancialAccount><cbc:ID>DE02120300000000202051</cbc:ID><cbc:Name>Muster Lieferant GmbH</cbc:Name></cac:PayeeFinancialAccount>\n  </cac:PaymentMeans>\n  <cac:PaymentTerms><cbc:Note>Zahlbar innerhalb 30 Tagen</cbc:Note></cac:PaymentTerms>\n  <cac:TaxTotal>\n    <cbc:TaxAmount currencyID=\"EUR\">38.00</cbc:TaxAmount>\n    <cac:TaxSubtotal>\n      <cbc:TaxableAmount currencyID=\"EUR\">200.00</cbc:TaxableAmount>\n      <cbc:TaxAmount currencyID=\"EUR\">38.00</cbc:TaxAmount>\n      <cac:TaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>19</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:TaxCategory>\n    </cac:TaxSubtotal>\n  </cac:TaxTotal>\n  <cac:LegalMonetaryTotal>\n    <cbc:LineExtensionAmount currencyID=\"EUR\">200.00</cbc:LineExtensionAmount>\n    <cbc:TaxExclusiveAmount currencyID=\"EUR\">200.00</cbc:TaxExclusiveAmount>\n    <cbc:TaxInclusiveAmount currencyID=\"EUR\">238.00</cbc:TaxInclusiveAmount>\n    <cbc:PayableAmount currencyID=\"EUR\">238.00</cbc:PayableAmount>\n  </cac:LegalMonetaryTotal>\n  <cac:InvoiceLine>\n    <cbc:ID>1</cbc:ID>\n    <cbc:InvoicedQuantity unitCode=\"HUR\">2</cbc:InvoicedQuantity>\n    <cbc:LineExtensionAmount currencyID=\"EUR\">150.00</cbc:LineExtensionAmount>\n    <cac:Item><cbc:Name>Beratung</cbc:Name><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>19</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item>\n    <cac:Price><cbc:PriceAmount currencyID=\"EUR\">75.00</cbc:PriceAmount></cac:Price>\n  </cac:InvoiceLine>\n  <cac:InvoiceLine>\n    <cbc:ID>2</cbc:ID>\n    <cbc:InvoicedQuantity unitCode=\"C62\">1</cbc:InvoicedQuantity>\n    <cbc:LineExtensionAmount currencyID=\"EUR\">50.00</cbc:LineExtensionAmount>\n    <cac:Item><cbc:Name>Anfahrt</cbc:Name><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>19</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item>\n    <cac:Price><cbc:PriceAmount currencyID=\"EUR\">50.00</cbc:PriceAmount></cac:Price>\n  </cac:InvoiceLine>\n</ubl:Invoice>\n",
+    "bericht": null,
+    "pruefen_moeglich": false
+}

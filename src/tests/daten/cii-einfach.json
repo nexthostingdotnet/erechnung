@@ -1,0 +1,166 @@
+{
+    "datei": {
+        "id": 102,
+        "name": "cii-einfach.xml",
+        "mime": "application/xml",
+        "groesse": 4131,
+        "pdf": false
+    },
+    "erkennung": {
+        "syntax": "cii",
+        "profil": "facturx-en16931",
+        "version": "",
+        "gutschrift": false,
+        "kennung": "urn:cen.eu:en16931:2017",
+        "format": "facturx-cii",
+        "nur_buchungshilfe": false,
+        "eingeschraenkt": false
+    },
+    "rechnung": {
+        "belegtyp": "380",
+        "nummer": "CII-77",
+        "datum": "2026-11-05",
+        "faellig": "2026-12-05",
+        "waehrung": "EUR",
+        "steuerwaehrung": null,
+        "kaeufer_referenz": "LEITWEG-1",
+        "bestellnr": null,
+        "auftragsnr": null,
+        "vertragsnr": null,
+        "projekt": null,
+        "vorherige_rechnung": null,
+        "vorherige_datum": null,
+        "prozess": null,
+        "kennung": "urn:cen.eu:en16931:2017",
+        "bemerkungen": [],
+        "leistungsdatum": null,
+        "zeitraum_von": null,
+        "zeitraum_bis": null,
+        "verkaeufer": {
+            "name": "Beispiel Hosting UG",
+            "handelsname": null,
+            "kennung": null,
+            "register": null,
+            "ust_id": "DE987654321",
+            "steuernr": null,
+            "e_adresse": null,
+            "anschrift": {
+                "strasse": "Hauptstr. 9",
+                "zusatz": null,
+                "plz": "80331",
+                "ort": "München",
+                "region": null,
+                "land": "DE"
+            },
+            "kontakt": {
+                "name": null,
+                "telefon": null,
+                "email": null
+            }
+        },
+        "kaeufer": {
+            "name": "Kunde AG",
+            "handelsname": null,
+            "kennung": null,
+            "register": null,
+            "ust_id": null,
+            "steuernr": null,
+            "e_adresse": null,
+            "anschrift": {
+                "strasse": null,
+                "zusatz": null,
+                "plz": "10115",
+                "ort": "Berlin",
+                "region": null,
+                "land": "DE"
+            },
+            "kontakt": {
+                "name": null,
+                "telefon": null,
+                "email": null
+            }
+        },
+        "zahlungsempfaenger": null,
+        "steuervertreter": null,
+        "lieferung": {
+            "name": null,
+            "ort_kennung": null,
+            "anschrift": {
+                "strasse": null,
+                "zusatz": null,
+                "plz": null,
+                "ort": null,
+                "region": null,
+                "land": null
+            }
+        },
+        "zahlung": {
+            "art_code": "58",
+            "art_text": null,
+            "verwendungszweck": null,
+            "konten": [
+                {
+                    "iban": "DE02120300000000202051",
+                    "name": null,
+                    "bic": null
+                }
+            ],
+            "karte": null,
+            "mandat": null,
+            "glaeubiger_id": null,
+            "belastetes_konto": null,
+            "bedingungen": null
+        },
+        "zuabschlaege": [],
+        "steuern": [
+            {
+                "kategorie": "S",
+                "satz": "19",
+                "basis": "100.00",
+                "betrag": "19.00",
+                "befreiungsgrund": null,
+                "befreiungs_code": null
+            }
+        ],
+        "summen": {
+            "positionen": "100.00",
+            "abschlaege": null,
+            "zuschlaege": null,
+            "netto": "100.00",
+            "steuer": "19.00",
+            "steuer_steuerwaehrung": null,
+            "brutto": "119.00",
+            "vorausbezahlt": null,
+            "rundung": null,
+            "zahlbetrag": "119.00"
+        },
+        "positionen": [
+            {
+                "id": "1",
+                "notiz": null,
+                "menge": "1",
+                "einheit": "MON",
+                "netto": "100.00",
+                "preis": "100.00",
+                "preisbasis": null,
+                "name": "Server-Miete",
+                "beschreibung": null,
+                "artikelnr": null,
+                "kaeufer_artikelnr": null,
+                "steuerkategorie": "S",
+                "steuersatz": "19",
+                "von": null,
+                "bis": null,
+                "bestellposition": null,
+                "art": null,
+                "eltern": null
+            }
+        ],
+        "positionen_gekuerzt": false,
+        "anhaenge": []
+    },
+    "auffaellig": [],
+    "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- Synthetische Testrechnung (frei erfunden), Nexthosting, AGPL-3.0-or-later -->\n<rsm:CrossIndustryInvoice xmlns:rsm=\"urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100\" xmlns:ram=\"urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100\" xmlns:udt=\"urn:un:unece:uncefact:data:standard:UnqualifiedDataType:100\">\n  <rsm:ExchangedDocumentContext>\n    <ram:GuidelineSpecifiedDocumentContextParameter><ram:ID>urn:cen.eu:en16931:2017</ram:ID></ram:GuidelineSpecifiedDocumentContextParameter>\n  </rsm:ExchangedDocumentContext>\n  <rsm:ExchangedDocument>\n    <ram:ID>CII-77</ram:ID>\n    <ram:TypeCode>380</ram:TypeCode>\n    <ram:IssueDateTime><udt:DateTimeString format=\"102\">20261105</udt:DateTimeString></ram:IssueDateTime>\n  </rsm:ExchangedDocument>\n  <rsm:SupplyChainTradeTransaction>\n    <ram:IncludedSupplyChainTradeLineItem>\n      <ram:AssociatedDocumentLineDocument><ram:LineID>1</ram:LineID></ram:AssociatedDocumentLineDocument>\n      <ram:SpecifiedTradeProduct><ram:Name>Server-Miete</ram:Name></ram:SpecifiedTradeProduct>\n      <ram:SpecifiedLineTradeAgreement><ram:NetPriceProductTradePrice><ram:ChargeAmount>100.00</ram:ChargeAmount></ram:NetPriceProductTradePrice></ram:SpecifiedLineTradeAgreement>\n      <ram:SpecifiedLineTradeDelivery><ram:BilledQuantity unitCode=\"MON\">1</ram:BilledQuantity></ram:SpecifiedLineTradeDelivery>\n      <ram:SpecifiedLineTradeSettlement>\n        <ram:ApplicableTradeTax><ram:TypeCode>VAT</ram:TypeCode><ram:CategoryCode>S</ram:CategoryCode><ram:RateApplicablePercent>19</ram:RateApplicablePercent></ram:ApplicableTradeTax>\n        <ram:SpecifiedTradeSettlementLineMonetarySummation><ram:LineTotalAmount>100.00</ram:LineTotalAmount></ram:SpecifiedTradeSettlementLineMonetarySummation>\n      </ram:SpecifiedLineTradeSettlement>\n    </ram:IncludedSupplyChainTradeLineItem>\n    <ram:ApplicableHeaderTradeAgreement>\n      <ram:BuyerReference>LEITWEG-1</ram:BuyerReference>\n      <ram:SellerTradeParty>\n        <ram:Name>Beispiel Hosting UG</ram:Name>\n        <ram:PostalTradeAddress><ram:PostcodeCode>80331</ram:PostcodeCode><ram:LineOne>Hauptstr. 9</ram:LineOne><ram:CityName>München</ram:CityName><ram:CountryID>DE</ram:CountryID></ram:PostalTradeAddress>\n        <ram:SpecifiedTaxRegistration><ram:ID schemeID=\"VA\">DE987654321</ram:ID></ram:SpecifiedTaxRegistration>\n      </ram:SellerTradeParty>\n      <ram:BuyerTradeParty>\n        <ram:Name>Kunde AG</ram:Name>\n        <ram:PostalTradeAddress><ram:PostcodeCode>10115</ram:PostcodeCode><ram:CityName>Berlin</ram:CityName><ram:CountryID>DE</ram:CountryID></ram:PostalTradeAddress>\n      </ram:BuyerTradeParty>\n    </ram:ApplicableHeaderTradeAgreement>\n    <ram:ApplicableHeaderTradeDelivery/>\n    <ram:ApplicableHeaderTradeSettlement>\n      <ram:InvoiceCurrencyCode>EUR</ram:InvoiceCurrencyCode>\n      <ram:SpecifiedTradeSettlementPaymentMeans>\n        <ram:TypeCode>58</ram:TypeCode>\n        <ram:PayeePartyCreditorFinancialAccount><ram:IBANID>DE02120300000000202051</ram:IBANID></ram:PayeePartyCreditorFinancialAccount>\n      </ram:SpecifiedTradeSettlementPaymentMeans>\n      <ram:ApplicableTradeTax><ram:CalculatedAmount>19.00</ram:CalculatedAmount><ram:TypeCode>VAT</ram:TypeCode><ram:BasisAmount>100.00</ram:BasisAmount><ram:CategoryCode>S</ram:CategoryCode><ram:RateApplicablePercent>19</ram:RateApplicablePercent></ram:ApplicableTradeTax>\n      <ram:SpecifiedTradePaymentTerms><ram:DueDateDateTime><udt:DateTimeString format=\"102\">20261205</udt:DateTimeString></ram:DueDateDateTime></ram:SpecifiedTradePaymentTerms>\n      <ram:SpecifiedTradeSettlementHeaderMonetarySummation>\n        <ram:LineTotalAmount>100.00</ram:LineTotalAmount>\n        <ram:TaxBasisTotalAmount>100.00</ram:TaxBasisTotalAmount>\n        <ram:TaxTotalAmount currencyID=\"EUR\">19.00</ram:TaxTotalAmount>\n        <ram:GrandTotalAmount>119.00</ram:GrandTotalAmount>\n        <ram:DuePayableAmount>119.00</ram:DuePayableAmount>\n      </ram:SpecifiedTradeSettlementHeaderMonetarySummation>\n    </ram:ApplicableHeaderTradeSettlement>\n  </rsm:SupplyChainTradeTransaction>\n</rsm:CrossIndustryInvoice>\n",
+    "bericht": null,
+    "pruefen_moeglich": false
+}

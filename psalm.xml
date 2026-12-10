@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<!--
+  - SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
+  - SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<psalm
+	errorLevel="1"
+	resolveFromConfigFile="true"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns="https://getpsalm.org/schema/config"
+	xsi:schemaLocation="https://getpsalm.org/schema/config vendor-bin/psalm/vendor/vimeo/psalm/config.xsd"
+	findUnusedBaselineEntry="true"
+	findUnusedCode="true"
+	phpVersion="8.2"
+>
+	<projectFiles>
+		<directory name="lib" />
+		<ignoreFiles>
+			<directory name="vendor" />
+		</ignoreFiles>
+	</projectFiles>
+	<stubs>
+		<file name="tests/stubs/oc_storage_wrapper.php" preloadClasses="true" />
+		<file name="tests/stubs/nextcloud_intern.php" preloadClasses="true" />
+	</stubs>
+	<extraFiles>
+		<directory name="vendor" />
+	</extraFiles>
+	<issueHandlers>
+		<!-- Entity::$id setzt das Framework beim Laden aus der Datenbank -->
+		<PropertyNotSetInConstructor>
+			<errorLevel type="suppress">
+				<directory name="lib/Db" />
+			</errorLevel>
+		</PropertyNotSetInConstructor>
+		<!-- Entity-Felder werden über die magischen Setter/Getter des Frameworks benutzt -->
+		<PossiblyUnusedProperty>
+			<errorLevel type="suppress">
+				<directory name="lib/Db" />
+			</errorLevel>
+		</PossiblyUnusedProperty>
+		<!-- Dienste baut der DI-Container -->
+		<PossiblyUnusedMethod>
+			<errorLevel type="suppress">
+				<referencedMethod name="*::__construct" />
+			</errorLevel>
+		</PossiblyUnusedMethod>
+		<!-- Psalm prüft die Rümpfe von Klassen nicht, die von der gestubbten internen Klasse
+		     OC\Files\Storage\Wrapper\Wrapper erben. StorageHuelle deckt der Sperr-Test ab. -->
+		<UnusedMethod>
+			<errorLevel type="suppress">
+				<file name="lib/Sperre/StorageHuelle.php" />
+			</errorLevel>
+		</UnusedMethod>
+		<UnusedProperty>
+			<errorLevel type="suppress">
+				<file name="lib/Sperre/StorageHuelle.php" />
+			</errorLevel>
+		</UnusedProperty>
+		<PossiblyUnusedParam>
+			<errorLevel type="suppress">
+				<file name="lib/Sperre/StorageHuelle.php" />
+			</errorLevel>
+		</PossiblyUnusedParam>
+	</issueHandlers>
+</psalm>
