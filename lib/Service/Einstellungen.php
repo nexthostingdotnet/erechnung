@@ -19,15 +19,20 @@ class Einstellungen {
 	public const PRUEFDIENST_URL = 'https://pruefung.nexthosting.net';
 
 	/**
-	 * Öffentliche Schlüssel für die Berichts-Signatur (kid => Base64 der 32 Bytes). Werden beim Aufsetzen des Dienstes
-	 * eingetragen (dienste/pruefdienst/betrieb/schluessel.md); bis dahin leer = ohne config.php keine Prüfung möglich.
+	 * Öffentliche Schlüssel für die Berichts-Signatur des Prüfdienstes (kid => Base64 der 32 Bytes). Ein Bericht gilt
+	 * nur, wenn seine Signatur zu einem dieser Schlüssel passt; weitere können über config.php
+	 * ('erechnung.pruefdienst_schluessel') ergänzt werden.
 	 *
 	 * @var array<string, string>
 	 */
 	public const PRUEFDIENST_SCHLUESSEL = [
-		'bericht-2026a' => 'ZcWW5CuwPPhLzqd6KEQNRTapALdQZX6hzBqRzCMztek=', // aktiv, apps01
-		'bericht-2026b' => 'xJq6BTBUEjdmO7z1Odt5y5Gmh2fTo8YPNeOq/X6lGa0=', // Reserve, offline
+		'bericht-2026a' => 'ZcWW5CuwPPhLzqd6KEQNRTapALdQZX6hzBqRzCMztek=', // aktiver Schlüssel
+		'bericht-2026b' => 'xJq6BTBUEjdmO7z1Odt5y5Gmh2fTo8YPNeOq/X6lGa0=', // Reserveschlüssel
 	];
+
+	/** Vorgaben der Tagesgrenze je Postfach (Sicherheit-6 Nr. 133) */
+	public const MAIL_TAGESGRENZE_ANZAHL = 500;
+	public const MAIL_TAGESGRENZE_MB = 1000;
 
 	public function __construct(
 		private IAppConfig $appConfig,
@@ -83,6 +88,42 @@ class Einstellungen {
 
 	public function scanStandSetzen(int $id): void {
 		$this->appConfig->setValueInt(Application::APP_ID, 'scan_stand', $id);
+	}
+
+	/**
+	 * Tagesgrenze je Postfach (Sicherheit-6 Nr. 133): höchstens so viele Mails und so viele MB am Tag (UTC). 0 = ohne
+	 * Grenze. Einstellbar mit occ config:app:set erechnung mail_tagesgrenze_anzahl|mail_tagesgrenze_mb --value=… --type=integer
+	 *
+	 * @return array{anzahl: int, mb: int}
+	 */
+	public function mailTagesgrenze(): array {
+		return [
+			'anzahl' => max(0, $this->appConfig->getValueInt(Application::APP_ID, 'mail_tagesgrenze_anzahl', self::MAIL_TAGESGRENZE_ANZAHL)),
+			'mb' => max(0, $this->appConfig->getValueInt(Application::APP_ID, 'mail_tagesgrenze_mb', self::MAIL_TAGESGRENZE_MB)),
+		];
+	}
+
+	/**
+	 * Verbrauch eines Postfachs am Tag $tag (Y-m-d, UTC); an einem neuen Tag beginnt er bei null.
+	 *
+	 * @return array{tag: string, anzahl: int, bytes: int, gemeldet: bool}
+	 */
+	public function mailVerbrauch(int $postfachId, string $tag): array {
+		/** @var mixed $j */
+		$j = json_decode($this->appConfig->getValueString(Application::APP_ID, 'mail_verbrauch_' . $postfachId, ''), true);
+		if (!is_array($j) || ($j['tag'] ?? null) !== $tag) {
+			return ['tag' => $tag, 'anzahl' => 0, 'bytes' => 0, 'gemeldet' => false];
+		}
+		/** @var mixed $anzahl */
+		$anzahl = $j['anzahl'] ?? 0;
+		/** @var mixed $bytes */
+		$bytes = $j['bytes'] ?? 0;
+		return ['tag' => $tag, 'anzahl' => is_int($anzahl) ? $anzahl : 0, 'bytes' => is_int($bytes) ? $bytes : 0, 'gemeldet' => ($j['gemeldet'] ?? false) === true];
+	}
+
+	/** @param array{tag: string, anzahl: int, bytes: int, gemeldet: bool} $verbrauch */
+	public function mailVerbrauchSetzen(int $postfachId, array $verbrauch): void {
+		$this->appConfig->setValueString(Application::APP_ID, 'mail_verbrauch_' . $postfachId, (string)json_encode($verbrauch));
 	}
 
 	/** Zeitpunkt der letzten Sammel-Benachrichtigung „neue Belege“ je Ablage (höchstens eine je 15 Minuten). */

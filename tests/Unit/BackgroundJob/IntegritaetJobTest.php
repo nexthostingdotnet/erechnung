@@ -26,8 +26,12 @@ use Psr\Log\NullLogger;
 class IntegritaetJobTest extends TestCase {
 	/** @var array<string, int> */
 	private array $werte = [];
+	/** @var array<string, string> */
+	private array $texte = [];
 	private int $sperrLaeufe = 0;
 	private bool $sperreStirbt = false;
+	/** @var (\Closure(int): void)|null */
+	private ?\Closure $sperrStand = null;
 	/** @var list<array{string, array<string, mixed>}> */
 	private array $meldungen = [];
 	/** @var list<string> */
@@ -39,6 +43,14 @@ class IntegritaetJobTest extends TestCase {
 		$config->method('setValueInt')->willReturnCallback(function (string $app, string $k, int $v): bool {
 			$this->werte[$k] = $v;
 			return true;
+		});
+		$config->method('getValueString')->willReturnCallback(fn (string $app, string $k, string $d = ''): string => $this->texte[$k] ?? $d);
+		$config->method('setValueString')->willReturnCallback(function (string $app, string $k, string $v): bool {
+			$this->texte[$k] = $v;
+			return true;
+		});
+		$config->method('deleteKey')->willReturnCallback(function (string $app, string $k): void {
+			unset($this->werte[$k], $this->texte[$k]);
 		});
 		return $config;
 	}
@@ -64,6 +76,9 @@ class IntegritaetJobTest extends TestCase {
 		$sperre = $this->createMock(SperreService::class);
 		$sperre->method('integritaet')->willReturnCallback(function (int $nach): array {
 			$this->sperrLaeufe++;
+			if ($this->sperrStand !== null) {
+				($this->sperrStand)($nach);
+			}
 			if ($this->sperreStirbt) {
 				throw new \RuntimeException('Speicher erschöpft');
 			}
@@ -113,6 +128,30 @@ class IntegritaetJobTest extends TestCase {
 		self::lauf($j);
 		self::lauf($j);
 		self::assertSame(1, $this->sperrLaeufe, 'zweiter Lauf in derselben Woche prüft nichts');
+	}
+
+	/**
+	 * Sicherheit-6 Nr. 146: Während die App aus war, griffen keine Sperren. Nach dem Wiedereinschalten (neuer Job, neue
+	 * ID) läuft sofort eine volle Runde, auch mitten in der Woche und von vorn.
+	 */
+	public function testNachWiedereinschaltenSofortVolleRunde(): void {
+		$j = $this->sperrJob();
+		$j->setId('41');
+		self::lauf($j);
+		self::lauf($j);
+		self::assertSame(1, $this->sperrLaeufe);
+		$this->werte['integritaet_stand'] = 500;
+		$neu = $this->sperrJob();
+		$neu->setId('42');
+		$stand = -1;
+		$this->sperrStand = static function (int $nach) use (&$stand): void {
+			$stand = $nach;
+		};
+		self::lauf($neu);
+		self::assertSame(2, $this->sperrLaeufe, 'neue Runde trotz gleicher Woche');
+		self::assertSame(0, $stand, 'von vorn');
+		self::lauf($neu);
+		self::assertSame(2, $this->sperrLaeufe, 'danach wieder wöchentlich');
 	}
 
 	public function testAbsturzBeimAnkerSetztKeineRundeUndWirdGemeldet(): void {

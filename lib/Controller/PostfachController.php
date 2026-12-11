@@ -61,6 +61,7 @@ class PostfachController extends Controller {
 		}
 		return new JSONResponse(['postfaecher' => array_map(fn (Postfach $pf): array => $pf->jsonSerialize() + [
 			'abgebrochen' => count($this->mails->mitStatus($pf->getId(), Abruf::ABGEBROCHEN)),
+			'nicht_verarbeitet' => count($this->mails->mitStatus($pf->getId(), Abruf::FEHLER)),
 		], $this->postfaecher->fuerAblage($id))]);
 	}
 
@@ -155,7 +156,7 @@ class PostfachController extends Controller {
 		return new JSONResponse(['ok' => true, 'neu' => $neu]);
 	}
 
-	/** Übersprungene Mails (zweimal abgebrochen) noch einmal versuchen (Sicherheit-4 Nr. 100b). */
+	/** Übersprungene (zweimal abgebrochen) und nicht verarbeitete Mails noch einmal versuchen (Sicherheit-4 Nr. 100b, Sicherheit-6 Nr. 133). */
 	#[Plus('mail')]
 	#[AuthorizedAdminSetting(settings: AdminSettings::class)]
 	#[FrontpageRoute(verb: 'POST', url: '/api/v1/admin/postfaecher/{id}/erneut', requirements: ['id' => '\d+'])]

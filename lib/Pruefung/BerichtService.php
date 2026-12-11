@@ -11,6 +11,7 @@ use OCA\ERechnung\Db\Beleg;
 use OCA\ERechnung\Db\BelegMapper;
 use OCA\ERechnung\Db\Bericht;
 use OCA\ERechnung\Db\BerichtMapper;
+use OCA\ERechnung\Eingang\Verarbeitung;
 use OCA\ERechnung\Leser\KeineRechnung;
 use OCA\ERechnung\Leser\RechnungsLeser;
 use OCA\ERechnung\Lizenz\Lizenz;
@@ -48,6 +49,32 @@ class BerichtService {
 
 	public function erlaubt(): bool {
 		return $this->einstellungen->pruefdienstAn() && $this->zugang->erlaubt();
+	}
+
+	/**
+	 * SHA-256 des XML, das jetzt in der Datei steckt (bei PDF das eingebettete), für den Vergleich mit einem gespeicherten
+	 * Bericht (Sicherheit-6 Nr. 134). Ist die Datei noch die eingegangene (sha256_datei), gilt sha256_xml des Belegs,
+	 * ohne die PDF noch einmal zu zerlegen. Null, wenn die Datei zu groß oder nicht lesbar ist.
+	 */
+	public function aktuellerXmlHash(File $d, ?Beleg $b): ?string {
+		try {
+			if ($d->getSize() > Verarbeitung::MAX_DATEI) {
+				return null;
+			}
+			$bytes = $d->getContent();
+		} catch (\Throwable) {
+			return null;
+		}
+		$xmlBeleg = $b?->getSha256Xml();
+		if ($b !== null && $xmlBeleg !== null && hash_equals($b->getSha256Datei(), hash('sha256', $bytes))) {
+			return $xmlBeleg;
+		}
+		try {
+			$x = $this->leser->xmlAus($bytes);
+		} catch (\Throwable) {
+			return null;
+		}
+		return $x === null ? null : hash('sha256', $x['xml']);
 	}
 
 	/**

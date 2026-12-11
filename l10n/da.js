@@ -17,6 +17,10 @@ OC.L10N.register(
             "%n faktura markeret som betalt",
             "%n fakturaer markeret som betalt"
         ],
+        "_%n mail could not be processed, for example because the storage is full. It is still in the mailbox._::_%n mails could not be processed, for example because the storage is full. They are still in the mailbox._": [
+            "%n mail kunne ikke behandles, for eksempel fordi lageret er fuldt. Den ligger stadig i mailboxen.",
+            "%n mails kunne ikke behandles, for eksempel fordi lageret er fuldt. De ligger stadig i mailboxen."
+        ],
         "_%n mail was skipped because processing it stopped twice. It is still in the mailbox._::_%n mails were skipped because processing them stopped twice. They are still in the mailbox._": [
             "%n mail blev sprunget over, fordi behandlingen af den stoppede to gange. Den ligger stadig i mailboxen.",
             "%n mails blev sprunget over, fordi behandlingen af dem stoppede to gange. De ligger stadig i mailboxen."
@@ -65,10 +69,12 @@ OC.L10N.register(
         "%s Plus": "%s Plus",
         "%s Plus has ended": "%s Plus er udløbet",
         "%s Plus: this key is already used on another Nextcloud": "%s Plus: denne nøgle bruges allerede på en anden Nextcloud",
+        "A file in an inbox folder was moved to the folder \"%s\" because processing it stopped twice.": "En fil i en inboxmappe blev flyttet til mappen \"%s\", fordi behandlingen af den stoppede to gange.",
         "A hash of the internal instance number and the address. We can read neither the address nor the number from it.": "Et hash af det interne instansnummer og adressen. Vi kan hverken læse adressen eller nummeret ud fra det.",
         "A hash of the internal instance number. We cannot read the number from it.": "Et hash af det interne instansnummer. Selve nummeret kan vi ikke læse ud fra det.",
         "A license key is already stored. A trial is only possible without a key.": "Der er allerede gemt en licensnøgle. En prøveperiode er kun mulig uden nøgle.",
         "A lock on an invoice file was lifted before the end of the retention period": "En lås på en fakturafil blev ophævet før udløbet af opbevaringsperioden",
+        "A mail could not be processed, for example because the storage is full. It is still in the mailbox. You can try it again at the mailbox.": "En mail kunne ikke behandles, for eksempel fordi lageret er fuldt. Den ligger stadig i mailboxen. Du kan prøve igen i mailboxen.",
         "A mail was skipped because processing it stopped twice. You can try it again at the mailbox.": "En mail blev sprunget over, fordi behandlingen af den stoppede to gange. Du kan prøve igen i mailboxen.",
         "A random number": "Et tilfældigt tal",
         "A selected person is in a group with group administrators. They could set a new password for this person and sign in as them, so this person cannot get a role. Please remove the group administrators or choose someone else.": "En valgt person er i en gruppe med gruppeadministratorer. De kunne angive en ny adgangskode til personen og logge ind som vedkommende, så personen kan ikke få en rolle. Fjern gruppeadministratorerne, eller vælg en anden.",
@@ -547,6 +553,7 @@ OC.L10N.register(
         "Our license server does not know this key.": "Vores licensserver kender ikke denne nøgle.",
         "Our license server has not been reachable since {zeit}. Plus keeps running unchanged until {frist}.": "Vores licensserver har ikke kunnet nås siden {zeit}. Plus kører uændret indtil {frist}.",
         "Our license server reported an internal error.": "Vores licensserver har meldt en intern fejl.",
+        "Outdated: the file was changed after this check. The report below belongs to the earlier content. Please check the invoice again.": "Forældet: Filen blev ændret efter denne kontrol. Rapporten nedenfor hører til det tidligere indhold. Kontroller fakturaen igen.",
         "Owner": "Ejer",
         "Owner of the folders": "Mappernes ejer",
         "Owner: {user}": "Ejer: {user}",
@@ -804,6 +811,7 @@ OC.L10N.register(
         "The clock of this server is behind the time of the last license answer. Please check the system time.": "Denne servers ur er bagud i forhold til tidspunktet for det seneste licenssvar. Kontrollér systemtiden.",
         "The connection must be encrypted (SSL/TLS or STARTTLS).": "Forbindelsen skal være krypteret (SSL/TLS eller STARTTLS).",
         "The currency is missing.": "Valutaen mangler.",
+        "The daily limit of a mailbox was reached (%1$s mails or %2$s MB). Further mails stay in the mailbox and are collected the next day.": "Dagsgrænsen for en mailbox er nået (%1$s mails eller %2$s MB). Yderligere mails bliver liggende i mailboxen og hentes den følgende dag.",
         "The daily quota of checks is used up. It starts again at midnight.": "Den daglige kvote af kontroller er opbrugt. Den starter igen ved midnat.",
         "The DATEV package is part of Plus. The CSV export always works.": "DATEV-pakken er en del af Plus. CSV-eksporten virker altid.",
         "The document type is missing.": "Dokumenttypen mangler.",
@@ -827,6 +835,7 @@ OC.L10N.register(
         "The invoice cannot be shown": "Fakturaen kan ikke vises",
         "The invoice date is missing.": "Fakturadatoen mangler.",
         "The invoice date is not a valid date: {ist}": "Fakturadatoen er ikke en gyldig dato: {ist}",
+        "The invoice file was changed or removed after it arrived. It can no longer be checked, approved or marked as paid. Please compare it with the supplier and reject it if needed.": "Fakturafilen blev ændret eller fjernet, efter den kom ind. Den kan ikke længere kontrolleres, godkendes eller markeres som betalt. Sammenlign den med leverandøren, og afvis den om nødvendigt.",
         "The invoice has no line items.": "Fakturaen har ingen fakturalinjer.",
         "The invoice inbox with roles and approval is part of Plus. Viewing e-invoices in Files is always free.": "Fakturainboxen med roller og godkendelse er en del af Plus. Visning af e-fakturaer i Filer er altid gratis.",
         "The invoice is marked as rejected. Please tell why.": "Fakturaen er markeret som afvist. Angiv hvorfor.",

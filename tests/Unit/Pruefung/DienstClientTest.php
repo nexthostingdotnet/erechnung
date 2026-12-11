@@ -83,6 +83,7 @@ class DienstClientTest extends TestCase {
 		self::assertSame('antwort_zu_gross', $r['fehler'] ?? null);
 		self::assertTrue($o['stream'] ?? false, 'Antwort wird gestreamt, nicht ganz geladen');
 		self::assertFalse($o['nextcloud']['allow_local_address'] ?? true);
+		self::assertFalse($o['allow_redirects'] ?? true, 'Sicherheit-6 Nr. 148: keiner Umleitung folgen');
 		self::assertFalse(is_resource($f), 'Stream geschlossen');
 		self::assertNull($this->client('https://pruefung.example', str_repeat('x', DienstClient::MAX_ANTWORT + 1))->stand());
 	}

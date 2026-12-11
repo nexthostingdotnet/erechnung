@@ -90,6 +90,8 @@ export function fehlerText(code: string): string {
 		return t('erechnung', 'Please enter a valid date.')
 	case 'status':
 		return t('erechnung', 'The status has changed in the meantime. Please reload.')
+	case 'datei_veraendert':
+		return t('erechnung', 'The invoice file was changed or removed after it arrived. It can no longer be checked, approved or marked as paid. Please compare it with the supplier and reject it if needed.')
 	case 'aktion':
 		return t('erechnung', 'This action is not possible.')
 	case 'felder':

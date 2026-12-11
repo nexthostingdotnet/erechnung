@@ -12,6 +12,7 @@ use OCA\ERechnung\Db\Ablage;
 use OCA\ERechnung\Db\AblageMapper;
 use OCA\ERechnung\Db\Beleg;
 use OCA\ERechnung\Db\BelegMapper;
+use OCA\ERechnung\Db\Bericht;
 use OCA\ERechnung\Db\BerichtMapper;
 use OCA\ERechnung\Pruefung\BerichtService;
 use OCA\ERechnung\Service\Freigabe;
@@ -37,12 +38,14 @@ class RechnungControllerTest extends TestCase {
 	private BelegMapper&MockObject $belege;
 	private AblageMapper&MockObject $ablagen;
 	private Rechte&MockObject $rechte;
+	private BerichtMapper&MockObject $berichte;
 
 	protected function setUp(): void {
 		$this->berichtService = $this->createMock(BerichtService::class);
 		$this->belege = $this->createMock(BelegMapper::class);
 		$this->ablagen = $this->createMock(AblageMapper::class);
 		$this->rechte = $this->createMock(Rechte::class);
+		$this->berichte = $this->createMock(BerichtMapper::class);
 	}
 
 	/** @param ?bool $download null = keine Freigabe, sonst Freigabe mit permissions.download */
@@ -79,7 +82,7 @@ class RechnungControllerTest extends TestCase {
 		$root = $this->createMock(IRootFolder::class);
 		$root->method('getUserFolder')->willReturn($ordner);
 		return new RechnungController($this->createMock(IRequest::class), $session, $root, RechnungsLeserTest::leser(),
-			$this->createMock(BerichtMapper::class), $this->berichtService, $this->belege, $this->ablagen, $this->rechte);
+			$this->berichte, $this->berichtService, $this->belege, $this->ablagen, $this->rechte);
 	}
 
 	public function testFreigabeHelfer(): void {
@@ -105,6 +108,19 @@ class RechnungControllerTest extends TestCase {
 		$z = $this->controller($this->datei(true))->zeige(9);
 		self::assertIsString($z->getData()['xml']);
 		self::assertTrue($z->getData()['download']);
+	}
+
+	/** Sicherheit-6 Nr. 134: Der Bericht hängt an der Datei-ID; passt er nicht zum aktuellen XML, heißt er „veraltet“. */
+	public function testBerichtZuAnderemInhaltIstVeraltet(): void {
+		$xml = (string)file_get_contents(__DIR__ . '/../../daten/cii-einfach.xml');
+		$passend = new Bericht();
+		$passend->setXmlSha256(hash('sha256', $xml));
+		$alt = new Bericht();
+		$alt->setXmlSha256(hash('sha256', 'früherer Inhalt'));
+		$this->berichte->method('letzterFuerDatei')->willReturnOnConsecutiveCalls($passend, $alt);
+		$c = $this->controller($this->datei(null));
+		self::assertFalse($c->zeige(9)->getData()['bericht']['veraltet']);
+		self::assertTrue($c->zeige(9)->getData()['bericht']['veraltet']);
 	}
 
 	/** Prüfen über die Datei: Beleg nur mitgeben (Prüfergebnis/Verlauf ändern), wenn der Nutzer dort prüfen darf. */

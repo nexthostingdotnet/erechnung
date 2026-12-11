@@ -66,14 +66,34 @@ class Verarbeitung {
 		if ($name === '') {
 			$name = 'beleg';
 		}
+		// Sicherheit-6 Nr. 124: erst lesen, dann ablegen. Stirbt der Prozess beim Lesen, liegt nichts im Eingang, das der
+		// Nachlauf immer wieder anfasst; die Mail selbst fängt der Merker in Mail\Abruf ab.
+		$vorab = strlen($bytes) > self::MAX_DATEI || !$this->lizenz->hat('eingang') ? null : $this->lesen($bytes);
 		$datei = $eingang->newFile($this->ordner->freierName($eingang, $name), $bytes);
-		return $this->verarbeite($a, $datei, $quelle, $mailId, $uid);
+		return $this->verarbeite($a, $datei, $quelle, $mailId, $uid, $vorab);
+	}
+
+	/**
+	 * Datei, deren Verarbeitung wiederholt abbrach (Sicherheit-6 Nr. 124, EingangNachlaufJob): nach „Nicht erkannt“.
+	 */
+	public function abgebrochen(Ablage $a, File $datei): void {
+		$this->nichtErkannt($a, $datei, $this->ordner->eingang($a), 'abgebrochen');
+	}
+
+	/** Gelesene Rechnung oder der Grund, warum es keine ist. */
+	private function lesen(string $bytes): Gelesen|KeineRechnung {
+		try {
+			return $this->leser->lies($bytes);
+		} catch (KeineRechnung $e) {
+			return $e;
+		}
 	}
 
 	/**
 	 * @param 'ordner'|'upload'|'mail' $quelle
+	 * @param Gelesen|KeineRechnung|null $vorab schon gelesener Inhalt genau dieser Datei (nur aus ablegenUndVerarbeiten; null: hier lesen)
 	 */
-	public function verarbeite(Ablage $a, File $datei, string $quelle = 'ordner', ?int $mailId = null, ?string $uid = null): ?Beleg {
+	public function verarbeite(Ablage $a, File $datei, string $quelle = 'ordner', ?int $mailId = null, ?string $uid = null, Gelesen|KeineRechnung|null $vorab = null): ?Beleg {
 		if (!$this->lizenz->hat('eingang')) {
 			return null;
 		}
@@ -99,13 +119,9 @@ class Verarbeitung {
 		$bytes = $datei->getContent();
 		$jetzt = $this->zeit->getTime();
 
-		$gelesen = null;
-		$grund = null;
-		try {
-			$gelesen = $this->leser->lies($bytes);
-		} catch (KeineRechnung $e) {
-			$grund = $e->grund;
-		}
+		$ergebnis = $vorab ?? $this->lesen($bytes);
+		$gelesen = $ergebnis instanceof Gelesen ? $ergebnis : null;
+		$grund = $ergebnis instanceof KeineRechnung ? $ergebnis->grund : null;
 		if ($gelesen === null && !in_array($endung, self::ENDUNGEN_SONSTIG, true)) {
 			$this->nichtErkannt($a, $datei, $eingang, (string)$grund);
 			return null;
@@ -238,7 +254,8 @@ class Verarbeitung {
 		$l = $this->lieferanten->zuordnen($a->getId(), $v['ust_id'], $v['steuernr'], $v['name']);
 		if ($l !== null) {
 			$b->setLieferantId($l->getId());
-			$b->setIbanNeu($this->lieferanten->ibanMerken($l, $b->getIban()) ? 1 : 0);
+			// Sicherheit-6 Nr. 135: nur vergleichen; gemerkt wird die IBAN erst bei Freigabe oder „bezahlt“ (StatusService)
+			$b->setIbanNeu($this->lieferanten->ibanNeu($l, $b->getIban()) ? 1 : 0);
 		}
 	}
 

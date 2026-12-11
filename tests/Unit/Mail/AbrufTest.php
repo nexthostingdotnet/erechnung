@@ -164,6 +164,56 @@ class AbrufTest extends TestCase {
 		$this->assertSame(0, $this->pf->getFehlerZaehler());
 	}
 
+	/**
+	 * Sicherheit-6 Nr. 133, Angriff: Ablage voll (Kontingent). Früher bekam die Mail still „fehler“, galt danach als
+	 * erledigt und kam nie wieder. Jetzt: gezählt, einmal je Postfach gemeldet, über „Erneut versuchen“ wiederholbar.
+	 */
+	public function testNichtVerarbeiteteMailWirdGemeldetUndWiederholbar(): void {
+		$this->verarbeitungWirft = true;
+		$this->box->neu(TestMail::mit([TestMail::xml('a.xml')], '<a@x>'));
+		$this->box->neu(TestMail::mit([TestMail::xml('b.xml')], '<b@x>'));
+		$this->assertSame(2, $this->lauf());
+		$this->assertSame(['fehler' => 2], $this->stati());
+		$this->assertSame([['mail_fehler', ['postfach' => 5, 'uid' => 1]]], $this->meldungen, 'eine Meldung je Postfach');
+		$this->assertStringContainsString('nicht verarbeitet', (string)$this->verlaufEintraege[0][1]);
+		$this->assertSame([], $this->box->flags, 'Mails bleiben unberührt');
+
+		// zweiter Lauf ohne „Erneut versuchen“: nichts Neues (kein Endlosversuch)
+		$this->verarbeitungWirft = false;
+		$this->assertSame(0, $this->lauf());
+		$this->assertSame([], $this->abgelegt);
+
+		$this->assertSame(2, $this->abruf($this->createMock(Fabrik::class))->erneutVersuchen($this->pf));
+		$this->assertSame(0, $this->pf->getLetzteUid());
+		$this->assertContains('postfach:5:mail_fehler', $this->entfernt);
+		$this->assertSame(2, $this->lauf());
+		$this->assertSame(['a.xml', 'b.xml'], array_column($this->abgelegt, 0));
+		$this->assertSame(['verarbeitet' => 2], $this->stati());
+	}
+
+	/** Sicherheit-6 Nr. 133: Tagesgrenze je Postfach; der Rest bleibt im Postfach und kommt am nächsten Tag. */
+	public function testTagesgrenzeHaeltRestImPostfach(): void {
+		$this->tagesgrenze = ['anzahl' => 2, 'mb' => 0];
+		for ($i = 0; $i < 4; $i++) {
+			$this->box->neu(TestMail::mit([TestMail::xml('r' . $i . '.xml')], '<r' . $i . '@x>'));
+		}
+		$this->assertSame(2, $this->lauf());
+		$this->assertSame(2, $this->pf->getLetzteUid(), 'Rest nicht übersprungen');
+		$this->assertSame([['mail_tagesgrenze', ['postfach' => 5, 'anzahl' => 2, 'mb' => 0]]], $this->meldungen);
+		$this->assertSame(0, $this->lauf(), 'am selben Tag nichts mehr');
+		$this->assertCount(1, $this->meldungen, 'einmal am Tag gemeldet');
+		// nächster Tag
+		$this->verbrauch[5]['tag'] = '2000-01-01';
+		$this->assertSame(2, $this->lauf());
+		$this->assertSame(['r0.xml', 'r1.xml', 'r2.xml', 'r3.xml'], array_column($this->abgelegt, 0));
+	}
+
+	public function testTagesgrenzeNachMegabyte(): void {
+		$this->assertFalse(Abruf::grenzeErreicht(['anzahl' => 0, 'mb' => 1], ['tag' => 'x', 'anzahl' => 0, 'bytes' => 0, 'gemeldet' => false], 5 * 1048576), 'erste Mail geht immer');
+		$this->assertTrue(Abruf::grenzeErreicht(['anzahl' => 0, 'mb' => 1], ['tag' => 'x', 'anzahl' => 1, 'bytes' => 1000, 'gemeldet' => false], 1048576));
+		$this->assertFalse(Abruf::grenzeErreicht(['anzahl' => 0, 'mb' => 0], ['tag' => 'x', 'anzahl' => 9999, 'bytes' => PHP_INT_MAX >> 1, 'gemeldet' => false], 1), '0 = ohne Grenze');
+	}
+
 	public function testAbgebrochenerLaufWirdWiederholt(): void {
 		$this->box->neu(TestMail::mit([TestMail::xml()], '<a@x>'));
 		$this->lauf();
@@ -244,7 +294,7 @@ class AbrufTest extends TestCase {
 		$this->entfernt = [];
 		$this->assertSame(1, $this->lauf());
 		$this->assertArrayNotHasKey('abgebrochen', $this->stati(), 'alte Merker weg');
-		$this->assertSame(['postfach:5'], $this->entfernt, 'Benachrichtigung weg');
+		$this->assertSame(['postfach:5:mail_abgebrochen', 'postfach:5:mail_fehler'], $this->entfernt, 'Benachrichtigung weg');
 		$this->assertSame(0, $this->abruf($this->createMock(Fabrik::class))->erneutVersuchen($this->pf));
 		$this->assertSame(1, $this->pf->getLetzteUid());
 	}
@@ -296,7 +346,7 @@ class AbrufTest extends TestCase {
 		$this->lauf();
 		$this->assertSame(1, $this->abruf($this->createMock(Fabrik::class))->erneutVersuchen($this->pf));
 		$this->assertSame(0, $this->pf->getLetzteUid());
-		$this->assertSame(['postfach:5'], $this->entfernt);
+		$this->assertSame(['postfach:5:mail_abgebrochen', 'postfach:5:mail_fehler'], $this->entfernt);
 		$this->assertSame(1, $this->lauf());
 		$this->assertSame(['echt.xml', 'war-gift.xml'], array_column($this->abgelegt, 0), 'die echte Mail nicht doppelt');
 		$this->assertSame(['verarbeitet' => 2], $this->stati());
@@ -348,7 +398,7 @@ class AbrufTest extends TestCase {
 		$this->lauf();
 		$this->assertSame(0, $this->pf->getFehlerZaehler());
 		$this->assertNull($this->pf->getLetzterFehler());
-		$this->assertSame(['postfach:5'], $this->entfernt);
+		$this->assertSame(['postfach:5:abruf_fehler'], $this->entfernt);
 	}
 
 	public function testVerbindungsabbruchMittendrinZaehltAlsFehler(): void {

@@ -19,6 +19,7 @@ use OCA\ERechnung\Lizenz\Lizenz;
 use OCA\ERechnung\Mail\Abruf;
 use OCA\ERechnung\Mail\Fabrik;
 use OCA\ERechnung\Notification\Melder;
+use OCA\ERechnung\Service\Einstellungen;
 use OCA\ERechnung\Service\VerlaufService;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\Files\File;
@@ -52,6 +53,10 @@ trait AbrufAufbau {
 	protected bool $besitzerGeloescht = false;
 	protected int $mailId = 0;
 	protected int $merkerId = 0;
+	/** @var array{anzahl: int, mb: int} */
+	protected array $tagesgrenze = ['anzahl' => Einstellungen::MAIL_TAGESGRENZE_ANZAHL, 'mb' => Einstellungen::MAIL_TAGESGRENZE_MB];
+	/** @var array<int, array{tag: string, anzahl: int, bytes: int, gemeldet: bool}> */
+	protected array $verbrauch = [];
 
 	protected function postfach(array $werte = []): Postfach {
 		$pf = new Postfach();
@@ -155,8 +160,8 @@ trait AbrufAufbau {
 		$melder->method('anAdmins')->willReturnCallback(function (string $b, array $d): void {
 			$this->meldungen[] = [$b, $d];
 		});
-		$melder->method('entferne')->willReturnCallback(function (string $typ, string $id): void {
-			$this->entfernt[] = $typ . ':' . $id;
+		$melder->method('entferne')->willReturnCallback(function (string $typ, string $id, ?string $betreff = null): void {
+			$this->entfernt[] = $typ . ':' . $id . ($betreff === null ? '' : ':' . $betreff);
 		});
 
 		$verlauf = $this->createMock(VerlaufService::class);
@@ -167,7 +172,15 @@ trait AbrufAufbau {
 		$zeit = $this->createMock(ITimeFactory::class);
 		$zeit->method('getTime')->willReturn(1765400000);
 
-		return new Abruf($pm, $mm, $am, $v, $o, $fabrik, $sperren, $lizenz, $melder, $verlauf, $zeit, new NullLogger(), $nutzer);
+		$einstellungen = $this->createMock(Einstellungen::class);
+		$einstellungen->method('mailTagesgrenze')->willReturnCallback(fn (): array => $this->tagesgrenze);
+		$einstellungen->method('mailVerbrauch')->willReturnCallback(fn (int $pfId, string $tag): array => ($this->verbrauch[$pfId]['tag'] ?? null) === $tag
+			? $this->verbrauch[$pfId] : ['tag' => $tag, 'anzahl' => 0, 'bytes' => 0, 'gemeldet' => false]);
+		$einstellungen->method('mailVerbrauchSetzen')->willReturnCallback(function (int $pfId, array $v): void {
+			$this->verbrauch[$pfId] = $v;
+		});
+
+		return new Abruf($pm, $mm, $am, $v, $o, $fabrik, $sperren, $lizenz, $melder, $verlauf, $zeit, new NullLogger(), $nutzer, $einstellungen);
 	}
 
 	/** @return array<string, int> Status => Anzahl */

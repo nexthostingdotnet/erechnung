@@ -158,6 +158,9 @@ class BelegController extends Controller {
 		$dubletteVon = $b->getDubletteVon();
 		$original = $dubletteVon === null ? null : $this->belege->finde($dubletteVon);
 		$bericht = $this->berichte->letzterFuerBeleg($b->getId());
+		// Sicherheit-6 Nr. 134: Passt der Bericht nicht mehr zum aktuellen Inhalt, sagt die Ansicht „veraltet“
+		$datei = $bericht === null ? null : $this->ordner->datei($a, $b->getFileId());
+		$berichtAnzeige = $bericht?->alsAnzeige($datei === null ? null : $this->berichtService->aktuellerXmlHash($datei, $b));
 		return new JSONResponse([
 			'beleg' => $b->alsDetail(),
 			'ablage' => ['id' => $a->getId(), 'name' => $a->getName(), 'vier_augen' => $a->getVierAugen() === 1],
@@ -166,7 +169,7 @@ class BelegController extends Controller {
 			'pruefen_moeglich' => $b->getArt() === 'erechnung' && $this->berichtService->erlaubt() && $this->rechte->darf($this->uid(), $a, 'pruefen'),
 			'pruefdienst_an' => $this->berichtService->dienstAn(),
 			'original' => $original === null || $original->getAblageId() !== $a->getId() ? null : $original->alsListe(),
-			'bericht' => $bericht?->alsArray(),
+			'bericht' => $berichtAnzeige,
 			'verlauf' => array_map(static fn ($v): array => $v->alsArray(), $this->verlauf->fuerBeleg($b->getId())),
 		]);
 	}

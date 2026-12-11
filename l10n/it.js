@@ -21,6 +21,11 @@ OC.L10N.register(
             "%n fatture contrassegnate come pagate",
             "%n fatture contrassegnate come pagate"
         ],
+        "_%n mail could not be processed, for example because the storage is full. It is still in the mailbox._::_%n mails could not be processed, for example because the storage is full. They are still in the mailbox._": [
+            "%n email non ha potuto essere elaborata, ad esempio perché lo spazio di archiviazione è pieno. È ancora nella casella di posta.",
+            "%n email non hanno potuto essere elaborate, ad esempio perché lo spazio di archiviazione è pieno. Sono ancora nella casella di posta.",
+            "%n email non hanno potuto essere elaborate, ad esempio perché lo spazio di archiviazione è pieno. Sono ancora nella casella di posta."
+        ],
         "_%n mail was skipped because processing it stopped twice. It is still in the mailbox._::_%n mails were skipped because processing them stopped twice. They are still in the mailbox._": [
             "%n email è stata saltata perché la sua elaborazione si è interrotta due volte. È ancora nella casella di posta.",
             "%n email sono state saltate perché la loro elaborazione si è interrotta due volte. Sono ancora nella casella di posta.",
@@ -78,10 +83,12 @@ OC.L10N.register(
         "%s Plus": "%s Plus",
         "%s Plus has ended": "%s Plus è terminato",
         "%s Plus: this key is already used on another Nextcloud": "%s Plus: questa chiave è già usata su un altro Nextcloud",
+        "A file in an inbox folder was moved to the folder \"%s\" because processing it stopped twice.": "Un file nella cartella inbox è stato spostato nella cartella \"%s\" perché la sua elaborazione si è interrotta due volte.",
         "A hash of the internal instance number and the address. We can read neither the address nor the number from it.": "Un hash del numero interno dell'istanza e dell'indirizzo. Da esso non possiamo ricavare né l'indirizzo né il numero.",
         "A hash of the internal instance number. We cannot read the number from it.": "Un hash del numero interno dell'istanza. Da esso non possiamo ricavare il numero stesso.",
         "A license key is already stored. A trial is only possible without a key.": "È già salvata una chiave di licenza. La prova è possibile solo senza chiave.",
         "A lock on an invoice file was lifted before the end of the retention period": "Un blocco su un file di fattura è stato rimosso prima della fine del periodo di conservazione",
+        "A mail could not be processed, for example because the storage is full. It is still in the mailbox. You can try it again at the mailbox.": "Un'email non ha potuto essere elaborata, ad esempio perché lo spazio di archiviazione è pieno. È ancora nella casella di posta. Puoi riprovare dalla casella di posta.",
         "A mail was skipped because processing it stopped twice. You can try it again at the mailbox.": "Un’email è stata saltata perché la sua elaborazione si è interrotta due volte. Puoi riprovare dalla casella di posta.",
         "A random number": "Un numero casuale",
         "A selected person is in a group with group administrators. They could set a new password for this person and sign in as them, so this person cannot get a role. Please remove the group administrators or choose someone else.": "Una persona selezionata si trova in un gruppo con amministratori di gruppo. Potrebbero impostare una nuova password per questa persona e accedere al suo posto, quindi non può ricevere un ruolo. Rimuovi gli amministratori di gruppo o scegli un'altra persona.",
@@ -560,6 +567,7 @@ OC.L10N.register(
         "Our license server does not know this key.": "Il nostro server delle licenze non conosce questa chiave.",
         "Our license server has not been reachable since {zeit}. Plus keeps running unchanged until {frist}.": "Il nostro server delle licenze non è raggiungibile dalle {zeit}. Plus continua a funzionare invariato fino a {frist}.",
         "Our license server reported an internal error.": "Il nostro server delle licenze ha segnalato un errore interno.",
+        "Outdated: the file was changed after this check. The report below belongs to the earlier content. Please check the invoice again.": "Non aggiornato: il file è stato modificato dopo questo controllo. Il rapporto qui sotto si riferisce al contenuto precedente. Controlla di nuovo la fattura.",
         "Owner": "Proprietario",
         "Owner of the folders": "Proprietario delle cartelle",
         "Owner: {user}": "Proprietario: {user}",
@@ -817,6 +825,7 @@ OC.L10N.register(
         "The clock of this server is behind the time of the last license answer. Please check the system time.": "L'orologio di questo server è indietro rispetto all'ora dell'ultima risposta di licenza. Controlla l'ora di sistema.",
         "The connection must be encrypted (SSL/TLS or STARTTLS).": "La connessione deve essere crittografata (SSL/TLS o STARTTLS).",
         "The currency is missing.": "Manca la valuta.",
+        "The daily limit of a mailbox was reached (%1$s mails or %2$s MB). Further mails stay in the mailbox and are collected the next day.": "È stato raggiunto il limite giornaliero di una casella di posta (%1$s email o %2$s MB). Le altre email restano nella casella e vengono prelevate il giorno successivo.",
         "The daily quota of checks is used up. It starts again at midnight.": "La quota giornaliera di controlli è esaurita. Ricomincia a mezzanotte.",
         "The DATEV package is part of Plus. The CSV export always works.": "Il pacchetto DATEV fa parte di Plus. L’esportazione CSV funziona sempre.",
         "The document type is missing.": "Manca il tipo di documento.",
@@ -840,6 +849,7 @@ OC.L10N.register(
         "The invoice cannot be shown": "Impossibile mostrare la fattura",
         "The invoice date is missing.": "Manca la data della fattura.",
         "The invoice date is not a valid date: {ist}": "La data della fattura non è una data valida: {ist}",
+        "The invoice file was changed or removed after it arrived. It can no longer be checked, approved or marked as paid. Please compare it with the supplier and reject it if needed.": "Il file della fattura è stato modificato o rimosso dopo il suo arrivo. Non può più essere controllato, approvato o contrassegnato come pagato. Confrontalo con il fornitore e rifiutalo se necessario.",
         "The invoice has no line items.": "La fattura non ha righe.",
         "The invoice inbox with roles and approval is part of Plus. Viewing e-invoices in Files is always free.": "L’inbox delle fatture con ruoli e approvazione fa parte di Plus. La visualizzazione delle fatture elettroniche in File è sempre gratuita.",
         "The invoice is marked as rejected. Please tell why.": "La fattura è contrassegnata come rifiutata. Indica il motivo.",

@@ -16,7 +16,8 @@ use OCP\IAppConfig;
 use Psr\Log\LoggerInterface;
 
 /**
- * Integritätsprüfung gesperrter Dateien: läuft stündlich in Blöcken von 200, eine volle Runde je Woche.
+ * Integritätsprüfung gesperrter Dateien: läuft stündlich in Blöcken von 200, eine volle Runde je Woche, und sofort
+ * nach dem Wiedereinschalten der App (Sicherheit-6 Nr. 146, siehe run()).
  *
  * Sicherheit-5 Nr. 114b: Versuche je Stück werden vor dem Stück gezählt. Stirbt PHP darin (Speicher, Zeitlimit) oder
  * wirft es, bleibt die Zahl stehen; beim MELDEN_AB-ten Versuch am selben Stück bekommen die Admins eine Nachricht.
@@ -44,6 +45,15 @@ class IntegritaetJob extends TimedJob {
 	protected function run($argument): void {
 		$jetzt = $this->time->getTime();
 		$app = Application::APP_ID;
+		// Sicherheit-6 Nr. 146: Sperren greifen nur, solange die App aktiv ist. Beim Deaktivieren entfernt der
+		// Uninstall-Schritt diesen Job, beim Einschalten legt Nextcloud ihn neu an (neue Job-ID, sofort fällig). Eine
+		// neue ID heißt also: Die App war aus (oder ist neu) – dann sofort eine volle Runde, nicht erst nach einer Woche.
+		$jobId = $this->getId();
+		if ($this->config->getValueString($app, 'integritaet_job', '') !== $jobId) {
+			$this->config->setValueString($app, 'integritaet_job', $jobId);
+			$this->config->deleteKey($app, 'integritaet_stand');
+			$this->config->deleteKey($app, 'integritaet_runde');
+		}
 		$stand = $this->config->getValueInt($app, 'integritaet_stand', 0);
 		$runde = $this->config->getValueInt($app, 'integritaet_runde', 0);
 		if ($stand === 0 && $jetzt - $runde < 7 * 86400) {

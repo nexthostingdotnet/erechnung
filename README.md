@@ -25,12 +25,32 @@ Plus keeps working for 14 days. If Plus ends, all data stays readable and export
 
 With Plus and the check service switched on, the app sends each invoice XML to be checked to the check service of Nexthosting (server in Germany). It is checked in memory and deleted right away; nothing is stored. An administrator has to agree to this first (data processing on behalf, Art. 28 GDPR).
 
+## Mail import limits
+
+Each mailbox collects at most 500 mails and 1000 MB per day (UTC). Further mails stay in the mailbox and are
+collected the next day; the administrators get one notification per mailbox and day. The limits can be changed
+(0 = no limit):
+
+```
+occ config:app:set erechnung mail_tagesgrenze_anzahl --value=500 --type=integer
+occ config:app:set erechnung mail_tagesgrenze_mb --value=1000 --type=integer
+```
+
+A mail that could not be processed (for example because the storage is full) stays untouched in the mailbox. It is
+counted at the mailbox, reported to the administrators and collected again with “Try again”.
+
 ## Uninstall (Deinstallation)
 
 Disabling or removing the app keeps all data. Nextcloud runs the app's uninstall steps already when the app is
 disabled (also when Nextcloud disables it itself during an upgrade), so these steps only remove background jobs and
-notifications. Tables, history (Verlauf), locks (Sperren) and settings stay, and the app works again as before
-when it is enabled again.
+notifications. Tables, history (Verlauf), lock entries (Sperren) and settings stay.
+
+**Locks only protect files while the app is enabled.** The protection is part of the running app. While the app is
+disabled (also when Nextcloud disables it during an upgrade), locked invoice files can be changed, moved and deleted
+like any other file. When the app is enabled again, the locks apply again, and the next background job run checks
+all locked files at once (not only after a week). Missing or changed files are reported to the administrators and
+marked in the list of locks in the admin settings. If the licence key was removed when the app was disabled by hand,
+Plus stays off until the key is entered again.
 
 To delete the data on purpose:
 
@@ -40,8 +60,9 @@ occ app:remove erechnung                # remove the app files
 ```
 
 The command first writes `erechnung-abschluss-YYYY-MM-DD.zip` into every archive folder (invoices as CSV, invoices,
-history, locks, reports, suppliers, exports and roles as JSON; never mailbox passwords). Only if this worked for
-every archive it drops the tables, removes the app's migration entries and deletes the app settings except the
+history, locks, reports, suppliers, exports and roles as JSON, plus the history anchor file; never mailbox
+passwords). Only if this worked for every archive it drops the tables, removes the app's migration entries, deletes
+the history anchor files in the app data and deletes the app settings except the
 licence keys (`lizenz*`, these belong to the licence package and its own uninstall step). The invoice files themselves stay where they are and are no longer locked. Without
 `--bestaetigen` the command changes nothing.
 

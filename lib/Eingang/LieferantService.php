@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace OCA\ERechnung\Eingang;
 
+use OCA\ERechnung\Db\Beleg;
 use OCA\ERechnung\Db\Lieferant;
 use OCA\ERechnung\Db\LieferantMapper;
 use OCP\DB\Exception as DbFehler;
@@ -76,17 +77,32 @@ class LieferantService {
 		}
 	}
 
-	/** Merkt die IBAN; true, wenn sie von der zuletzt gesehenen abweicht (Warnzeichen für Rechnungsbetrug). */
-	public function ibanMerken(Lieferant $l, ?string $iban): bool {
+	/**
+	 * True, wenn die IBAN von der zuletzt bestätigten abweicht (Warnzeichen für Rechnungsbetrug). Merkt sich nichts.
+	 *
+	 * Sicherheit-6 Nr. 135: Früher merkte schon der Eingang die IBAN. Eine Fälschung mit Täter-IBAN löste die Warnung
+	 * aus und wurde abgelehnt; die zweite Fälschung kam dann ohne Warnung, und die nächste echte Rechnung bekam sie.
+	 */
+	public function ibanNeu(Lieferant $l, ?string $iban): bool {
 		if ($iban === null || $iban === '') {
 			return false;
 		}
 		$vorher = $l->getLetzteIban();
-		if ($vorher === $iban) {
-			return false;
+		return $vorher !== null && $vorher !== $iban;
+	}
+
+	/** IBAN eines freigegebenen oder bezahlten Belegs als bekannt merken (StatusService). */
+	public function ibanBestaetigen(Beleg $b): void {
+		$iban = $b->getIban();
+		$id = $b->getLieferantId();
+		if ($iban === null || $iban === '' || $id === null) {
+			return;
+		}
+		$l = $this->mapper->finde($id);
+		if ($l === null || $l->getAblageId() !== $b->getAblageId() || $l->getLetzteIban() === $iban) {
+			return;
 		}
 		$l->setLetzteIban($iban);
 		$this->mapper->update($l);
-		return $vorher !== null;
 	}
 }

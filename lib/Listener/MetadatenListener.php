@@ -31,6 +31,8 @@ class MetadatenListener implements IEventListener {
 	public const FORMAT = 'erechnung-format';
 	public const PROFIL = 'erechnung-profil';
 	private const MAX_XML = 20 * 1024 * 1024;
+	/** Bis zu dieser Größe wird XML beim Hochladen sofort gelesen, größere Dateien im Hintergrund */
+	private const MAX_XML_SOFORT = 2 * 1024 * 1024;
 	private const MAX_PDF = PdfAnhang::MAX_PDF;
 
 	public function __construct(
@@ -59,7 +61,10 @@ class MetadatenListener implements IEventListener {
 		}
 		$meta = $event->getMetadata();
 		try {
-			if ($istXml) {
+			if ($istXml && $event instanceof MetadataLiveEvent && $node->getSize() > self::MAX_XML_SOFORT) {
+				// Sicherheit-7: große XML-Dateien nie im Web-Request lesen, sondern im Hintergrund (zweites Netz zum Vorlauf)
+				$event->requestBackgroundJob();
+			} elseif ($istXml) {
 				$this->xml($node, $meta);
 			} elseif ($event instanceof MetadataLiveEvent) {
 				$event->requestBackgroundJob();

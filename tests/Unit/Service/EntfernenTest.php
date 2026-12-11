@@ -14,12 +14,14 @@ use OCA\ERechnung\Db\BelegMapper;
 use OCA\ERechnung\Eingang\Ordner;
 use OCA\ERechnung\Export\ExportService;
 use OCA\ERechnung\Service\Entfernen;
+use OCA\ERechnung\Service\VerlaufAnker;
 use OCA\ERechnung\Tests\Unit\Hilfe\QbAttrappe;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\Files\File;
 use OCP\Files\Folder;
 use OCP\Files\IAppData;
 use OCP\Files\NotFoundException;
+use OCP\Files\SimpleFS\ISimpleFile;
 use OCP\Files\SimpleFS\ISimpleFolder;
 use OCP\IAppConfig;
 use OCP\IDBConnection;
@@ -111,6 +113,51 @@ class EntfernenTest extends TestCase {
 		}));
 		self::assertStringContainsString('abschluss/ablage-3-abschluss-', $meldungen[0][0]);
 		self::assertFalse($meldungen[0][1]);
+	}
+
+	/**
+	 * Sicherheit-6 Nr. 148: Anker-Dateien des Verlaufs blieben nach dem Entfernen in den App-Daten liegen, und der
+	 * Filter für Zugangsdaten suchte die Spalte „passwort“ statt „passwort_enc“.
+	 */
+	public function testAnkerInsZipUndDanachGeloeschtOhneZugangsdaten(): void {
+		$this->eineAblage();
+		$this->db = $this->createMock(IDBConnection::class);
+		$this->db->method('tableExists')->willReturn(true);
+		$this->db->method('getQueryBuilder')->willReturnCallback(fn () => $this->qb([['id' => 1, 'passwort_enc' => 'GEHEIM-ENC']]));
+		$this->ordner->method('ablage')->willThrowException(new NotFoundException('Konto weg'));
+		$zipInhalt = '';
+		$abschluss = $this->createMock(ISimpleFolder::class);
+		$abschluss->method('newFile')->willReturnCallback(function (string $n, string $inhalt) use (&$zipInhalt): ISimpleFile {
+			$zipInhalt = $inhalt;
+			return $this->createMock(ISimpleFile::class);
+		});
+		$ankerDatei = $this->createMock(ISimpleFile::class);
+		$ankerDatei->method('getContent')->willReturn("2026-12-10 3 abc s1:sig\n");
+		$anker = $this->createMock(ISimpleFolder::class);
+		$anker->method('fileExists')->with('ablage-3.txt')->willReturn(true);
+		$anker->method('getFile')->willReturn($ankerDatei);
+		$anker->expects(self::once())->method('delete');
+		$appData = $this->createMock(IAppData::class);
+		$appData->method('getFolder')->willReturnCallback(static function (string $name) use ($anker): ISimpleFolder {
+			if ($name === VerlaufAnker::ORDNER) {
+				return $anker;
+			}
+			throw new NotFoundException($name);
+		});
+		$appData->method('newFolder')->willReturn($abschluss);
+		$this->config->method('getKeys')->willReturn([]);
+		self::assertTrue($this->dienst((string)tempnam(sys_get_temp_dir(), 'ent'), $appData)->alles(static function (): void {
+		}));
+		$tmp = (string)tempnam(sys_get_temp_dir(), 'zip');
+		file_put_contents($tmp, $zipInhalt);
+		$zip = new \ZipArchive();
+		self::assertTrue($zip->open($tmp));
+		self::assertSame("2026-12-10 3 abc s1:sig\n", $zip->getFromName('verlauf-anker.txt'));
+		for ($i = 0; $i < $zip->numFiles; $i++) {
+			self::assertStringNotContainsString('GEHEIM-ENC', (string)$zip->getFromIndex($i), (string)$zip->getNameIndex($i));
+		}
+		$zip->close();
+		@unlink($tmp);
 	}
 
 	public function testEntferntTabellenUndEinstellungenAusserLizenz(): void {

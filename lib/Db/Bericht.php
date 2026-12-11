@@ -64,4 +64,17 @@ class Bericht extends Eintrag {
 			'erstellt' => $this->erstellt,
 		];
 	}
+
+	/**
+	 * Für die Anzeige neben dem aktuellen Inhalt (Sicherheit-6 Nr. 134): „veraltet“, wenn das XML, das jetzt in der
+	 * Datei steckt, nicht das geprüfte ist (oder nicht mehr gelesen werden kann).
+	 *
+	 * @param ?string $aktuellerXmlHash SHA-256 des aktuellen XML, null = nicht lesbar
+	 * @return array<string, mixed>
+	 */
+	public function alsAnzeige(?string $aktuellerXmlHash): array {
+		return $this->alsArray() + [
+			'veraltet' => $aktuellerXmlHash === null || $this->xmlSha256 === '' || !hash_equals($this->xmlSha256, $aktuellerXmlHash),
+		];
+	}
 }

@@ -29,8 +29,8 @@ use Psr\Log\LoggerInterface;
  * einem Upgrade selbst abschaltet).
  *
  * Ablauf: je Ablage zuerst erechnung-abschluss-JJJJ-MM-TT.zip (Belege als CSV, Belege/Verlauf/Sperren/Berichte/
- * Lieferanten/Exporte/Rollen als JSON) in den Ablage-Ordner schreiben, danach Tabellen, Migrationseinträge und
- * App-Einstellungen (ohne lizenz*) löschen. Die Rechnungsdateien bleiben, sind danach aber nicht mehr gesperrt.
+ * Lieferanten/Exporte/Rollen als JSON, dazu die Anker-Datei des Verlaufs) in den Ablage-Ordner schreiben, danach
+ * Tabellen, Migrationseinträge, Anker-Dateien (App-Daten) und App-Einstellungen (ohne lizenz*) löschen. Die Rechnungsdateien bleiben, sind danach aber nicht mehr gesperrt.
  * Gelingt das Abschluss-ZIP einer Ablage nicht, bleibt alles stehen (lieber Reste als Datenverlust). Ist der Ordner der
  * Ablage nicht erreichbar (Konto des Besitzers gelöscht), landet das ZIP in den App-Daten statt die Entfernung zu blockieren.
  */
@@ -88,8 +88,28 @@ class Entfernen {
 				$this->config->deleteKey(Application::APP_ID, $k);
 			}
 		}
+		// Sicherheit-6 Nr. 148: Die Anker-Dateien des Verlaufs (App-Daten) gehören zu den gelöschten Tabellen; ihr Inhalt
+		// steht im Abschluss-ZIP der jeweiligen Ablage.
+		try {
+			$this->appData->getFolder(VerlaufAnker::ORDNER)->delete();
+		} catch (NotFoundException) {
+		} catch (\Throwable $e) {
+			$melde('Anker-Dateien des Verlaufs nicht gelöscht: ' . $e->getMessage(), true);
+			$this->log->warning('E-Rechnung: Anker-Dateien nicht gelöscht', ['exception' => $e]);
+		}
 		$melde('Tabellen und Einstellungen entfernt.', false);
 		return true;
+	}
+
+	/** Anker-Datei des Verlaufs einer Ablage (für das Abschluss-ZIP); null, wenn es keine gibt. */
+	private function ankerInhalt(Ablage $a): ?string {
+		try {
+			$o = $this->appData->getFolder(VerlaufAnker::ORDNER);
+			$name = VerlaufAnker::dateiname($a->getId());
+			return $o->fileExists($name) ? $o->getFile($name)->getContent() : null;
+		} catch (\Throwable) {
+			return null;
+		}
 	}
 
 	private function abschluss(Ablage $a): string {
@@ -122,6 +142,10 @@ class Entfernen {
 			$berichte = array_merge($berichte, $this->zeilen('erechnung_bericht', 'beleg_id', $teil));
 		}
 		$zip->addFromString('berichte.json', (string)json_encode($berichte, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE));
+		$anker = $this->ankerInhalt($a);
+		if ($anker !== null) {
+			$zip->addFromString('verlauf-anker.txt', $anker);
+		}
 		$zip->addFromString('LIESMICH.txt', 'Abschluss der App „E-Rechnungseingang“ für die Ablage „' . $a->getName() . "“.\r\nErstellt mit occ erechnung:entfernen am " . gmdate('Y-m-d H:i', $this->zeit->getTime()) . " UTC.\r\nDie Rechnungsdateien liegen weiter in der Ablage und sind nicht mehr gesperrt.\r\n");
 		if (!$zip->close()) {
 			throw new \RuntimeException('zip');
@@ -177,8 +201,8 @@ class Entfernen {
 		$r = $qb->executeQuery();
 		$aus = [];
 		while (($z = $r->fetch()) !== false) {
-			// Postfach-Zugangsdaten nie ins ZIP
-			unset($z['passwort']);
+			// Postfach-Zugangsdaten nie ins ZIP (Sicherheit-6 Nr. 148: die Spalte heißt passwort_enc)
+			unset($z['passwort_enc'], $z['passwort']);
 			$aus[] = $z;
 		}
 		$r->closeCursor();

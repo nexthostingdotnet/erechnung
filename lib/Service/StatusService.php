@@ -10,9 +10,12 @@ namespace OCA\ERechnung\Service;
 use OCA\ERechnung\Db\Ablage;
 use OCA\ERechnung\Db\Beleg;
 use OCA\ERechnung\Db\BelegMapper;
+use OCA\ERechnung\Eingang\LieferantService;
+use OCA\ERechnung\Eingang\Ordner;
 use OCA\ERechnung\Event\BelegGeaendert;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\EventDispatcher\IEventDispatcher;
+use OCP\Files\File;
 use OCP\IDBConnection;
 
 /**
@@ -41,6 +44,12 @@ class StatusService {
 		'abgelehnt' => 'neu',
 	];
 
+	/**
+	 * Aktionen, die den Inhalt bestätigen: nur, wenn die Datei noch genau die ist, die eingegangen ist (Sicherheit-6
+	 * Nr. 134). Ablehnen, Verwerfen und Zurücksetzen gehen immer, damit eine veränderte Rechnung abgelehnt werden kann.
+	 */
+	public const INHALT_BESTAETIGEN = ['pruefen', 'freigeben', 'bezahlt', 'behalten'];
+
 	public function __construct(
 		private BelegMapper $belege,
 		private VerlaufService $verlauf,
@@ -48,6 +57,8 @@ class StatusService {
 		private IDBConnection $db,
 		private ITimeFactory $zeit,
 		private IEventDispatcher $events,
+		private Ordner $ordner,
+		private LieferantService $lieferanten,
 	) {
 	}
 
@@ -77,6 +88,11 @@ class StatusService {
 		$grund = trim($daten['grund'] ?? '');
 		if (in_array($aktion, ['ablehnen', 'zurueck', 'verwerfen'], true) && $grund === '') {
 			throw new StatusFehler('grund_fehlt');
+		}
+		// Sicherheit-6 Nr. 134: Status und Prüfbericht hängen an der Datei-ID. Wer den Inhalt unter derselben ID
+		// überschreibt (andere IBAN), darf ihn nicht mit dem Status der alten Fassung durchreichen.
+		if (in_array($aktion, self::INHALT_BESTAETIGEN, true) && !self::unveraendert($this->ordner->datei($a, $b->getFileId()), $b->getSha256Datei())) {
+			throw new StatusFehler('datei_veraendert');
 		}
 		$alt = $b->getStatus();
 		$jetzt = $this->zeit->getTime();
@@ -133,6 +149,10 @@ class StatusService {
 			try {
 				$b = $this->belege->update($b);
 				$this->verlauf->schreibe($a->getId(), $b->getId(), $uid, 'status_' . $aktion, $alt, $neu, $notiz);
+				if ($aktion === 'freigeben' || $aktion === 'bezahlt') {
+					// Sicherheit-6 Nr. 135: erst jetzt gilt die IBAN dieses Lieferanten als bekannt
+					$this->lieferanten->ibanBestaetigen($b);
+				}
 				$this->db->commit();
 			} catch (\Throwable $e) {
 				$this->db->rollBack();
@@ -142,6 +162,28 @@ class StatusService {
 		});
 		$this->events->dispatchTyped(new BelegGeaendert($a, $b, $uid, $aktion, $alt, $neu));
 		return $b;
+	}
+
+	/** Inhalt der Datei noch genau der beim Eingang (SHA-256, gelesen als Strom). Fehlt die Datei: false. */
+	public static function unveraendert(?File $d, string $sha256): bool {
+		if ($d === null || $sha256 === '') {
+			return false;
+		}
+		try {
+			$h = $d->fopen('r');
+		} catch (\Throwable) {
+			return false;
+		}
+		if (!is_resource($h)) {
+			return false;
+		}
+		try {
+			$ctx = hash_init('sha256');
+			hash_update_stream($ctx, $h);
+			return hash_equals($sha256, hash_final($ctx));
+		} finally {
+			fclose($h);
+		}
 	}
 
 	/** @return array{erlaubt: bool, grund: ?string} */

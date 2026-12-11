@@ -11,6 +11,12 @@
 		"%n faktur oznaczonych jako opłacone",
 		"%n faktury oznaczonej jako opłacone"
 	],
+	"_%n mail could not be processed, for example because the storage is full. It is still in the mailbox._::_%n mails could not be processed, for example because the storage is full. They are still in the mailbox._": [
+		"Nie udało się przetworzyć %n wiadomości, na przykład z powodu braku miejsca. Nadal jest w skrzynce pocztowej.",
+		"Nie udało się przetworzyć %n wiadomości, na przykład z powodu braku miejsca. Nadal są w skrzynce pocztowej.",
+		"Nie udało się przetworzyć %n wiadomości, na przykład z powodu braku miejsca. Nadal są w skrzynce pocztowej.",
+		"Nie udało się przetworzyć %n wiadomości, na przykład z powodu braku miejsca. Nadal są w skrzynce pocztowej."
+	],
 	"_%n mail was skipped because processing it stopped twice. It is still in the mailbox._::_%n mails were skipped because processing them stopped twice. They are still in the mailbox._": [
 		"Pominięto %n wiadomość, ponieważ jej przetwarzanie zatrzymało się dwukrotnie. Nadal jest w skrzynce pocztowej.",
 		"Pominięto %n wiadomości, ponieważ ich przetwarzanie zatrzymało się dwukrotnie. Nadal są w skrzynce pocztowej.",
@@ -63,7 +69,9 @@
 	"{name}, version {version}": "{name}, wersja {version}",
 	"{nummer} of {datum}": "{nummer} z dnia {datum}",
 	"{von} to {bis}": "{von} do {bis}",
+	"A file in an inbox folder was moved to the folder \"%s\" because processing it stopped twice.": "Plik w folderze skrzynki odbiorczej został przeniesiony do folderu „%s”, ponieważ jego przetwarzanie zatrzymało się dwukrotnie.",
 	"A lock on an invoice file was lifted before the end of the retention period": "Blokada pliku faktury została zdjęta przed końcem okresu przechowywania",
+	"A mail could not be processed, for example because the storage is full. It is still in the mailbox. You can try it again at the mailbox.": "Nie udało się przetworzyć wiadomości, na przykład z powodu braku miejsca. Nadal jest w skrzynce pocztowej. Możesz spróbować ponownie w skrzynce pocztowej.",
 	"A mail was skipped because processing it stopped twice. You can try it again at the mailbox.": "Wiadomość została pominięta, ponieważ jej przetwarzanie zatrzymało się dwukrotnie. Możesz spróbować ponownie w skrzynce pocztowej.",
 	"A selected person is in a group with group administrators. They could set a new password for this person and sign in as them, so this person cannot get a role. Please remove the group administrators or choose someone else.": "Wybrana osoba należy do grupy z administratorami grupy. Mogliby oni ustawić dla niej nowe hasło i zalogować się jako ta osoba, dlatego nie może otrzymać roli. Usuń administratorów grupy lub wybierz kogoś innego.",
 	"A selected user or group no longer exists.": "Wybrany użytkownik lub grupa już nie istnieje.",
@@ -504,6 +512,7 @@
 	"Optical character reading (OCR) payment credit note": "Nota kredytowa płatności z odczytem optycznym (OCR)",
 	"Other activities": "Inne działania",
 	"ounce": "uncja",
+	"Outdated: the file was changed after this check. The report below belongs to the earlier content. Please check the invoice again.": "Nieaktualne: plik został zmieniony po tym sprawdzeniu. Poniższy raport dotyczy wcześniejszej zawartości. Sprawdź fakturę ponownie.",
 	"Owner": "Właściciel",
 	"Owner of the folders": "Właściciel folderów",
 	"Owner: {user}": "Właściciel: {user}",
@@ -737,6 +746,7 @@
 	"The check took too long. Please try again later.": "Sprawdzanie trwało zbyt długo. Spróbuj ponownie później.",
 	"The connection must be encrypted (SSL/TLS or STARTTLS).": "Połączenie musi być szyfrowane (SSL/TLS lub STARTTLS).",
 	"The currency is missing.": "Brakuje waluty.",
+	"The daily limit of a mailbox was reached (%1$s mails or %2$s MB). Further mails stay in the mailbox and are collected the next day.": "Osiągnięto dzienny limit skrzynki pocztowej (%1$s wiadomości lub %2$s MB). Kolejne wiadomości pozostają w skrzynce i zostaną pobrane następnego dnia.",
 	"The daily quota of checks is used up. It starts again at midnight.": "Dzienny limit sprawdzeń został wykorzystany. Odnowi się o północy.",
 	"The DATEV package is part of Plus. The CSV export always works.": "Pakiet DATEV jest częścią Plus. Eksport CSV działa zawsze.",
 	"The document type is missing.": "Brakuje typu dokumentu.",
@@ -757,6 +767,7 @@
 	"The invoice cannot be shown": "Nie można wyświetlić faktury",
 	"The invoice date is missing.": "Brakuje daty faktury.",
 	"The invoice date is not a valid date: {ist}": "Data faktury nie jest prawidłową datą: {ist}",
+	"The invoice file was changed or removed after it arrived. It can no longer be checked, approved or marked as paid. Please compare it with the supplier and reject it if needed.": "Plik faktury został zmieniony lub usunięty po jej otrzymaniu. Nie można go już sprawdzić, zatwierdzić ani oznaczyć jako opłaconego. Sprawdź u dostawcy i w razie potrzeby odrzuć fakturę.",
 	"The invoice has no line items.": "Faktura nie ma pozycji.",
 	"The invoice inbox with roles and approval is part of Plus. Viewing e-invoices in Files is always free.": "Skrzynka faktur z rolami i zatwierdzaniem jest częścią Plus. Podgląd e-faktur w aplikacji Pliki jest zawsze bezpłatny.",
 	"The invoice is marked as rejected. Please tell why.": "Faktura jest oznaczona jako odrzucona. Podaj powód.",

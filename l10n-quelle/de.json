@@ -7,6 +7,10 @@
 		"%n Rechnung als bezahlt markiert",
 		"%n Rechnungen als bezahlt markiert"
 	],
+	"_%n mail could not be processed, for example because the storage is full. It is still in the mailbox._::_%n mails could not be processed, for example because the storage is full. They are still in the mailbox._": [
+		"%n Mail konnte nicht verarbeitet werden, zum Beispiel weil der Speicher voll ist. Sie liegt noch im Postfach.",
+		"%n Mails konnten nicht verarbeitet werden, zum Beispiel weil der Speicher voll ist. Sie liegen noch im Postfach."
+	],
 	"_%n mail was skipped because processing it stopped twice. It is still in the mailbox._::_%n mails were skipped because processing them stopped twice. They are still in the mailbox._": [
 		"%n Mail wurde übersprungen, weil ihre Verarbeitung zweimal abgebrochen ist. Sie liegt noch im Postfach.",
 		"%n Mails wurden übersprungen, weil ihre Verarbeitung zweimal abgebrochen ist. Sie liegen noch im Postfach."
@@ -43,7 +47,9 @@
 	"{name}, version {version}": "{name}, Version {version}",
 	"{nummer} of {datum}": "{nummer} vom {datum}",
 	"{von} to {bis}": "{von} bis {bis}",
+	"A file in an inbox folder was moved to the folder \"%s\" because processing it stopped twice.": "Eine Datei im Eingangsordner wurde in den Ordner „%s“ verschoben, weil ihre Verarbeitung zweimal abgebrochen ist.",
 	"A lock on an invoice file was lifted before the end of the retention period": "Eine Sperre auf einer Rechnungsdatei wurde vor Ende der Aufbewahrungsfrist aufgehoben",
+	"A mail could not be processed, for example because the storage is full. It is still in the mailbox. You can try it again at the mailbox.": "Eine Mail konnte nicht verarbeitet werden, zum Beispiel weil der Speicher voll ist. Sie liegt noch im Postfach. Du kannst es im Postfach erneut versuchen.",
 	"A mail was skipped because processing it stopped twice. You can try it again at the mailbox.": "Eine Mail wurde übersprungen, weil ihre Verarbeitung zweimal abgebrochen ist. Du kannst es im Postfach erneut versuchen.",
 	"A selected person is in a group with group administrators. They could set a new password for this person and sign in as them, so this person cannot get a role. Please remove the group administrators or choose someone else.": "Eine ausgewählte Person gehört zu einer Gruppe mit Gruppenadministratoren. Diese könnten für die Person ein neues Passwort setzen und sich als sie anmelden, deshalb kann die Person keine Rolle bekommen. Bitte entferne die Gruppenadministratoren oder wähle jemand anderen.",
 	"A selected user or group no longer exists.": "Ein ausgewählter Nutzer oder eine ausgewählte Gruppe existiert nicht mehr.",
@@ -484,6 +490,7 @@
 	"Optical character reading (OCR) payment credit note": "Gutschrift für Zahlung per optischer Zeichenerkennung (OCR)",
 	"Other activities": "Weitere Aktivitäten",
 	"ounce": "Unze",
+	"Outdated: the file was changed after this check. The report below belongs to the earlier content. Please check the invoice again.": "Veraltet: Die Datei wurde nach dieser Prüfung geändert. Der Bericht unten gehört zum früheren Inhalt. Bitte prüfe die Rechnung erneut.",
 	"Owner": "Eigentümer",
 	"Owner of the folders": "Eigentümer der Ordner",
 	"Owner: {user}": "Eigentümer: {user}",
@@ -717,6 +724,7 @@
 	"The check took too long. Please try again later.": "Die Prüfung hat zu lange gedauert. Bitte versuche es später erneut.",
 	"The connection must be encrypted (SSL/TLS or STARTTLS).": "Die Verbindung muss verschlüsselt sein (SSL/TLS oder STARTTLS).",
 	"The currency is missing.": "Die Währung fehlt.",
+	"The daily limit of a mailbox was reached (%1$s mails or %2$s MB). Further mails stay in the mailbox and are collected the next day.": "Das Tageslimit eines Postfachs wurde erreicht (%1$s Mails oder %2$s MB). Weitere Mails bleiben im Postfach und werden am nächsten Tag abgeholt.",
 	"The daily quota of checks is used up. It starts again at midnight.": "Das Tageskontingent an Prüfungen ist aufgebraucht. Es beginnt um Mitternacht von vorn.",
 	"The DATEV package is part of Plus. The CSV export always works.": "Das DATEV-Paket gehört zu Plus. Der CSV-Export funktioniert immer.",
 	"The document type is missing.": "Die Belegart fehlt.",
@@ -737,6 +745,7 @@
 	"The invoice cannot be shown": "Die Rechnung kann nicht angezeigt werden",
 	"The invoice date is missing.": "Das Rechnungsdatum fehlt.",
 	"The invoice date is not a valid date: {ist}": "Das Rechnungsdatum ist kein gültiges Datum: {ist}",
+	"The invoice file was changed or removed after it arrived. It can no longer be checked, approved or marked as paid. Please compare it with the supplier and reject it if needed.": "Die Rechnungsdatei wurde nach dem Eingang geändert oder entfernt. Sie kann nicht mehr geprüft, freigegeben oder als bezahlt markiert werden. Bitte gleiche sie mit dem Lieferanten ab und lehne sie bei Bedarf ab.",
 	"The invoice has no line items.": "Die Rechnung hat keine Positionen.",
 	"The invoice inbox with roles and approval is part of Plus. Viewing e-invoices in Files is always free.": "Der Rechnungseingang mit Rollen und Freigabe gehört zu Plus. E-Rechnungen in Dateien anzusehen ist immer kostenlos.",
 	"The invoice is marked as rejected. Please tell why.": "Die Rechnung ist als abgelehnt markiert. Bitte nenne den Grund.",

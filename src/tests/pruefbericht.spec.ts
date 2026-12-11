@@ -7,7 +7,7 @@ import type { Bericht } from '../dienste/typen.ts'
 import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import Pruefbericht from '../ansicht/Pruefbericht.vue'
-import { pruefFehlerText } from '../dienste/fehler.ts'
+import { fehlerText, pruefFehlerText } from '../dienste/fehler.ts'
 
 vi.mock('@nextcloud/router', () => ({ generateUrl: (p: string) => '/index.php' + p }))
 
@@ -68,6 +68,19 @@ describe('Prüfbericht', () => {
 
 	it('unbekannte Codes fallen auf „nicht verfügbar“ zurück', () => {
 		expect(pruefFehlerText('ganz_neu')).toBe(pruefFehlerText('nicht_erreichbar'))
+	})
+
+	// Sicherheit-6 Nr. 134: Bericht gehört zur Datei-ID, nicht zum Inhalt
+	it('zeigt „veraltet“, wenn der Bericht nicht mehr zum Inhalt passt', () => {
+		const alt = mount(Pruefbericht, { props: { bericht: { ...BERICHT, veraltet: true } } })
+		expect(alt.get('[data-test="pruef-veraltet"]').text()).toContain('Outdated')
+		const aktuell = mount(Pruefbericht, { props: { bericht: { ...BERICHT, veraltet: false } } })
+		expect(aktuell.find('[data-test="pruef-veraltet"]').exists()).toBe(false)
+	})
+
+	it('Statuswechsel an veränderter Datei: verständliche Meldung', () => {
+		expect(fehlerText('datei_veraendert')).toContain('changed')
+		expect(fehlerText('datei_veraendert')).not.toBe(fehlerText('unbekannt'))
 	})
 
 	it('plus_noetig zeigt nur die dezente Plus-Zeile', () => {

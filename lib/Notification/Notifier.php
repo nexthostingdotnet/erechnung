@@ -10,6 +10,7 @@ namespace OCA\ERechnung\Notification;
 use OCA\ERechnung\AppInfo\Application;
 use OCA\ERechnung\Db\BelegMapper;
 use OCA\ERechnung\Db\PostfachMapper;
+use OCA\ERechnung\Eingang\Ordner;
 use OCP\IURLGenerator;
 use OCP\L10N\IFactory;
 use OCP\Notification\INotification;
@@ -22,7 +23,7 @@ use OCP\Notification\UnknownNotificationException;
  * @psalm-api
  */
 class Notifier implements INotifier {
-	private const BETREFFE = ['neue_belege', 'wartet_freigabe', 'abgelehnt', 'abruf_fehler', 'integritaet', 'sperre_aufgehoben', 'plaetze', 'export_fertig', 'verlauf_kette', 'mail_abgebrochen', 'verlauf_anker_fehler', 'integritaet_haengt'];
+	private const BETREFFE = ['neue_belege', 'wartet_freigabe', 'abgelehnt', 'abruf_fehler', 'integritaet', 'sperre_aufgehoben', 'plaetze', 'export_fertig', 'verlauf_kette', 'mail_abgebrochen', 'verlauf_anker_fehler', 'integritaet_haengt', 'datei_abgebrochen', 'mail_fehler', 'mail_tagesgrenze'];
 
 	public function __construct(
 		private IFactory $l10n,
@@ -65,6 +66,9 @@ class Notifier implements INotifier {
 			'abgelehnt' => $l->t('Invoice %s was rejected', [$wer]),
 			'abruf_fehler' => $l->t('Mail import failed repeatedly for a mailbox'),
 			'mail_abgebrochen' => $l->t('A mail was skipped because processing it stopped twice. You can try it again at the mailbox.'),
+			'mail_fehler' => $l->t('A mail could not be processed, for example because the storage is full. It is still in the mailbox. You can try it again at the mailbox.'),
+			'mail_tagesgrenze' => $l->t('The daily limit of a mailbox was reached (%1$s mails or %2$s MB). Further mails stay in the mailbox and are collected the next day.', [(string)(int)($p['anzahl'] ?? 0), (string)(int)($p['mb'] ?? 0)]),
+			'datei_abgebrochen' => $l->t('A file in an inbox folder was moved to the folder "%s" because processing it stopped twice.', [Ordner::NICHT_ERKANNT]),
 			'integritaet' => $l->t('Integrity check: a locked invoice file is missing or was changed'),
 			'sperre_aufgehoben' => $l->t('A lock on an invoice file was lifted before the end of the retention period'),
 			'plaetze' => $l->t('More users have a role in the E-Invoice Inbox than the licence allows'),

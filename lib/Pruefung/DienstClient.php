@@ -67,6 +67,8 @@ class DienstClient {
 				],
 				'timeout' => 30,
 				'http_errors' => false,
+				// Sicherheit-6 Nr. 148: keiner Umleitung folgen (Rechnungs-XML und Schlüssel gehen nur an das Ziel)
+				'allow_redirects' => false,
 				'stream' => true,
 				'nextcloud' => ['allow_local_address' => $ziel['lokal']],
 			]);
@@ -119,6 +121,7 @@ class DienstClient {
 			$a = $this->http->newClient()->get($ziel['url'] . '/v1/stand', [
 				'timeout' => 10,
 				'http_errors' => false,
+				'allow_redirects' => false,
 				'stream' => true,
 				'nextcloud' => ['allow_local_address' => $ziel['lokal']],
 			]);

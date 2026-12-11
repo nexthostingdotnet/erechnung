@@ -16,6 +16,10 @@
             "%n factuur als betaald gemarkeerd",
             "%n facturen als betaald gemarkeerd"
         ],
+        "_%n mail could not be processed, for example because the storage is full. It is still in the mailbox._::_%n mails could not be processed, for example because the storage is full. They are still in the mailbox._": [
+            "%n mail kon niet worden verwerkt, bijvoorbeeld doordat de opslag vol is. Hij staat nog in de mailbox.",
+            "%n mails konden niet worden verwerkt, bijvoorbeeld doordat de opslag vol is. Ze staan nog in de mailbox."
+        ],
         "_%n mail was skipped because processing it stopped twice. It is still in the mailbox._::_%n mails were skipped because processing them stopped twice. They are still in the mailbox._": [
             "%n mail is overgeslagen omdat de verwerking ervan twee keer is gestopt. Hij staat nog in de mailbox.",
             "%n mails zijn overgeslagen omdat de verwerking ervan twee keer is gestopt. Ze staan nog in de mailbox."
@@ -64,10 +68,12 @@
         "%s Plus": "%s Plus",
         "%s Plus has ended": "%s Plus is beëindigd",
         "%s Plus: this key is already used on another Nextcloud": "%s Plus: deze sleutel wordt al gebruikt op een andere Nextcloud",
+        "A file in an inbox folder was moved to the folder \"%s\" because processing it stopped twice.": "Een bestand in een inboxmap is naar de map \"%s\" verplaatst omdat de verwerking ervan twee keer is gestopt.",
         "A hash of the internal instance number and the address. We can read neither the address nor the number from it.": "Een hash van het interne instantienummer en het adres. Hieruit kunnen wij het adres noch het nummer afleiden.",
         "A hash of the internal instance number. We cannot read the number from it.": "Een hash van het interne instantienummer. Het nummer zelf kunnen wij hieruit niet afleiden.",
         "A license key is already stored. A trial is only possible without a key.": "Er is al een licentiesleutel opgeslagen. Een proefperiode is alleen mogelijk zonder sleutel.",
         "A lock on an invoice file was lifted before the end of the retention period": "Een vergrendeling op een factuurbestand is opgeheven vóór het einde van de bewaartermijn",
+        "A mail could not be processed, for example because the storage is full. It is still in the mailbox. You can try it again at the mailbox.": "Een mail kon niet worden verwerkt, bijvoorbeeld doordat de opslag vol is. Hij staat nog in de mailbox. Je kunt het opnieuw proberen in de mailbox.",
         "A mail was skipped because processing it stopped twice. You can try it again at the mailbox.": "Een mail is overgeslagen omdat de verwerking ervan twee keer is gestopt. Je kunt het opnieuw proberen in de mailbox.",
         "A random number": "Een willekeurig getal",
         "A selected person is in a group with group administrators. They could set a new password for this person and sign in as them, so this person cannot get a role. Please remove the group administrators or choose someone else.": "Een geselecteerde persoon zit in een groep met groepsbeheerders. Zij zouden een nieuw wachtwoord voor deze persoon kunnen instellen en als die persoon kunnen inloggen, dus deze persoon kan geen rol krijgen. Verwijder de groepsbeheerders of kies iemand anders.",
@@ -546,6 +552,7 @@
         "Our license server does not know this key.": "Onze licentieserver kent deze sleutel niet.",
         "Our license server has not been reachable since {zeit}. Plus keeps running unchanged until {frist}.": "Onze licentieserver is sinds {zeit} niet bereikbaar. Plus blijft ongewijzigd werken tot {frist}.",
         "Our license server reported an internal error.": "Onze licentieserver heeft een interne fout gemeld.",
+        "Outdated: the file was changed after this check. The report below belongs to the earlier content. Please check the invoice again.": "Verouderd: het bestand is na deze controle gewijzigd. Het onderstaande rapport hoort bij de eerdere inhoud. Controleer de factuur opnieuw.",
         "Owner": "Eigenaar",
         "Owner of the folders": "Eigenaar van de mappen",
         "Owner: {user}": "Eigenaar: {user}",
@@ -803,6 +810,7 @@
         "The clock of this server is behind the time of the last license answer. Please check the system time.": "De klok van deze server loopt achter op het tijdstip van het laatste licentieantwoord. Controleer de systeemtijd.",
         "The connection must be encrypted (SSL/TLS or STARTTLS).": "De verbinding moet versleuteld zijn (SSL/TLS of STARTTLS).",
         "The currency is missing.": "De valuta ontbreekt.",
+        "The daily limit of a mailbox was reached (%1$s mails or %2$s MB). Further mails stay in the mailbox and are collected the next day.": "De daglimiet van een mailbox is bereikt (%1$s mails of %2$s MB). Overige mails blijven in de mailbox staan en worden de volgende dag opgehaald.",
         "The daily quota of checks is used up. It starts again at midnight.": "Het dagelijkse aantal controles is op. Het begint om middernacht opnieuw.",
         "The DATEV package is part of Plus. The CSV export always works.": "Het DATEV-pakket maakt deel uit van Plus. De CSV-export werkt altijd.",
         "The document type is missing.": "Het documenttype ontbreekt.",
@@ -826,6 +834,7 @@
         "The invoice cannot be shown": "De factuur kan niet worden getoond",
         "The invoice date is missing.": "De factuurdatum ontbreekt.",
         "The invoice date is not a valid date: {ist}": "De factuurdatum is geen geldige datum: {ist}",
+        "The invoice file was changed or removed after it arrived. It can no longer be checked, approved or marked as paid. Please compare it with the supplier and reject it if needed.": "Het factuurbestand is na ontvangst gewijzigd of verwijderd. Het kan niet meer worden gecontroleerd, goedgekeurd of als betaald gemarkeerd. Vergelijk het met de leverancier en wijs het zo nodig af.",
         "The invoice has no line items.": "De factuur heeft geen factuurregels.",
         "The invoice inbox with roles and approval is part of Plus. Viewing e-invoices in Files is always free.": "De factuurinbox met rollen en goedkeuring maakt deel uit van Plus. E-facturen bekijken in Bestanden is altijd gratis.",
         "The invoice is marked as rejected. Please tell why.": "De factuur is als afgewezen gemarkeerd. Geef een reden op.",

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 – 2026-12-11
+
+- Security review 6 and 7: a strict check before parsing rejects malformed markup and limits attributes, namespace declarations and nesting, so crafted XML files cannot block the server. Files that stop processing twice are moved to "Not recognised" and reported. Mails that could not be processed are reported and can be retried; daily limit per mailbox (500 mails, 1000 MB by default). A check report is marked as outdated when the file changed afterwards, and status changes are refused for changed files. A new IBAN counts as known only after approval or payment. Locks only apply while the app is enabled; after enabling it again a full integrity check runs at once.
+
 ## 0.1.0 – 2026-12-10
 
 - Detects e-invoices by content (XRechnung UBL/CII, Peppol BIS, EN 16931, ZUGFeRD/Factur-X PDF) and shows them as a readable invoice in Files, with raw data, PDF tab and print view. No contact to our servers.

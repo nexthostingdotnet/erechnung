@@ -93,6 +93,7 @@ class RechnungController extends Controller {
 		}
 		$antwort['download'] = $download;
 		$bericht = $this->berichte->letzterFuerDatei($d->getId());
+		$xmlHash = isset($antwort['xml_sha256']) && is_string($antwort['xml_sha256']) ? $antwort['xml_sha256'] : null;
 		// Beleg zur Datei nur nennen, wenn der Nutzer die Ablage sehen darf (sonst verrät die Antwort nichts)
 		$beleg = $this->belege->mitDatei($d->getId());
 		$ablage = $beleg === null ? null : $this->ablagen->finde($beleg->getAblageId());
@@ -100,7 +101,8 @@ class RechnungController extends Controller {
 			? ['id' => $beleg->getId(), 'ablage_id' => $beleg->getAblageId(), 'status' => $beleg->getStatus()]
 			: null;
 		return new JSONResponse($antwort + [
-			'bericht' => $bericht?->alsArray(),
+			// Sicherheit-6 Nr. 134: Bericht gehört zur Datei-ID; „veraltet“, wenn der Inhalt seitdem ein anderer ist
+			'bericht' => $bericht?->alsAnzeige($xmlHash),
 			'pruefen_moeglich' => $this->berichtService->erlaubt(),
 			'beleg' => $belegInfo,
 		]);
@@ -165,6 +167,7 @@ class RechnungController extends Controller {
 			'rechnung' => $g->rechnung?->alsArray(),
 			'auffaellig' => $g->auffaellig,
 			'xml' => strlen($g->xml) <= self::MAX_ROH ? $g->xml : null,
+			'xml_sha256' => hash('sha256', $g->xml),
 		];
 	}
 
@@ -190,7 +193,8 @@ class RechnungController extends Controller {
 	/** @param array{status: 'ok', bericht: \OCA\ERechnung\Db\Bericht}|array{status: 'fehler', fehler: string, wiederholen: bool} $r */
 	public static function pruefAntwort(array $r): JSONResponse {
 		if (isset($r['bericht'])) {
-			return new JSONResponse(['bericht' => $r['bericht']->alsArray()]);
+			// gerade geprüft: gehört zum aktuellen Inhalt
+			return new JSONResponse(['bericht' => $r['bericht']->alsArray() + ['veraltet' => false]]);
 		}
 		$code = $r['fehler'] ?? 'unbekannt';
 		$status = match ($code) {

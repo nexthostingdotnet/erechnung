@@ -18,9 +18,11 @@ use OCA\ERechnung\Eingang\Ordner;
 use OCA\ERechnung\Eingang\Verarbeitung;
 use OCA\ERechnung\Lizenz\Lizenz;
 use OCA\ERechnung\Notification\Melder;
+use OCA\ERechnung\Service\Einstellungen;
 use OCA\ERechnung\Service\VerlaufService;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\DB\Exception as DbFehler;
+use OCP\Files\NotEnoughSpaceException;
 use OCP\Files\NotFoundException;
 use OCP\IUserManager;
 use OCP\Lock\ILockingProvider;
@@ -33,7 +35,7 @@ use Psr\Log\LoggerInterface;
  * verschieben oder als gelesen + $ERechnung markieren. Mails ohne passenden Anhang, zu große und doppelte Mails
  * bleiben unberührt. Gelöscht wird nie etwas.
  *
- * Status in erechnung_mail: verarbeitet, ohne_anhang, zu_gross, fehler.
+ * Status in erechnung_mail: verarbeitet, ohne_anhang, zu_gross, fehler (wiederholbar, Sicherheit-6 Nr. 133).
  */
 class Abruf {
 	public const MAX_MAILS = 50;
@@ -41,6 +43,8 @@ class Abruf {
 	public const IN_ARBEIT = 'in_arbeit';
 	public const IN_ARBEIT_2 = 'in_arbeit_2';
 	public const ABGEBROCHEN = 'abgebrochen';
+	/** Mail gelesen, aber nicht übernommen (z. B. Speicher voll); bleibt unberührt im Postfach (Sicherheit-6 Nr. 133) */
+	public const FEHLER = 'fehler';
 	public const MAX_GROESSE = 30 * 1024 * 1024;
 	/** Nach so vielen Fehlern in Folge bekommen die Admins eine Benachrichtigung (einmal). */
 	public const FEHLER_MELDEN = 3;
@@ -59,6 +63,7 @@ class Abruf {
 		private ITimeFactory $zeit,
 		private LoggerInterface $log,
 		private IUserManager $nutzer,
+		private Einstellungen $einstellungen,
 	) {
 	}
 
@@ -159,18 +164,31 @@ class Abruf {
 				$pf->setLetzteUid(0);
 				$this->postfaecher->update($pf);
 				// Merker gehören zu den alten UIDs (Sicherheit-5 Nr. 123): Sonst zählten sie weiter als „abgebrochen“
-				// und „Erneut versuchen“ setzte die letzte UID nach alten Nummern zurück.
-				if ($alteGueltigkeit !== null && $this->mails->loescheMerker($pf->getId(), [self::IN_ARBEIT, self::IN_ARBEIT_2, self::ABGEBROCHEN]) > 0) {
+				// und „Erneut versuchen“ setzte die letzte UID nach alten Nummern zurück. Nicht verarbeitete Mails
+				// (Sicherheit-6 Nr. 133) kommen beim Neubeginn ohnehin wieder; ihr Eintrag hielte sie sonst für doppelt.
+				if ($alteGueltigkeit !== null && $this->mails->loescheMerker($pf->getId(), [self::IN_ARBEIT, self::IN_ARBEIT_2, self::ABGEBROCHEN, self::FEHLER]) > 0) {
 					$this->melder->entferne('postfach', (string)$pf->getId(), 'mail_abgebrochen');
+					$this->melder->entferne('postfach', (string)$pf->getId(), 'mail_fehler');
 				}
 			}
 			$uids = array_slice($z->uidsAb($pf->getLetzteUid() + 1), 0, self::MAX_MAILS);
 			$groessen = $z->groessen($uids);
 			$neu = 0;
+			$grenze = $this->einstellungen->mailTagesgrenze();
+			$verbrauch = $this->einstellungen->mailVerbrauch($pf->getId(), gmdate('Y-m-d', $this->zeit->getTime()));
 			foreach ($uids as $uid) {
+				$bytes = isset($groessen[$uid]) && $groessen[$uid] <= self::MAX_GROESSE ? $groessen[$uid] : 0;
+				if (self::grenzeErreicht($grenze, $verbrauch, $bytes)) {
+					// Sicherheit-6 Nr. 133: Rest bleibt im Postfach (letzte UID bleibt davor) und kommt am nächsten Tag
+					$this->grenzeMelden($a, $pf, $grenze, $verbrauch);
+					break;
+				}
 				if (isset($groessen[$uid]) && $this->eineMail($a, $pf, $z, $uid, $groessen[$uid])) {
 					$neu++;
 				}
+				$verbrauch['anzahl']++;
+				$verbrauch['bytes'] += $bytes;
+				$this->einstellungen->mailVerbrauchSetzen($pf->getId(), $verbrauch);
 				$pf->setLetzteUid($uid);
 				$this->postfaecher->update($pf);
 			}
@@ -178,6 +196,39 @@ class Abruf {
 		} finally {
 			$z->abmelden();
 		}
+	}
+
+	/**
+	 * Tagesgrenze erreicht? Die erste Mail des Tages geht immer (auch wenn sie allein über der MB-Grenze liegt).
+	 *
+	 * @param array{anzahl: int, mb: int} $grenze
+	 * @param array{tag: string, anzahl: int, bytes: int, gemeldet: bool} $verbrauch
+	 */
+	public static function grenzeErreicht(array $grenze, array $verbrauch, int $bytes): bool {
+		if ($verbrauch['anzahl'] === 0) {
+			return false;
+		}
+		return ($grenze['anzahl'] > 0 && $verbrauch['anzahl'] >= $grenze['anzahl'])
+			|| ($grenze['mb'] > 0 && $verbrauch['bytes'] + $bytes > $grenze['mb'] * 1048576);
+	}
+
+	/**
+	 * Einmal am Tag je Postfach: Verlauf und Admins.
+	 *
+	 * @param array{anzahl: int, mb: int} $grenze
+	 * @param array{tag: string, anzahl: int, bytes: int, gemeldet: bool} $verbrauch
+	 */
+	private function grenzeMelden(Ablage $a, Postfach $pf, array $grenze, array &$verbrauch): void {
+		if ($verbrauch['gemeldet']) {
+			return;
+		}
+		$verbrauch['gemeldet'] = true;
+		$this->einstellungen->mailVerbrauchSetzen($pf->getId(), $verbrauch);
+		$this->log->warning('E-Rechnung: Tagesgrenze von Postfach {id} erreicht ({anzahl} Mails, {mb} MB)', ['id' => $pf->getId(), 'anzahl' => $verbrauch['anzahl'], 'mb' => intdiv($verbrauch['bytes'], 1048576)]);
+		$this->verlauf->schreibe($a->getId(), null, null, 'mail_hinweis', null, null,
+			sprintf('Postfach %d: Tagesgrenze erreicht (%d Mails, %d MB; Grenze %d Mails, %d MB). Weitere Mails bleiben im Postfach und werden ab dem nächsten Tag (UTC) abgerufen.',
+				$pf->getId(), $verbrauch['anzahl'], intdiv($verbrauch['bytes'], 1048576), $grenze['anzahl'], $grenze['mb']));
+		$this->melder->anAdmins('mail_tagesgrenze', ['postfach' => $pf->getId(), 'anzahl' => $grenze['anzahl'], 'mb' => $grenze['mb']], 'postfach', (string)$pf->getId());
 	}
 
 	/**
@@ -234,6 +285,8 @@ class Abruf {
 	/**
 	 * Übersprungene Mails eines Postfachs noch einmal versuchen (Sicherheit-4 Nr. 100b): Merker „abgebrochen“
 	 * löschen und die letzte UID davor setzen. Schon erfasste Mails dazwischen erkennt der Abruf als doppelt.
+	 * Ebenso Mails mit Status „fehler“ (Sicherheit-6 Nr. 133, z. B. Speicher voll): Ihr Eintrag wird gelöscht, damit der
+	 * Abruf sie nicht mehr für doppelt hält. Anhänge, die vor dem Fehler schon abgelegt waren, landen dann in „Doppelt“.
 	 *
 	 * Läuft unter derselben Sperre wie lauf() (Sicherheit-5 Nr. 114c): Ein gleichzeitiger Abruf schriebe sonst seine
 	 * letzte UID darüber, die Mail käme nie wieder und stünde nirgends mehr. Läuft gerade einer: MailFehler „laeuft“.
@@ -250,7 +303,7 @@ class Abruf {
 		}
 		try {
 			$pf = $this->postfaecher->finde($pf->getId()) ?? $pf;
-			$liste = $this->mails->mitStatus($pf->getId(), self::ABGEBROCHEN);
+			$liste = array_merge($this->mails->mitStatus($pf->getId(), self::ABGEBROCHEN), $this->mails->mitStatus($pf->getId(), self::FEHLER));
 			if ($liste === []) {
 				return 0;
 			}
@@ -263,6 +316,7 @@ class Abruf {
 				$this->postfaecher->update($pf);
 			}
 			$this->melder->entferne('postfach', (string)$pf->getId(), 'mail_abgebrochen');
+			$this->melder->entferne('postfach', (string)$pf->getId(), 'mail_fehler');
 			return count($liste);
 		} finally {
 			$this->sperren->releaseLock($schluessel, ILockingProvider::LOCK_EXCLUSIVE);
@@ -289,6 +343,11 @@ class Abruf {
 			$teile[] = sprintf('%d Teile nicht gelesen (Grenze für Größe nach dem Entpacken %d MB, Verschachtelung, Teilezahl oder Zeit)', $n->nichtGelesen, intdiv(Mime::MAX_DEKODIERT, 1048576));
 		}
 		return $teile === [] ? null : implode(', ', $teile);
+	}
+
+	/** Grobe Ursache für den Verlauf (keine Fehlertexte von außen). */
+	private static function fehlerArt(\Throwable $e): string {
+		return $e instanceof NotEnoughSpaceException ? 'Speicher voll' : 'Fehler beim Ablegen, etwa Speicher voll oder fehlende Schreibrechte';
 	}
 
 	private function merkerWeg(?Mail $merker): void {
@@ -334,10 +393,17 @@ class Abruf {
 			$m->setStatus('verarbeitet');
 			$this->mails->update($m);
 		} catch (\Throwable $e) {
-			// Mail bleibt unberührt im Postfach; der Eintrag verhindert eine Endlosschleife
+			// Mail bleibt unberührt im Postfach; der Eintrag verhindert eine Endlosschleife. Sicherheit-6 Nr. 133: nicht
+			// mehr still – gezählt (Postfach-Liste), gemeldet (einmal je Postfach) und über „Erneut versuchen“ wiederholbar.
 			$this->log->warning('E-Rechnung: Mail {mail} aus Postfach {id} nicht verarbeitet', ['mail' => $m->getId(), 'id' => $pf->getId(), 'exception' => $e]);
-			$m->setStatus('fehler');
+			$schonGemeldet = $this->mails->mitStatus($pf->getId(), self::FEHLER, 1) !== [];
+			$m->setStatus(self::FEHLER);
 			$this->mails->update($m);
+			$this->verlauf->schreibe($a->getId(), null, null, 'mail_hinweis', null, null,
+				sprintf('Mail UID %d: nicht verarbeitet (%s). Die Mail bleibt unberührt im Postfach; „Erneut versuchen“ am Postfach holt sie noch einmal.', $uid, self::fehlerArt($e)));
+			if (!$schonGemeldet) {
+				$this->melder->anAdmins('mail_fehler', ['postfach' => $pf->getId(), 'uid' => $uid], 'postfach', (string)$pf->getId());
+			}
 			return true;
 		}
 		$this->nachAbruf($pf, $z, $uid);

@@ -20,6 +20,11 @@
             "%n factures marquées comme payées",
             "%n factures marquées comme payées"
         ],
+        "_%n mail could not be processed, for example because the storage is full. It is still in the mailbox._::_%n mails could not be processed, for example because the storage is full. They are still in the mailbox._": [
+            "%n e-mail n'a pas pu être traité, par exemple parce que l'espace de stockage est plein. Il se trouve toujours dans la boîte mail.",
+            "%n e-mails n'ont pas pu être traités, par exemple parce que l'espace de stockage est plein. Ils se trouvent toujours dans la boîte mail.",
+            "%n e-mails n'ont pas pu être traités, par exemple parce que l'espace de stockage est plein. Ils se trouvent toujours dans la boîte mail."
+        ],
         "_%n mail was skipped because processing it stopped twice. It is still in the mailbox._::_%n mails were skipped because processing them stopped twice. They are still in the mailbox._": [
             "%n e-mail a été ignoré, car son traitement s'est arrêté deux fois. Il se trouve toujours dans la boîte mail.",
             "%n e-mails ont été ignorés, car leur traitement s'est arrêté deux fois. Ils se trouvent toujours dans la boîte mail.",
@@ -77,10 +82,12 @@
         "%s Plus": "%s Plus",
         "%s Plus has ended": "%s Plus est terminé",
         "%s Plus: this key is already used on another Nextcloud": "%s Plus : cette clé est déjà utilisée sur un autre Nextcloud",
+        "A file in an inbox folder was moved to the folder \"%s\" because processing it stopped twice.": "Un fichier du dossier de réception a été déplacé vers le dossier « %s », car son traitement s'est arrêté deux fois.",
         "A hash of the internal instance number and the address. We can read neither the address nor the number from it.": "Un hachage du numéro d'instance interne et de l'adresse. Nous ne pouvons en déduire ni l'adresse ni le numéro.",
         "A hash of the internal instance number. We cannot read the number from it.": "Un hachage du numéro d'instance interne. Nous ne pouvons pas en déduire le numéro lui-même.",
         "A license key is already stored. A trial is only possible without a key.": "Une clé de licence est déjà enregistrée. Un essai n'est possible que sans clé.",
         "A lock on an invoice file was lifted before the end of the retention period": "Un verrou sur un fichier de facture a été levé avant la fin de la durée de conservation",
+        "A mail could not be processed, for example because the storage is full. It is still in the mailbox. You can try it again at the mailbox.": "Un e-mail n'a pas pu être traité, par exemple parce que l'espace de stockage est plein. Il se trouve toujours dans la boîte mail. Vous pouvez le réessayer dans la boîte mail.",
         "A mail was skipped because processing it stopped twice. You can try it again at the mailbox.": "Un e-mail a été ignoré, car son traitement s'est arrêté deux fois. Vous pouvez le réessayer dans la boîte mail.",
         "A random number": "Un nombre aléatoire",
         "A selected person is in a group with group administrators. They could set a new password for this person and sign in as them, so this person cannot get a role. Please remove the group administrators or choose someone else.": "Une personne sélectionnée se trouve dans un groupe avec des administrateurs de groupe. Ils pourraient définir un nouveau mot de passe pour cette personne et se connecter à sa place, elle ne peut donc pas recevoir de rôle. Veuillez retirer les administrateurs de groupe ou choisir une autre personne.",
@@ -559,6 +566,7 @@
         "Our license server does not know this key.": "Notre serveur de licences ne connaît pas cette clé.",
         "Our license server has not been reachable since {zeit}. Plus keeps running unchanged until {frist}.": "Notre serveur de licences est injoignable depuis {zeit}. Plus continue de fonctionner sans changement jusqu'au {frist}.",
         "Our license server reported an internal error.": "Notre serveur de licences a signalé une erreur interne.",
+        "Outdated: the file was changed after this check. The report below belongs to the earlier content. Please check the invoice again.": "Obsolète : le fichier a été modifié après cette vérification. Le rapport ci-dessous correspond au contenu précédent. Veuillez vérifier à nouveau la facture.",
         "Owner": "Propriétaire",
         "Owner of the folders": "Propriétaire des dossiers",
         "Owner: {user}": "Propriétaire : {user}",
@@ -816,6 +824,7 @@
         "The clock of this server is behind the time of the last license answer. Please check the system time.": "L'horloge de ce serveur est en retard par rapport à l'heure de la dernière réponse de licence. Veuillez vérifier l'heure système.",
         "The connection must be encrypted (SSL/TLS or STARTTLS).": "La connexion doit être chiffrée (SSL/TLS ou STARTTLS).",
         "The currency is missing.": "La devise est manquante.",
+        "The daily limit of a mailbox was reached (%1$s mails or %2$s MB). Further mails stay in the mailbox and are collected the next day.": "La limite quotidienne d'une boîte mail a été atteinte (%1$s e-mails ou %2$s Mo). Les autres e-mails restent dans la boîte mail et sont récupérés le lendemain.",
         "The daily quota of checks is used up. It starts again at midnight.": "Le quota quotidien de vérifications est épuisé. Il se renouvelle à minuit.",
         "The DATEV package is part of Plus. The CSV export always works.": "Le paquet DATEV fait partie de Plus. L'export CSV fonctionne toujours.",
         "The document type is missing.": "Le type de document est manquant.",
@@ -839,6 +848,7 @@
         "The invoice cannot be shown": "La facture ne peut pas être affichée",
         "The invoice date is missing.": "La date de facture est manquante.",
         "The invoice date is not a valid date: {ist}": "La date de facture n'est pas une date valide : {ist}",
+        "The invoice file was changed or removed after it arrived. It can no longer be checked, approved or marked as paid. Please compare it with the supplier and reject it if needed.": "Le fichier de la facture a été modifié ou supprimé après son arrivée. Il ne peut plus être vérifié, approuvé ni marqué comme payé. Veuillez le comparer avec le fournisseur et le rejeter si nécessaire.",
         "The invoice has no line items.": "La facture n'a aucune ligne.",
         "The invoice inbox with roles and approval is part of Plus. Viewing e-invoices in Files is always free.": "La boîte de réception des factures avec rôles et approbation fait partie de Plus. L'affichage des factures électroniques dans Fichiers est toujours gratuit.",
         "The invoice is marked as rejected. Please tell why.": "La facture est marquée comme rejetée. Indiquez le motif.",

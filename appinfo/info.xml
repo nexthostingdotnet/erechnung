@@ -29,8 +29,12 @@ If our server cannot be reached, Plus keeps working for 14 days. If Plus ends, a
 
 With Plus and the check service switched on, the app sends each invoice XML to be checked to the check service of Nexthosting (server in Germany). It is checked in memory and deleted right away; nothing is stored. An administrator has to agree to this first (data processing on behalf, Art. 28 GDPR).
 
+## Locks
+
+The lock against changes and deletion only works while the app is enabled. While the app is disabled (also when Nextcloud disables it during an upgrade), locked invoice files can be changed and deleted like any other file. When the app is enabled again, it checks all locked files right away and reports missing or changed files to the administrators.
+
 Support: support@nexthosting.net]]></description>
-	<version>0.1.0</version>
+	<version>0.1.1</version>
 	<licence>agpl</licence>
 	<author mail="support@nexthosting.net" homepage="https://nexthosting.net">Nexthosting (Friedl &amp; Friedl GbR)</author>
 	<namespace>ERechnung</namespace>

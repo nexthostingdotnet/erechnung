@@ -191,6 +191,8 @@ export interface Bericht {
 	meldungen: Meldung[]
 	xml_sha256: string
 	erstellt: number
+	/** Bericht passt nicht mehr zum aktuellen Inhalt der Datei (Datei seit der Prüfung verändert) */
+	veraltet?: boolean
 }
 
 export type BelegStatus = 'neu' | 'geprueft' | 'freigegeben' | 'bezahlt' | 'abgelehnt' | 'dublette' | 'verworfen'
@@ -383,6 +385,8 @@ export interface Postfach {
 	aktiv: boolean
 	/** Mails, deren Verarbeitung zweimal abbrach und die übersprungen wurden (nur in der Liste) */
 	abgebrochen?: number
+	/** Mails, die nicht verarbeitet werden konnten (z. B. Speicher voll); sie liegen unberührt im Postfach (nur in der Liste) */
+	nicht_verarbeitet?: number
 }
 
 export interface Treffer {

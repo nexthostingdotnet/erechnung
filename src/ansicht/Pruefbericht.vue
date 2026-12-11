@@ -27,6 +27,9 @@
 		</template>
 
 		<template v-if="bericht">
+			<NcNoteCard v-if="bericht.veraltet" type="warning" data-test="pruef-veraltet">
+				{{ t('erechnung', 'Outdated: the file was changed after this check. The report below belongs to the earlier content. Please check the invoice again.') }}
+			</NcNoteCard>
 			<NcNoteCard :type="ergebnis.typ" data-test="pruef-ergebnis" :data-ergebnis="bericht.ergebnis">
 				<p>{{ ergebnis.text }}</p>
 				<p v-if="zaehlung" class="pruefbericht__zahlen">

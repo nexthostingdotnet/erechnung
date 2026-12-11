@@ -45,4 +45,10 @@ class InfoXmlTest extends TestCase {
 		$this->assertStringContainsString('Without a key and without a trial this app sends nothing to us.', $text);
 		$this->assertStringContainsString('lizenz.nexthosting.net', $text);
 	}
+
+	/** Sicherheit-6 Nr. 146: Store-Text und README sagen, dass Sperren nur bei aktiver App greifen. */
+	public function testBeschreibungNenntGrenzeDerSperre(): void {
+		$this->assertStringContainsString('only works while the app is enabled', (string)$this->info->description);
+		$this->assertStringContainsString('Locks only protect files while the app is enabled.', (string)file_get_contents(__DIR__ . '/../../../README.md'));
+	}
 }

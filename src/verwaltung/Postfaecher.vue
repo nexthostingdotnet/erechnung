@@ -31,8 +31,13 @@
 				<p v-if="p.letzter_fehler" class="postfaecher__fehler">
 					{{ t('erechnung', 'Last error: {error}', { error: postfachFehlerText(p.letzter_fehler) }) }}
 				</p>
-				<NcNoteCard v-if="(p.abgebrochen ?? 0) > 0" type="warning" :data-test="'abgebrochen-' + p.id">
-					<p>{{ n('erechnung', '%n mail was skipped because processing it stopped twice. It is still in the mailbox.', '%n mails were skipped because processing them stopped twice. They are still in the mailbox.', p.abgebrochen ?? 0) }}</p>
+				<NcNoteCard v-if="(p.abgebrochen ?? 0) + (p.nicht_verarbeitet ?? 0) > 0" type="warning" :data-test="'abgebrochen-' + p.id">
+					<p v-if="(p.abgebrochen ?? 0) > 0">
+						{{ n('erechnung', '%n mail was skipped because processing it stopped twice. It is still in the mailbox.', '%n mails were skipped because processing them stopped twice. They are still in the mailbox.', p.abgebrochen ?? 0) }}
+					</p>
+					<p v-if="(p.nicht_verarbeitet ?? 0) > 0" :data-test="'nicht-verarbeitet-' + p.id">
+						{{ n('erechnung', '%n mail could not be processed, for example because the storage is full. It is still in the mailbox.', '%n mails could not be processed, for example because the storage is full. They are still in the mailbox.', p.nicht_verarbeitet ?? 0) }}
+					</p>
 					<NcButton :disabled="!plusMail || laeuft !== null" @click="erneut(p)">
 						{{ t('erechnung', 'Try again') }}
 					</NcButton>
