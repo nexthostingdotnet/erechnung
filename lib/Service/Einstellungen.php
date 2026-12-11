@@ -24,7 +24,10 @@ class Einstellungen {
 	 *
 	 * @var array<string, string>
 	 */
-	public const PRUEFDIENST_SCHLUESSEL = [];
+	public const PRUEFDIENST_SCHLUESSEL = [
+		'bericht-2026a' => 'ZcWW5CuwPPhLzqd6KEQNRTapALdQZX6hzBqRzCMztek=', // aktiv, apps01
+		'bericht-2026b' => 'xJq6BTBUEjdmO7z1Odt5y5Gmh2fTo8YPNeOq/X6lGa0=', // Reserve, offline
+	];
 
 	public function __construct(
 		private IAppConfig $appConfig,
