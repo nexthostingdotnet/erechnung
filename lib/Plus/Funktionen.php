@@ -28,7 +28,7 @@ class Funktionen implements FunktionenQuelle {
 	#[\Override]
 	public function plusFunktionen(): array {
 		return [
-			'pruefdienst' => $this->l->t('Validation against EN 16931, XRechnung and Peppol'),
+			'pruefdienst' => $this->l->t('Validation against EN 16931, XRechnung and Peppol, code lists kept up to date'),
 			'eingang' => $this->l->t('Inbox folders with automatic filing and duplicate detection'),
 			'freigabe' => $this->l->t('Status, approval by a second person and history'),
 			'mail' => $this->l->t('Mail import (IMAP)'),

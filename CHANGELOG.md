@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 – 2026-12-11
+
+- Plus: the quick check also checks codes against the official EN 16931 code lists (document type, currency, payment means, VAT category and exemption reason, unit, country), kept up to date by Nexthosting. Unknown codes are shown as findings. Without Plus or without a connection the quick check works as before.
+- The Plus page lists the maintained content packages with their state and has an "Update now" button; the box "What this app sends to us" names the extra values sent for content packages and timestamps.
+
 ## 0.2.0 – 2026-12-11
 
 - New: diagnostic report under Administration settings → E-Invoice Inbox → Plus. It collects versions, settings and counts for support, never invoice contents, names or keys, and is only shown to you. Nothing is sent automatically.

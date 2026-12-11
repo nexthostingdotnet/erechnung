@@ -267,7 +267,7 @@
 			"plural": false,
 			"fundstellen": [
 				"src/dienste/texte.ts:48",
-				"src/dienste/texte.ts:134",
+				"src/dienste/texte.ts:135",
 				"src/seiten/BelegAnsicht.vue:67",
 				"src/seiten/filter.ts:26"
 			]
@@ -902,7 +902,7 @@
 		"Checked by the check service": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/texte.ts:146"
+				"src/dienste/texte.ts:147"
 			]
 		},
 		"Checked on": {
@@ -1373,7 +1373,7 @@
 		"Duplicate discarded": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/texte.ts:138"
+				"src/dienste/texte.ts:139"
 			]
 		},
 		"Duplicate discarded: %s": {
@@ -1385,7 +1385,7 @@
 		"Duplicate kept and filed": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/texte.ts:137"
+				"src/dienste/texte.ts:138"
 			]
 		},
 		"Duplicate kept as a separate invoice: %s": {
@@ -1548,7 +1548,7 @@
 		"Exported": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/texte.ts:150"
+				"src/dienste/texte.ts:151"
 			]
 		},
 		"External address (not opened): {url}": {
@@ -1572,7 +1572,7 @@
 		"Fields entered by hand": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/texte.ts:145"
+				"src/dienste/texte.ts:146"
 			]
 		},
 		"File": {
@@ -1719,7 +1719,7 @@
 		"Four-eyes rule: you checked this invoice yourself, so another person has to approve it.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/texte.ts:181"
+				"src/dienste/texte.ts:182"
 			]
 		},
 		"France: domestic credit note without VAT": {
@@ -1932,7 +1932,7 @@
 		"Integrity check": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/texte.ts:149"
+				"src/dienste/texte.ts:150"
 			]
 		},
 		"Integrity check: a locked invoice file is missing or was changed": {
@@ -2229,14 +2229,14 @@
 		"Lock lifted": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/texte.ts:148",
+				"src/dienste/texte.ts:149",
 				"src/verwaltung/SperrenAbschnitt.vue:183"
 			]
 		},
 		"Locked against changes": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/texte.ts:147"
+				"src/dienste/texte.ts:148"
 			]
 		},
 		"Locked until": {
@@ -2311,13 +2311,13 @@
 		"Marked as checked": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/texte.ts:133"
+				"src/dienste/texte.ts:134"
 			]
 		},
 		"Marked as paid": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/texte.ts:135"
+				"src/dienste/texte.ts:136"
 			]
 		},
 		"Marks invoices as paid and exports them.": {
@@ -2659,13 +2659,13 @@
 		"Not possible in the current status.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/texte.ts:183"
+				"src/dienste/texte.ts:184"
 			]
 		},
 		"Not possible right now.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/texte.ts:185"
+				"src/dienste/texte.ts:186"
 			]
 		},
 		"Not subject to VAT": {
@@ -3652,7 +3652,7 @@
 		"Received": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/texte.ts:143",
+				"src/dienste/texte.ts:144",
 				"src/seiten/Eingang.vue:23",
 				"src/seiten/Eingang.vue:61",
 				"src/seiten/HochladenDialog.vue:145"
@@ -3661,7 +3661,7 @@
 		"Received as possible duplicate": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/texte.ts:144"
+				"src/dienste/texte.ts:145"
 			]
 		},
 		"Received, possibly a duplicate.": {
@@ -3704,7 +3704,7 @@
 			"plural": false,
 			"fundstellen": [
 				"src/dienste/texte.ts:50",
-				"src/dienste/texte.ts:136",
+				"src/dienste/texte.ts:137",
 				"src/seiten/filter.ts:28"
 			]
 		},
@@ -3999,19 +3999,19 @@
 		"Source: email": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/texte.ts:160"
+				"src/dienste/texte.ts:161"
 			]
 		},
 		"Source: folder": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/texte.ts:158"
+				"src/dienste/texte.ts:159"
 			]
 		},
 		"Source: upload": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/texte.ts:159"
+				"src/dienste/texte.ts:160"
 			]
 		},
 		"Specification": {
@@ -4074,7 +4074,7 @@
 		"Status reset": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/texte.ts:139"
+				"src/dienste/texte.ts:140"
 			]
 		},
 		"Status, approval by a second person and history": {
@@ -4271,6 +4271,12 @@
 			"plural": false,
 			"fundstellen": [
 				"src/dienste/fehler.ts:41"
+			]
+		},
+		"The code {ist} is not in the official code list for this field.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:125"
 			]
 		},
 		"The connection must be encrypted (SSL/TLS or STARTTLS).": {
@@ -4583,7 +4589,7 @@
 		"This action needs Plus.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/texte.ts:184"
+				"src/dienste/texte.ts:185"
 			]
 		},
 		"This document contains no e-invoice data (for example a scan or a plain PDF).": {
@@ -4907,7 +4913,7 @@
 				"src/dienste/texte.ts:80"
 			]
 		},
-		"Validation against EN 16931, XRechnung and Peppol": {
+		"Validation against EN 16931, XRechnung and Peppol, code lists kept up to date": {
 			"plural": false,
 			"fundstellen": [
 				"lib/Plus/Funktionen.php:31"
@@ -5081,7 +5087,7 @@
 			"plural": false,
 			"fundstellen": [
 				"src/dienste/fehler.ts:23",
-				"src/dienste/texte.ts:182"
+				"src/dienste/texte.ts:183"
 			]
 		},
 		"Zero rated goods": {

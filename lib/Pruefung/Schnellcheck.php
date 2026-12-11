@@ -13,6 +13,7 @@ use OCA\ERechnung\Modell\Rechnung;
 
 /**
  * Lokale Plausibilitätsprüfung (gratis, ohne Netz): Pflichtangaben, Rechenprobe, Fälligkeit, IBAN-Prüfziffer.
+ * Mit Plus zusätzlich die gepflegten Codelisten der EN 16931 (Codelisten, Inhaltspaket vom Lizenzserver, lokal geprüft).
  * Ergebnis heißt überall „Auffälligkeiten“, nie „gültig“ – die Normprüfung macht der Prüfdienst.
  * Jede Auffälligkeit ist ein fester Code mit BT-Nummer und Werten; den Text setzt die Oberfläche in der Sprache des Nutzers.
  *
@@ -21,6 +22,11 @@ use OCA\ERechnung\Modell\Rechnung;
 final class Schnellcheck {
 	/** Toleranz je Rechenschritt: 1 Cent (in Zehntausendsteln) */
 	private const TOLERANZ = 100;
+
+	public function __construct(
+		private ?Codelisten $codelisten = null,
+	) {
+	}
 
 	/** @return list<Auffaelligkeit> */
 	public function pruefe(Rechnung $r, Erkennung $e): array {
@@ -164,6 +170,9 @@ final class Schnellcheck {
 				$warnung('iban_pruefziffer', 'BT-84', null, Iban::anzeigen($iban));
 			}
 		}
+
+		// Codes gegen die gepflegten Codelisten (nur mit Plus und gültigem Paket)
+		$this->codelisten?->pruefe($r, \Closure::fromCallable($warnung));
 		return $a;
 	}
 }

@@ -25,6 +25,10 @@ Plus keeps working for 14 days. If Plus ends, all data stays readable and export
 
 With Plus and the check service switched on, the app sends each invoice XML to be checked to the check service of Nexthosting (server in Germany). It is checked in memory and deleted right away; nothing is stored. An administrator has to agree to this first (data processing on behalf, Art. 28 GDPR).
 
+### Maintained content (Plus)
+
+With Plus the quick check uses the **official EN 16931 code lists** (document type, currency, payment means, VAT category and exemption reason, unit, country), fetched from lizenz.nexthosting.net once a day. The requests use the same fields as the licence check plus the package name and the version the app already has. Each package is signed by Nexthosting; the app checks the signature, that the package is meant for this app, this Nextcloud and this key, and its form before it uses it, and keeps the last good package. If our server cannot be reached the stored package keeps working; if Plus ends the app goes back to its built-in content. Nothing you created (channels, classes, findings) is changed or removed. `occ erechnung:lizenz:inhalte` shows the state.
+
 ### Diagnostic report and anonymous usage statistics
 
 Both are in the administration settings of the app (Nextcloud administrators only).

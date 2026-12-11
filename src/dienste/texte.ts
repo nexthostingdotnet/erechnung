@@ -122,6 +122,7 @@ export function auffaelligText(a: Auffaelligkeit, waehrung: string | null): stri
 	case 'summe_basis': return t('erechnung', 'The taxable amounts add up to {soll}, but the net total is {ist}.', { soll, ist: istGeld })
 	case 'faellig_vor_datum': return t('erechnung', 'The due date is before the invoice date.')
 	case 'iban_pruefziffer': return t('erechnung', 'The check digits of the IBAN {ist} are wrong.', { ist })
+	case 'code_unbekannt': return t('erechnung', 'The code {ist} is not in the official code list for this field.', { ist })
 	default: return a.code
 	}
 }

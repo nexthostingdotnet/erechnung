@@ -8,46 +8,28 @@
 	<id>erechnung</id>
 	<name>E-Invoice Inbox</name>
 	<summary>Read incoming e-invoices (XRechnung, ZUGFeRD/Factur-X, Peppol UBL) as a readable invoice</summary>
-	<description><![CDATA[Shows incoming electronic invoices (XRechnung, ZUGFeRD/Factur-X, Peppol UBL) in Files as a readable invoice. Plus adds validation against EN 16931, an inbox folder, approval, mail import, export and protection against changes.
+	<description><![CDATA[**Read e-invoices like a normal invoice – right in Nextcloud Files.**
 
-## Plus and licence check
+XRechnung, ZUGFeRD/Factur-X and Peppol files are hard to read. Open one in Files and see a clean invoice: seller, buyer, line items, taxes, totals and payment details.
 
-The free features work without any connection to us. Plus is a paid subscription from Nexthosting (nexthosting.net) and is unlocked with a key; a 30-day trial can be started directly in the app.
+- 🧾 **All common formats:** XRechnung, ZUGFeRD/Factur-X, Peppol UBL
+- 👀 **Readable view or raw XML**, with field numbers from the standard if you need them
+- 🖨️ **Print** the readable invoice
+- 🏠 **Stays in your Nextcloud** – no upload to an online viewer
 
-Without a key and without a trial this app sends nothing to us.
-With a key or trial it checks once a day with lizenz.nexthosting.net (server in Germany) and sends only:
-- the key
-- an identifier of this Nextcloud (a hash of the internal instance number and the address; we cannot read the address or the number from it)
-- the address of this Nextcloud (host and path) in plain text, so that your customer account shows where the key is used
-- the app and its version, the Nextcloud version
-- a random number so that the answer belongs to this request
+**Plus** – subscription from Nexthosting, 30-day free trial in the app:
+- ✅ Validation against EN 16931, XRechnung and Peppol
+- 📚 Official EN 16931 code lists (currency, unit, VAT category …), kept up to date by Nexthosting
+- 📥 Inbox folders with automatic filing and duplicate detection
+- 📬 Import from a mailbox (IMAP)
+- 👍 Status, approval by a second person and full history
+- 📤 Export as CSV and for DATEV
+- 🔒 Lock against changes and deletion (only works while the app is enabled)
 
-When the trial starts it additionally sends a hash of the address only, so that the trial runs once per address. We do not see the address itself, but we could check whether an address known to us matches.
-Like every request on the internet, our server sees the IP address. The web server log keeps it shortened for at most 7 days; the licence database never stores the IP address, only a checksum of the shortened network (at most 30 days, for trials 12 months).
-The licence check never sends: content, files, user names, email addresses, user counts.
-If our server cannot be reached, Plus keeps working for 14 days. If Plus ends, all data stays readable and exportable.
+**Privacy:** Without a key and without a trial this app sends nothing to us. With a key or trial it checks the licence once a day with lizenz.nexthosting.net (server in Germany) – never invoices, files or user names. Invoices are only sent to our check service if you switch it on – checked in memory and deleted right away. [Details](https://docs.nexthosting.net/en/nextcloud-apps/erechnung/)
 
-With Plus and the check service switched on, the app sends each invoice XML to be checked to the check service of Nexthosting (server in Germany). It is checked in memory and deleted right away; nothing is stored. An administrator has to agree to this first (data processing on behalf, Art. 28 GDPR).
-
-## Anonymous usage statistics (off unless you switch it on)
-
-Nothing is sent for statistics unless an administrator switches on "Send anonymous usage statistics" in the administration settings of the app; "Show example" there shows exactly what would be sent. When switched on, the app sends at most once a week to lizenz.nexthosting.net:
-- a random identifier created only for this (not derived from this Nextcloud, its address or a key; it can be renewed at any time)
-- the app and its version, the main versions of Nextcloud and PHP, the database type and the default language
-- whether Plus is active
-- the number of users and of objects of this app only as a rough range (for example 11-50)
-- which functions of the app are set up (yes or no)
-
-Our server does not store the IP address of this request and deletes the data after 13 months. Switching off stops the sending at once and deletes the identifier.
-
-The administration settings also offer a diagnostic report for support (versions, settings, background jobs, recent errors of the app). It is only shown to the administrator, contains no names, addresses, contents, passwords or keys, and is never sent automatically.
-
-## Locks
-
-The lock against changes and deletion only works while the app is enabled. While the app is disabled (also when Nextcloud disables it during an upgrade), locked invoice files can be changed and deleted like any other file. When the app is enabled again, it checks all locked files right away and reports missing or changed files to the administrators.
-
-Support: support@nexthosting.net]]></description>
-	<version>0.2.0</version>
+[Prices and ordering](https://nexthosting.net/en/apps/e-invoicing) · [Documentation](https://docs.nexthosting.net/en/nextcloud-apps/erechnung/) · support@nexthosting.net]]></description>
+	<version>0.3.0</version>
 	<licence>agpl</licence>
 	<author mail="support@nexthosting.net" homepage="https://nexthosting.net">Nexthosting (Friedl &amp; Friedl GbR)</author>
 	<namespace>ERechnung</namespace>
@@ -93,6 +75,7 @@ Support: support@nexthosting.net]]></description>
 		<command>OCA\ERechnung\Lizenz\Command\Status</command>
 		<command>OCA\ERechnung\Lizenz\Command\Setzen</command>
 		<command>OCA\ERechnung\Lizenz\Command\Pruefen</command>
+		<command>OCA\ERechnung\Lizenz\Command\InhalteHolen</command>
 		<command>OCA\ERechnung\Lizenz\Command\Entfernen</command>
 		<command>OCA\ERechnung\Command\Scan</command>
 		<command>OCA\ERechnung\Command\Integritaet</command>
