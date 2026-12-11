@@ -61,11 +61,11 @@
 					<dl class="beleg__fakten">
 						<template v-if="a.beleg.geprueft_am">
 							<dt>{{ t('erechnung', 'Checked') }}</dt>
-							<dd>{{ wer(a.beleg.geprueft_von, a.beleg.geprueft_am) }}</dd>
+							<dd>{{ wer(a.beleg.geprueft_von, a.beleg.geprueft_am, a.beleg.geprueft_von_name) }}</dd>
 						</template>
 						<template v-if="a.beleg.freigegeben_am">
 							<dt>{{ t('erechnung', 'Approved') }}</dt>
-							<dd>{{ wer(a.beleg.freigegeben_von, a.beleg.freigegeben_am) }}</dd>
+							<dd>{{ wer(a.beleg.freigegeben_von, a.beleg.freigegeben_am, a.beleg.freigegeben_von_name) }}</dd>
 						</template>
 						<template v-if="a.beleg.bezahlt_am">
 							<dt>{{ t('erechnung', 'Paid on') }}</dt>
@@ -167,8 +167,8 @@
 					<ol class="beleg__verlauf" data-test="verlauf">
 						<li v-for="v in a.verlauf" :key="v.id">
 							<span class="beleg__verlauf-text">{{ verlaufText(v) }}</span>
-							<span class="beleg__dezent">{{ zeitpunkt(v.zeit) }}<template v-if="v.uid"> · {{ v.uid }}</template></span>
-							<span v-if="v.notiz" class="beleg__notiz">{{ v.notiz }}</span>
+							<span class="beleg__dezent">{{ zeitpunkt(v.zeit) }}<template v-if="v.uid"> · {{ nutzerName(v.uid, v.uid_name) }}</template></span>
+							<span v-if="verlaufNotiz(v)" class="beleg__notiz">{{ verlaufNotiz(v) }}</span>
 						</li>
 					</ol>
 				</section>
@@ -213,7 +213,7 @@ import { AKTIONEN, sichtbarkeit } from './aktionen.ts'
 import { apiUrl, fehlerAus, holen, senden } from '../dienste/api.ts'
 import { fehlerText } from '../dienste/fehler.ts'
 import { datum, zeitpunkt } from '../dienste/format.ts'
-import { gesperrtGrund, pruefSchild, statusText, verlaufText } from '../dienste/texte.ts'
+import { gesperrtGrund, nutzerName, pruefSchild, statusText, verlaufNotiz, verlaufText } from '../dienste/texte.ts'
 import { usePlus } from '../lizenz/usePlus.ts'
 import { pruefdienstTestText, usePruefdienstImTest } from '../dienste/pruefdienstTest.ts'
 
@@ -340,8 +340,8 @@ function nachAenderung(b: BelegDetail): void {
 	laden()
 }
 
-function wer(uid: string | null, zeit: number | null): string {
-	return [zeitpunkt(zeit), uid].filter((x) => x).join(' · ')
+function wer(uid: string | null, zeit: number | null, name?: string | null): string {
+	return [zeitpunkt(zeit), nutzerName(uid, name)].filter((x) => x).join(' · ')
 }
 
 function bezeichnung(b: BelegListe): string {

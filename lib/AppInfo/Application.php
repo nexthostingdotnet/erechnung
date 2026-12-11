@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace OCA\ERechnung\AppInfo;
 
+use OCA\ERechnung\Diagnose\AppDiagnose;
 use OCA\ERechnung\Event\BelegGeaendert;
 use OCA\ERechnung\Listener\BelegListener;
 use OCA\ERechnung\Listener\EingangListener;
@@ -14,6 +15,7 @@ use OCA\ERechnung\Listener\MetadatenListener;
 use OCA\ERechnung\Listener\NutzerGeloescht;
 use OCA\ERechnung\Listener\SkripteLaden;
 use OCA\ERechnung\Listener\SperreListener;
+use OCA\ERechnung\Lizenz\DiagnoseQuelle;
 use OCA\ERechnung\Lizenz\FunktionenQuelle;
 use OCA\ERechnung\Lizenz\Notifier;
 use OCA\ERechnung\Lizenz\PlusMiddleware;
@@ -49,6 +51,7 @@ class Application extends App implements IBootstrap {
 	public function register(IRegistrationContext $context): void {
 		// Lizenzpaket (lib/Lizenz, erzeugt aus pakete/lizenz): Plus-Funktionen der App und Benachrichtigungen
 		$context->registerServiceAlias(FunktionenQuelle::class, Funktionen::class);
+		$context->registerServiceAlias(DiagnoseQuelle::class, AppDiagnose::class);
 		$context->registerNotifierService(Notifier::class);
 		// #[Plus(…)] an Controller-Methoden serverseitig durchsetzen (403 plus_noetig)
 		$context->registerMiddleware(PlusMiddleware::class);

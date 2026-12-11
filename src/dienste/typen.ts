@@ -257,8 +257,10 @@ export interface BelegDetail extends BelegListe {
 	pruef_zeit: number | null
 	schnellcheck: Auffaelligkeit[]
 	geprueft_von: string | null
+	geprueft_von_name?: string | null
 	geprueft_am: number | null
 	freigegeben_von: string | null
+	freigegeben_von_name?: string | null
 	freigegeben_am: number | null
 	bezahlt_am: string | null
 	bezahlt_notiz: string | null
@@ -276,6 +278,8 @@ export type Aktion = 'pruefen' | 'freigeben' | 'bezahlt' | 'ablehnen' | 'behalte
 export interface Verlauf {
 	id: number
 	uid: string | null
+	/** Anzeigename des Nutzers (vom Server); fehlt er, gilt die ID. */
+	uid_name?: string | null
 	aktion: string
 	alt: string | null
 	neu: string | null
@@ -343,7 +347,7 @@ export interface AdminStand {
 	ablagen: AblageVoll[]
 	plus: { eingang: boolean, pruefdienst: boolean, sperre: boolean, mail: boolean }
 	plaetze: { genutzt: number, grenze: number | null, ueberschritten: boolean }
-	pruefdienst: { an: boolean, test?: boolean, zustimmung: { uid?: string, zeit?: number } | null, schluessel_da: boolean }
+	pruefdienst: { an: boolean, test?: boolean, zustimmung: { uid?: string, name?: string | null, zeit?: number } | null, schluessel_da: boolean }
 	muster_standard: string
 	scan_laeuft: boolean
 	/** false bei delegierten Admins: Ablage löschen, Sperre aufheben und Prüfdienst einschalten gehen dann nicht. */
@@ -361,6 +365,7 @@ export interface Sperre {
 	geprueft_am: number | null
 	pruef_stand: 'ok' | 'fehlt' | 'veraendert' | string
 	aufgehoben_von: string | null
+	aufgehoben_von_name?: string | null
 	aufgehoben_am: number | null
 	aufgehoben_grund: string | null
 	pfad: string | null

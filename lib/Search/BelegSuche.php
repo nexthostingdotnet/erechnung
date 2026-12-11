@@ -12,6 +12,7 @@ use OCA\ERechnung\Db\Ablage;
 use OCA\ERechnung\Db\Beleg;
 use OCA\ERechnung\Db\BelegMapper;
 use OCA\ERechnung\Service\Rechte;
+use OCP\IDateTimeFormatter;
 use OCP\IL10N;
 use OCP\IURLGenerator;
 use OCP\IUser;
@@ -31,7 +32,16 @@ class BelegSuche implements IProvider {
 		private Rechte $rechte,
 		private IL10N $l,
 		private IURLGenerator $url,
+		private IDateTimeFormatter $datumFormat,
 	) {
+	}
+
+	/** Rechnungsdatum „JJJJ-MM-TT“ in der Schreibweise des Nutzers; Unlesbares bleibt, wie es ist. */
+	private function datum(?string $tag): string {
+		if ($tag === null || preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $tag, $m) !== 1 || !checkdate((int)$m[2], (int)$m[3], (int)$m[1])) {
+			return $tag ?? '';
+		}
+		return $this->datumFormat->formatDate(gmmktime(12, 0, 0, (int)$m[2], (int)$m[3], (int)$m[1]), 'medium', new \DateTimeZone('UTC'));
 	}
 
 	#[\Override]
@@ -63,7 +73,7 @@ class BelegSuche implements IProvider {
 		return SearchResult::complete($this->getName(), array_map(fn (Beleg $b): SearchResultEntry => new SearchResultEntry(
 			'',
 			trim(($b->getLieferantName() ?? '') . ' ' . ($b->getRechnungsnr() ?? '')),
-			trim(($b->getRechnungsdatum() ?? '') . ' · ' . (Beleg::geld($b->getBrutto()) ?? '') . ' ' . ($b->getWaehrung() ?? '')),
+			trim($this->datum($b->getRechnungsdatum()) . ' · ' . (Beleg::geld($b->getBrutto()) ?? '') . ' ' . ($b->getWaehrung() ?? '')),
 			$this->url->linkToRouteAbsolute('erechnung.page.index') . '#/beleg/' . $b->getId(),
 			$icon,
 		), $treffer));

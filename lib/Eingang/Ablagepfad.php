@@ -8,15 +8,35 @@ declare(strict_types=1);
 namespace OCA\ERechnung\Eingang;
 
 /**
- * Ablagemuster → relativer Pfad. Platzhalter: {lieferant} {jahr} {monat} {datum} {nummer} {eingang_jahr} {eingang_monat}.
+ * Ablagemuster → relativer Pfad. Platzhalter: {supplier} {year} {month} {date} {number} {received_year}
+ * {received_month} {extension}. Die früheren deutschen Platzhalter ({lieferant} {jahr} {monat} {datum} {nummer}
+ * {eingang_jahr} {eingang_monat} {endung}) werden beim Lesen weiter angenommen: gespeicherte Muster funktionieren
+ * unverändert, es gibt keine Migration (normalisiere() macht daraus beim Auswerten und beim Anzeigen die englische Fassung).
  * Jeder Teil wird bereinigt (keine / \ : * ? " < > |, keine führenden Punkte, höchstens 120 Zeichen).
  */
 class Ablagepfad {
-	public const STANDARD = '{lieferant}/{jahr}-{monat}/{datum}_{nummer}.{endung}';
-	public const PLATZHALTER = ['lieferant', 'jahr', 'monat', 'datum', 'nummer', 'eingang_jahr', 'eingang_monat', 'endung'];
+	public const STANDARD = '{supplier}/{year}-{month}/{date}_{number}.{extension}';
+	public const PLATZHALTER = ['supplier', 'year', 'month', 'date', 'number', 'received_year', 'received_month', 'extension'];
+	/** Frühere deutsche Platzhalter → heutige (nur Lesen). */
+	public const ALT = [
+		'lieferant' => 'supplier',
+		'jahr' => 'year',
+		'monat' => 'month',
+		'datum' => 'date',
+		'nummer' => 'number',
+		'eingang_jahr' => 'received_year',
+		'eingang_monat' => 'received_month',
+		'endung' => 'extension',
+	];
+
+	/** Deutsche Platzhalter durch die englischen ersetzen; alles andere bleibt, wie es ist. */
+	public static function normalisiere(string $muster): string {
+		return (string)preg_replace_callback('/\{([a-z_]+)\}/', static fn (array $m): string => '{' . (self::ALT[$m[1]] ?? $m[1]) . '}', $muster);
+	}
 
 	/** Ist das Muster brauchbar (nur bekannte Platzhalter, kein .., nicht leer)? */
 	public static function gueltig(string $muster): bool {
+		$muster = self::normalisiere($muster);
 		if (trim($muster) === '' || strlen($muster) > 500 || str_contains($muster, '..') || str_starts_with($muster, '/')) {
 			return false;
 		}
@@ -28,7 +48,7 @@ class Ablagepfad {
 				return false;
 			}
 		}
-		return str_contains($muster, '{endung}') || preg_match('/\.[a-z0-9]{2,5}$/iD', $muster) !== 1;
+		return str_contains($muster, '{extension}') || preg_match('/\.[a-z0-9]{2,5}$/iD', $muster) !== 1;
 	}
 
 	/**
@@ -36,18 +56,19 @@ class Ablagepfad {
 	 * @return list<string> bereinigte Pfadteile (letzter = Dateiname)
 	 */
 	public static function teile(string $muster, array $w): array {
+		$muster = self::normalisiere($muster);
 		$datum = $w['datum'] !== null && preg_match('/^\d{4}-\d{2}-\d{2}$/D', $w['datum']) === 1 ? $w['datum'] : date('Y-m-d', $w['eingang']);
 		$werte = [
-			'lieferant' => $w['lieferant'] ?? 'Unbekannt',
-			'jahr' => substr($datum, 0, 4),
-			'monat' => substr($datum, 5, 2),
-			'datum' => $datum,
-			'nummer' => $w['nummer'] ?? 'ohne-Nummer',
-			'eingang_jahr' => date('Y', $w['eingang']),
-			'eingang_monat' => date('m', $w['eingang']),
-			'endung' => strtolower($w['endung']),
+			'supplier' => $w['lieferant'] ?? 'Unbekannt',
+			'year' => substr($datum, 0, 4),
+			'month' => substr($datum, 5, 2),
+			'date' => $datum,
+			'number' => $w['nummer'] ?? 'ohne-Nummer',
+			'received_year' => date('Y', $w['eingang']),
+			'received_month' => date('m', $w['eingang']),
+			'extension' => strtolower($w['endung']),
 		];
-		$muster = str_contains($muster, '{endung}') ? $muster : $muster . '.{endung}';
+		$muster = str_contains($muster, '{extension}') ? $muster : $muster . '.{extension}';
 		$teile = [];
 		foreach (explode('/', $muster) as $roh) {
 			$text = (string)preg_replace_callback('/\{([a-z_]+)\}/', static fn (array $m): string => self::bereinige($werte[$m[1]] ?? ''), $roh);
@@ -56,7 +77,7 @@ class Ablagepfad {
 				$teile[] = $text;
 			}
 		}
-		return $teile === [] ? ['Unbekannt.' . $werte['endung']] : $teile;
+		return $teile === [] ? ['Unbekannt.' . $werte['extension']] : $teile;
 	}
 
 	public static function bereinige(string $s): string {

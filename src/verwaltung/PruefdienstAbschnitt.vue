@@ -10,7 +10,7 @@
 		<p class="pruefdienst__stand" data-test="pruefdienst-stand">
 			<strong>{{ istAn ? t('erechnung', 'Switched on') : t('erechnung', 'Switched off') }}</strong>
 			<span v-if="istAn && zust?.zeit" class="pruefdienst__dezent">
-				{{ t('erechnung', 'Agreed by {user} on {date}', { user: zust.uid ?? '', date: zeitpunkt(zust.zeit) }) }}
+				{{ t('erechnung', 'Agreed by {user} on {date}', { user: nutzerName(zust.uid, zust.name), date: zeitpunkt(zust.zeit) }) }}
 			</span>
 		</p>
 		<PlusHinweis v-if="imTest" data-test="test-nur-lokal" :text="pruefdienstTestText()" />
@@ -87,6 +87,7 @@ import { fehlerAus, holen, senden, sendenMitPasswort } from '../dienste/api.ts'
 import { fehlerText } from '../dienste/fehler.ts'
 import { pruefdienstTestText } from '../dienste/pruefdienstTest.ts'
 import { datum, zeitpunkt } from '../dienste/format.ts'
+import { nutzerName } from '../dienste/texte.ts'
 
 interface DienstStand {
 	validator?: { name?: string, version?: string }
@@ -97,7 +98,7 @@ interface DienstStand {
 
 const props = defineProps<{
 	an: boolean
-	zustimmung: { uid?: string, zeit?: number } | null
+	zustimmung: { uid?: string, name?: string | null, zeit?: number } | null
 	plusPruefdienst: boolean
 	echterAdmin: boolean
 	/** Kostenloser Test: kein externer Prüfdienst (Recht), nur lokale Prüfung. */
@@ -125,7 +126,7 @@ async function einschalten(): Promise<void> {
 	laeuft.value = true
 	fehler.value = null
 	try {
-		const a = await sendenMitPasswort<{ an: boolean, zustimmung: { uid?: string, zeit?: number } | null }>('/admin/pruefdienst/an', { zustimmung: true })
+		const a = await sendenMitPasswort<{ an: boolean, zustimmung: { uid?: string, name?: string | null, zeit?: number } | null }>('/admin/pruefdienst/an', { zustimmung: true })
 		istAn.value = a.an
 		zust.value = a.zustimmung
 		zugestimmt.value = false
@@ -142,7 +143,7 @@ async function ausschalten(): Promise<void> {
 	laeuft.value = true
 	fehler.value = null
 	try {
-		const a = await senden<{ an: boolean, zustimmung: { uid?: string, zeit?: number } | null }>('/admin/pruefdienst/aus')
+		const a = await senden<{ an: boolean, zustimmung: { uid?: string, name?: string | null, zeit?: number } | null }>('/admin/pruefdienst/aus')
 		istAn.value = a.an
 		zust.value = a.zustimmung
 		emit('geaendert')

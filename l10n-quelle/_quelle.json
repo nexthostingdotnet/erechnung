@@ -73,6 +73,12 @@
 				"src/dienste/l10n.ts:6"
 			]
 		},
+		"{date}, {year} and {month} come from the invoice date, {received_year} and {received_month} from the day the invoice arrived. {extension} is the file type. Folders are separated by a slash.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:83"
+			]
+		},
 		"{name}, version {version}": {
 			"plural": false,
 			"fundstellen": [
@@ -154,7 +160,7 @@
 		"Add": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:132"
+				"src/verwaltung/AblageAssistent.vue:135"
 			]
 		},
 		"Add mailbox": {
@@ -314,7 +320,7 @@
 		"Back": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:149"
+				"src/verwaltung/AblageAssistent.vue:152"
 			]
 		},
 		"Back to the list": {
@@ -818,7 +824,7 @@
 		"Changed": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/SperrenAbschnitt.vue:163"
+				"src/verwaltung/SperrenAbschnitt.vue:164"
 			]
 		},
 		"Changes to invoices in the E-Invoice Inbox": {
@@ -876,7 +882,7 @@
 		"Check new e-invoices automatically with the check service": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:92"
+				"src/verwaltung/AblageAssistent.vue:95"
 			]
 		},
 		"Check service (EN 16931)": {
@@ -1089,7 +1095,7 @@
 		"Create inbox": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:155"
+				"src/verwaltung/AblageAssistent.vue:158"
 			]
 		},
 		"Credit card": {
@@ -1418,7 +1424,7 @@
 		"E-invoices": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Search/BelegSuche.php:44",
+				"lib/Search/BelegSuche.php:54",
 				"src/Einstellungen.vue:13"
 			]
 		},
@@ -1629,7 +1635,7 @@
 		"Folders": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:185"
+				"src/verwaltung/AblageAssistent.vue:188"
 			]
 		},
 		"Folders in this mailbox: {list}": {
@@ -1707,13 +1713,13 @@
 		"Four-eyes rule: the person who checked an invoice cannot approve it": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:89"
+				"src/verwaltung/AblageAssistent.vue:92"
 			]
 		},
 		"Four-eyes rule: you checked this invoice yourself, so another person has to approve it.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/texte.ts:158"
+				"src/dienste/texte.ts:181"
 			]
 		},
 		"France: domestic credit note without VAT": {
@@ -1780,7 +1786,7 @@
 		"Group {name}": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:112",
+				"src/verwaltung/AblageAssistent.vue:115",
 				"src/verwaltung/AblagenAbschnitt.vue:45"
 			]
 		},
@@ -2217,14 +2223,14 @@
 		"Lock filed invoices against changes until the end of the retention period": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:95"
+				"src/verwaltung/AblageAssistent.vue:98"
 			]
 		},
 		"Lock lifted": {
 			"plural": false,
 			"fundstellen": [
 				"src/dienste/texte.ts:148",
-				"src/verwaltung/SperrenAbschnitt.vue:182"
+				"src/verwaltung/SperrenAbschnitt.vue:183"
 			]
 		},
 		"Locked against changes": {
@@ -2377,7 +2383,7 @@
 		"Missing": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/SperrenAbschnitt.vue:162"
+				"src/verwaltung/SperrenAbschnitt.vue:163"
 			]
 		},
 		"month": {
@@ -2426,7 +2432,7 @@
 			"plural": false,
 			"fundstellen": [
 				"src/ansicht/Partei.vue:14",
-				"src/verwaltung/AblageAssistent.vue:184",
+				"src/verwaltung/AblageAssistent.vue:187",
 				"src/verwaltung/PostfachDialog.vue:16"
 			]
 		},
@@ -2478,7 +2484,7 @@
 			"plural": false,
 			"fundstellen": [
 				"src/ansicht/Positionen.vue:77",
-				"src/verwaltung/AblageAssistent.vue:155"
+				"src/verwaltung/AblageAssistent.vue:158"
 			]
 		},
 		"No access to the invoice inbox": {
@@ -2518,10 +2524,10 @@
 				"src/verwaltung/SperrenAbschnitt.vue:11"
 			]
 		},
-		"No invoice found. The file was put into the folder “Not recognized”.": {
+		"No invoice found. The file was put into the folder “{ordner}”.": {
 			"plural": false,
 			"fundstellen": [
-				"src/seiten/HochladenDialog.vue:136"
+				"src/seiten/HochladenDialog.vue:138"
 			]
 		},
 		"No invoices here": {
@@ -2587,7 +2593,7 @@
 		"No roles yet. Only administrators can see this inbox.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:121"
+				"src/verwaltung/AblageAssistent.vue:124"
 			]
 		},
 		"No.": {
@@ -2617,7 +2623,7 @@
 		"Not checked yet": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/SperrenAbschnitt.vue:164"
+				"src/verwaltung/SperrenAbschnitt.vue:165"
 			]
 		},
 		"Not checked yet.": {
@@ -2653,13 +2659,13 @@
 		"Not possible in the current status.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/texte.ts:160"
+				"src/dienste/texte.ts:183"
 			]
 		},
 		"Not possible right now.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/texte.ts:162"
+				"src/dienste/texte.ts:185"
 			]
 		},
 		"Not subject to VAT": {
@@ -2729,7 +2735,7 @@
 		"Only administrators can assign roles. Delegated administration is not enough for this.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:103"
+				"src/verwaltung/AblageAssistent.vue:106"
 			]
 		},
 		"Only administrators can switch on the check service. Delegated administration is not enough for this.": {
@@ -3649,7 +3655,7 @@
 				"src/dienste/texte.ts:143",
 				"src/seiten/Eingang.vue:23",
 				"src/seiten/Eingang.vue:61",
-				"src/seiten/HochladenDialog.vue:143"
+				"src/seiten/HochladenDialog.vue:145"
 			]
 		},
 		"Received as possible duplicate": {
@@ -3661,7 +3667,7 @@
 		"Received, possibly a duplicate.": {
 			"plural": false,
 			"fundstellen": [
-				"src/seiten/HochladenDialog.vue:139"
+				"src/seiten/HochladenDialog.vue:141"
 			]
 		},
 		"Recognized invoices are filed here by supplier and date.": {
@@ -3705,7 +3711,7 @@
 		"Remove {name} as {role}": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:114"
+				"src/verwaltung/AblageAssistent.vue:117"
 			]
 		},
 		"Request for payment": {
@@ -3729,7 +3735,7 @@
 		"Retention period in years": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:86"
+				"src/verwaltung/AblageAssistent.vue:89"
 			]
 		},
 		"Reversal of credit": {
@@ -3754,13 +3760,13 @@
 		"Role": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:128"
+				"src/verwaltung/AblageAssistent.vue:131"
 			]
 		},
 		"Roles": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:187",
+				"src/verwaltung/AblageAssistent.vue:190",
 				"src/verwaltung/AblagenAbschnitt.vue:38"
 			]
 		},
@@ -3803,7 +3809,7 @@
 		"Rules": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:186",
+				"src/verwaltung/AblageAssistent.vue:189",
 				"src/verwaltung/AblagenAbschnitt.vue:36"
 			]
 		},
@@ -3828,7 +3834,7 @@
 		"Save": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:155",
+				"src/verwaltung/AblageAssistent.vue:158",
 				"src/verwaltung/PostfachDialog.vue:105"
 			]
 		},
@@ -3877,7 +3883,7 @@
 		"Seats in your Plus plan: {used} of {limit} in use. Readers do not need a seat.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:139"
+				"src/verwaltung/AblageAssistent.vue:142"
 			]
 		},
 		"second": {
@@ -3988,6 +3994,24 @@
 			"plural": false,
 			"fundstellen": [
 				"src/dienste/fehler.ts:150"
+			]
+		},
+		"Source: email": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:160"
+			]
+		},
+		"Source: folder": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:158"
+			]
+		},
+		"Source: upload": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:159"
 			]
 		},
 		"Specification": {
@@ -4179,7 +4203,7 @@
 		"The change lock is part of Plus.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:97"
+				"src/verwaltung/AblageAssistent.vue:100"
 			]
 		},
 		"The check against EN 16931 is switched off. An administrator can switch it on in the settings.": {
@@ -4559,7 +4583,7 @@
 		"This action needs Plus.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/texte.ts:161"
+				"src/dienste/texte.ts:184"
 			]
 		},
 		"This document contains no e-invoice data (for example a scan or a plain PDF).": {
@@ -4796,7 +4820,7 @@
 		"Unchanged": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/SperrenAbschnitt.vue:161"
+				"src/verwaltung/SperrenAbschnitt.vue:162"
 			]
 		},
 		"unit": {
@@ -4832,7 +4856,7 @@
 		"Uploading …": {
 			"plural": false,
 			"fundstellen": [
-				"src/seiten/HochladenDialog.vue:131"
+				"src/seiten/HochladenDialog.vue:133"
 			]
 		},
 		"Uploading and collecting invoices from mailboxes are part of Plus. Invoices already in the inbox stay readable.": {
@@ -4856,7 +4880,7 @@
 		"User or group": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:125"
+				"src/verwaltung/AblageAssistent.vue:128"
 			]
 		},
 		"users with a role in the app": {
@@ -4868,7 +4892,7 @@
 		"Usually 8 or 10 years for invoices in Germany. Ask your tax advisor.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:87"
+				"src/verwaltung/AblageAssistent.vue:90"
 			]
 		},
 		"Valid": {
@@ -4935,7 +4959,7 @@
 		"Waiting": {
 			"plural": false,
 			"fundstellen": [
-				"src/seiten/HochladenDialog.vue:126"
+				"src/seiten/HochladenDialog.vue:128"
 			]
 		},
 		"Waiting for check": {
@@ -4966,7 +4990,7 @@
 		"Who may work in this inbox? Users and groups can have several roles.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:108"
+				"src/verwaltung/AblageAssistent.vue:111"
 			]
 		},
 		"With delegated administration the folders are created in your own account.": {
@@ -5057,7 +5081,7 @@
 			"plural": false,
 			"fundstellen": [
 				"src/dienste/fehler.ts:23",
-				"src/dienste/texte.ts:159"
+				"src/dienste/texte.ts:182"
 			]
 		},
 		"Zero rated goods": {

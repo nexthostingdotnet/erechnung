@@ -152,6 +152,29 @@ export function verlaufText(v: Verlauf): string {
 	}
 }
 
+/** Quelle eines Eingangs (Notiz der Verlaufseinträge „eingang“ und „dublette“): interner Wert → Text. */
+export function quelleText(q: string): string {
+	switch (q) {
+	case 'ordner': return t('erechnung', 'Source: folder')
+	case 'upload': return t('erechnung', 'Source: upload')
+	case 'mail': return t('erechnung', 'Source: email')
+	default: return q
+	}
+}
+
+/** Notiz eines Verlaufseintrags in Worten: bei Eingängen die übersetzte Quelle, sonst der Text, den jemand eingegeben hat. */
+export function verlaufNotiz(v: Verlauf): string {
+	if (v.notiz === null || v.notiz === '') {
+		return ''
+	}
+	return v.aktion === 'eingang' || v.aktion === 'dublette' ? quelleText(v.notiz) : v.notiz
+}
+
+/** Wer? Anzeigename, sonst die ID. */
+export function nutzerName(uid: string | null | undefined, name?: string | null): string {
+	return name !== undefined && name !== null && name !== '' ? name : (uid ?? '')
+}
+
 /** Warum eine Aktion nicht geht (aktionen[…].grund). */
 export function gesperrtGrund(grund: string | null): string {
 	switch (grund) {

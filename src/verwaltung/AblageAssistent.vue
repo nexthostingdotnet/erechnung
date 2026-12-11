@@ -79,6 +79,9 @@
 			<NcTextField v-model="muster"
 				:label="t('erechnung', 'Filing pattern')"
 				:helper-text="t('erechnung', 'Placeholders: {list}', { list: PLATZHALTER })" />
+			<p class="assistent__hinweis">
+				{{ t('erechnung', '{date}, {year} and {month} come from the invoice date, {received_year} and {received_month} from the day the invoice arrived. {extension} is the file type. Folders are separated by a slash.') }}
+			</p>
 			<NcTextField v-model="frist"
 				type="number"
 				min="0"
@@ -179,7 +182,7 @@ import { fehlerText } from '../dienste/fehler.ts'
 import { rolleErklaerung, rolleText } from '../dienste/texte.ts'
 
 const ROLLEN: Rolle[] = ['bearbeiter', 'freigeber', 'buchhaltung', 'leser']
-const PLATZHALTER = '{lieferant} {jahr} {monat} {datum} {nummer} {eingang_jahr} {eingang_monat} {endung}'
+const PLATZHALTER = '{supplier} {year} {month} {date} {number} {received_year} {received_month} {extension}'
 const SCHRITTE = [
 	() => t('erechnung', 'Name'),
 	() => t('erechnung', 'Folders'),

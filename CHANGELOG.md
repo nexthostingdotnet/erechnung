@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 – 2026-12-11
+
+- New: diagnostic report under Administration settings → E-Invoice Inbox → Plus. It collects versions, settings and counts for support, never invoice contents, names or keys, and is only shown to you. Nothing is sent automatically.
+- New: anonymous usage statistics, off by default. When an administrator switches them on, the app sends version numbers and rounded counts once a week (no invoices, no names, no IP address stored).
+- The history shows the source in words (folder, upload, email) and display names instead of user IDs, also for agreements and lifted locks. Filing patterns use English placeholders such as {supplier} and {year}; existing patterns keep working. Dates in search results follow the user's language.
+
 ## 0.1.1 – 2026-12-11
 
 - Security review 6 and 7: a strict check before parsing rejects malformed markup and limits attributes, namespace declarations and nesting, so crafted XML files cannot block the server. Files that stop processing twice are moved to "Not recognised" and reported. Mails that could not be processed are reported and can be retried; daily limit per mailbox (500 mails, 1000 MB by default). A check report is marked as outdated when the file changed afterwards, and status changes are refused for changed files. A new IBAN counts as known only after approval or payment. Locks only apply while the app is enabled; after enabling it again a full integrity check runs at once.

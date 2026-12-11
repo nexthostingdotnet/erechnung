@@ -239,7 +239,7 @@ class AblageService {
 			if (!Ablagepfad::gueltig($m)) {
 				throw new EingabeFehler('muster');
 			}
-			$a->setMuster($m);
+			$a->setMuster(Ablagepfad::normalisiere($m));
 		} elseif ($a->getMuster() === '') {
 			$a->setMuster(Ablagepfad::STANDARD);
 		}

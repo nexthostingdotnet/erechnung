@@ -24,6 +24,7 @@ use OCA\ERechnung\Lizenz\Lizenz;
 use OCA\ERechnung\Lizenz\Plus;
 use OCA\ERechnung\Modell\Betrag;
 use OCA\ERechnung\Pruefung\BerichtService;
+use OCA\ERechnung\Service\Anzeigenamen;
 use OCA\ERechnung\Service\Rechte;
 use OCA\ERechnung\Service\StatusFehler;
 use OCA\ERechnung\Service\StatusService;
@@ -70,6 +71,7 @@ class BelegController extends Controller {
 		private VerlaufService $verlaufService,
 		private Lizenz $lizenz,
 		private ITimeFactory $zeit,
+		private Anzeigenamen $namen,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -162,7 +164,10 @@ class BelegController extends Controller {
 		$datei = $bericht === null ? null : $this->ordner->datei($a, $b->getFileId());
 		$berichtAnzeige = $bericht?->alsAnzeige($datei === null ? null : $this->berichtService->aktuellerXmlHash($datei, $b));
 		return new JSONResponse([
-			'beleg' => $b->alsDetail(),
+			'beleg' => $b->alsDetail() + [
+				'geprueft_von_name' => $this->namen->fuer($b->getGeprueftVon()),
+				'freigegeben_von_name' => $this->namen->fuer($b->getFreigegebenVon()),
+			],
 			'ablage' => ['id' => $a->getId(), 'name' => $a->getName(), 'vier_augen' => $a->getVierAugen() === 1],
 			'aktionen' => $moeglich,
 			'felder_moeglich' => $b->getArt() === 'sonstig' && $b->getStatus() === 'neu' && $this->lizenz->hat('eingang') && $this->rechte->darf($this->uid(), $a, 'felder'),
@@ -170,7 +175,7 @@ class BelegController extends Controller {
 			'pruefdienst_an' => $this->berichtService->dienstAn(),
 			'original' => $original === null || $original->getAblageId() !== $a->getId() ? null : $original->alsListe(),
 			'bericht' => $berichtAnzeige,
-			'verlauf' => array_map(static fn ($v): array => $v->alsArray(), $this->verlauf->fuerBeleg($b->getId())),
+			'verlauf' => array_map(fn ($v): array => $v->alsArray() + ['uid_name' => $this->namen->fuer($v->getUid())], $this->verlauf->fuerBeleg($b->getId())),
 		]);
 	}
 

@@ -26,6 +26,7 @@ use OCA\ERechnung\Lizenz\Plus;
 use OCA\ERechnung\Pruefung\DienstClient;
 use OCA\ERechnung\Pruefung\Zugang;
 use OCA\ERechnung\Service\AblageService;
+use OCA\ERechnung\Service\Anzeigenamen;
 use OCA\ERechnung\Service\EingabeFehler;
 use OCA\ERechnung\Service\Einstellungen;
 use OCA\ERechnung\Service\Plaetze;
@@ -83,6 +84,7 @@ class AdminController extends Controller {
 		private ITimeFactory $zeit,
 		private VerlaufAnker $anker,
 		private Zugang $zugang,
+		private Anzeigenamen $namen,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -104,7 +106,7 @@ class AdminController extends Controller {
 			'ablagen' => $ablagen,
 			'plus' => ['eingang' => $this->lizenz->hat('eingang'), 'pruefdienst' => $this->zugang->erlaubt(), 'sperre' => $this->lizenz->hat('sperre'), 'mail' => $this->lizenz->hat('mail')],
 			'plaetze' => ['genutzt' => $this->plaetze->genutzt(), 'grenze' => $grenze, 'ueberschritten' => $this->plaetze->ueberschritten($grenze)],
-			'pruefdienst' => ['an' => $this->einstellungen->pruefdienstAn(), 'test' => $this->zugang->imTest(), 'zustimmung' => $this->einstellungen->pruefdienstZustimmung(), 'schluessel_da' => $this->einstellungen->pruefdienstSchluessel() !== []],
+			'pruefdienst' => ['an' => $this->einstellungen->pruefdienstAn(), 'test' => $this->zugang->imTest(), 'zustimmung' => $this->zustimmung(), 'schluessel_da' => $this->einstellungen->pruefdienstSchluessel() !== []],
 			'muster_standard' => Ablagepfad::STANDARD,
 			'scan_laeuft' => $this->jobs->has(ScanJob::class, null) || $this->einstellungen->scanStand() > 0,
 			'echter_admin' => $this->gruppen->isAdmin($this->uid()),
@@ -123,7 +125,7 @@ class AdminController extends Controller {
 		} catch (\Throwable) {
 			$ablage = null;
 		}
-		return $a->jsonSerialize() + [
+		return ['muster' => Ablagepfad::normalisiere($a->getMuster())] + $a->jsonSerialize() + [
 			'eingang_pfad' => $eingang,
 			'ablage_pfad' => $ablage,
 			'rollen' => array_map(static fn ($r): array => $r->jsonSerialize(), $this->rollen->fuerAblage($a->getId())),
@@ -246,7 +248,13 @@ class AdminController extends Controller {
 	}
 
 	private function pruefdienstAntwort(): JSONResponse {
-		return new JSONResponse(['an' => $this->einstellungen->pruefdienstAn(), 'zustimmung' => $this->einstellungen->pruefdienstZustimmung()]);
+		return new JSONResponse(['an' => $this->einstellungen->pruefdienstAn(), 'zustimmung' => $this->zustimmung()]);
+	}
+
+	/** @return array{uid: string, zeit: int, name: ?string}|null */
+	private function zustimmung(): ?array {
+		$z = $this->einstellungen->pruefdienstZustimmung();
+		return $z === null ? null : $z + ['name' => $this->namen->fuer($z['uid'])];
 	}
 
 	/** Verbindung zum Prüfdienst testen (GET /v1/stand, öffentlich, ohne Schlüssel und ohne Rechnung). */
@@ -278,7 +286,7 @@ class AdminController extends Controller {
 		$a = $this->ablagen->finde($ablage);
 		return new JSONResponse(['sperren' => array_map(function (Sperre $s) use ($a): array {
 			$d = $a === null ? null : $this->ordner->datei($a, $s->getFileId());
-			return $s->alsArray() + ['pfad' => ($d === null ? null : Ordner::relativ($d))];
+			return $s->alsArray() + ['pfad' => ($d === null ? null : Ordner::relativ($d)), 'aufgehoben_von_name' => $this->namen->fuer($s->getAufgehobenVon())];
 		}, $liste)]);
 	}
 

@@ -67,7 +67,7 @@
 							</td>
 							<td>
 								<span v-if="s.aufgehoben_am" class="sperren__dezent">
-									{{ t('erechnung', 'Lifted by {user} on {date}: {reason}', { user: s.aufgehoben_von ?? '', date: zeitpunkt(s.aufgehoben_am), reason: s.aufgehoben_grund ?? '' }) }}
+									{{ t('erechnung', 'Lifted by {user} on {date}: {reason}', { user: nutzerName(s.aufgehoben_von, s.aufgehoben_von_name), date: zeitpunkt(s.aufgehoben_am), reason: s.aufgehoben_grund ?? '' }) }}
 								</span>
 								<NcButton v-else-if="echterAdmin"
 									variant="tertiary"
@@ -116,6 +116,7 @@ import GrundDialog from '../teile/GrundDialog.vue'
 import { apiUrl, fehlerAus, holen, sendenMitPasswort } from '../dienste/api.ts'
 import { fehlerText } from '../dienste/fehler.ts'
 import { datum, zeitpunkt } from '../dienste/format.ts'
+import { nutzerName } from '../dienste/texte.ts'
 
 const props = defineProps<{
 	ablagen: AblageVoll[]
