@@ -52,7 +52,7 @@ XRechnung-, ZUGFeRD/Factur-X- und Peppol-Dateien sind schwer zu lesen. Öffne ei
 **Datenschutz:** Ohne Schlüssel und ohne Test sendet diese App nichts an uns. Mit Schlüssel oder Test prüft sie einmal am Tag die Lizenz bei lizenz.nexthosting.net (Server in Deutschland) – nie Rechnungen, Dateien oder Benutzernamen. Rechnungen gehen nur dann an unseren Prüfdienst, wenn du ihn einschaltest – die Prüfung läuft im Arbeitsspeicher und die Daten werden sofort gelöscht. [Details](https://docs.nexthosting.net/nextcloud-apps/erechnung/)
 
 [Preise und Bestellung](https://nexthosting.net/apps/e-rechnung) · [Anleitung](https://docs.nexthosting.net/nextcloud-apps/erechnung/) · support@nexthosting.net]]></description>
-	<version>0.3.1</version>
+	<version>0.3.2</version>
 	<licence>agpl</licence>
 	<author mail="support@nexthosting.net" homepage="https://nexthosting.net">Nexthosting (Friedl &amp; Friedl GbR)</author>
 	<namespace>ERechnung</namespace>
