@@ -7,7 +7,9 @@
 	xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
 	<id>erechnung</id>
 	<name>E-Invoice Inbox</name>
+	<name lang="de">E-Rechnungseingang</name>
 	<summary>Read incoming e-invoices (XRechnung, ZUGFeRD/Factur-X, Peppol UBL) as a readable invoice</summary>
+	<summary lang="de">Eingehende E-Rechnungen (XRechnung, ZUGFeRD/Factur-X, Peppol UBL) als lesbare Rechnung anzeigen</summary>
 	<description><![CDATA[**Read e-invoices like a normal invoice – right in Nextcloud Files.**
 
 XRechnung, ZUGFeRD/Factur-X and Peppol files are hard to read. Open one in Files and see a clean invoice: seller, buyer, line items, taxes, totals and payment details.
@@ -29,7 +31,28 @@ XRechnung, ZUGFeRD/Factur-X and Peppol files are hard to read. Open one in Files
 **Privacy:** Without a key and without a trial this app sends nothing to us. With a key or trial it checks the licence once a day with lizenz.nexthosting.net (server in Germany) – never invoices, files or user names. Invoices are only sent to our check service if you switch it on – checked in memory and deleted right away. [Details](https://docs.nexthosting.net/en/nextcloud-apps/erechnung/)
 
 [Prices and ordering](https://nexthosting.net/en/apps/e-invoicing) · [Documentation](https://docs.nexthosting.net/en/nextcloud-apps/erechnung/) · support@nexthosting.net]]></description>
-	<version>0.3.0</version>
+	<description lang="de"><![CDATA[**E-Rechnungen lesen wie eine normale Rechnung – direkt in Nextcloud Dateien.**
+
+XRechnung-, ZUGFeRD/Factur-X- und Peppol-Dateien sind schwer zu lesen. Öffne eine davon in Dateien und sieh eine übersichtliche Rechnung: Verkäufer, Käufer, Positionen, Steuern, Summen und Zahlungsdaten.
+
+- 🧾 **Alle gängigen Formate:** XRechnung, ZUGFeRD/Factur-X, Peppol UBL
+- 👀 **Lesbare Ansicht oder rohes XML**, auf Wunsch mit den Feldnummern aus dem Standard
+- 🖨️ **Drucken** der lesbaren Rechnung
+- 🏠 **Bleibt in deiner Nextcloud** – kein Hochladen in einen Online-Viewer
+
+**Plus** – Abo von Nexthosting, 30 Tage kostenlos testen in der App:
+- ✅ Prüfung gegen EN 16931, XRechnung und Peppol
+- 📚 Amtliche Codelisten zu EN 16931 (Währung, Einheit, Umsatzsteuerkategorie …), von Nexthosting aktuell gehalten
+- 📥 Eingangsordner mit automatischer Ablage und Dublettenerkennung
+- 📬 Import aus einem Postfach (IMAP)
+- 👍 Status, Freigabe durch eine zweite Person und lückenloser Verlauf
+- 📤 Export als CSV und für DATEV
+- 🔒 Sperre gegen Änderung und Löschen (wirkt nur, solange die App aktiviert ist)
+
+**Datenschutz:** Ohne Schlüssel und ohne Test sendet diese App nichts an uns. Mit Schlüssel oder Test prüft sie einmal am Tag die Lizenz bei lizenz.nexthosting.net (Server in Deutschland) – nie Rechnungen, Dateien oder Benutzernamen. Rechnungen gehen nur dann an unseren Prüfdienst, wenn du ihn einschaltest – die Prüfung läuft im Arbeitsspeicher und die Daten werden sofort gelöscht. [Details](https://docs.nexthosting.net/nextcloud-apps/erechnung/)
+
+[Preise und Bestellung](https://nexthosting.net/apps/e-rechnung) · [Anleitung](https://docs.nexthosting.net/nextcloud-apps/erechnung/) · support@nexthosting.net]]></description>
+	<version>0.3.1</version>
 	<licence>agpl</licence>
 	<author mail="support@nexthosting.net" homepage="https://nexthosting.net">Nexthosting (Friedl &amp; Friedl GbR)</author>
 	<namespace>ERechnung</namespace>

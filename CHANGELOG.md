@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 – 2026-12-18
+
+- Plus page: if you remove the key of a running free trial, you can continue the trial on the same Nextcloud until its original end date (button "Continue free trial"). The confirmation dialog says so.
+- Plus page: when the free trial has already been used, the page says so and shows "Buy Plus" instead of the trial button.
+- Plus page: the links "Buy Plus" and "Prices and plans" open the right shop page. The message after too many attempts no longer says "wait a minute".
+
 ## 0.3.0 – 2026-12-11
 
 - Plus: the quick check also checks codes against the official EN 16931 code lists (document type, currency, payment means, VAT category and exemption reason, unit, country), kept up to date by Nexthosting. Unknown codes are shown as findings. Without Plus or without a connection the quick check works as before.
