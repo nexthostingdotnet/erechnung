@@ -23,6 +23,8 @@
 				:plus-pruefdienst="stand.plus.pruefdienst"
 				:echter-admin="stand.echter_admin"
 				:im-test="stand.pruefdienst.test === true"
+				:test-freigabe="stand.pruefdienst.test_freigabe === true"
+				:test-je-tag="stand.pruefdienst.test_je_tag"
 				@geaendert="laden" />
 
 			<AblagenAbschnitt :stand="stand" @geaendert="laden" />

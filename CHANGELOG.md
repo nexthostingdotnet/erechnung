@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 – 2026-12-19
+
+- Start page (administrators only): after a few days of real use the app may show one quiet card offering the free 30-day trial of Plus, and later one asking for an honest rating in the Nextcloud App Store. At most one card per page view, each with "Later" and "Don't show again". No notification, no pop-up. They can be switched off on the Plus page ("Hints in this app (trial, rating)").
+- Plus hints at locked functions: administrators get a link straight to the trial button of the Plus page; other users are asked to contact their administrator.
+- Plus page: a line "In the trial: …" says what the trial includes, and a link "What has changed?" leads to the list of maintained content changes (CHANGELOG-INHALTE.md).
+- README and App Store description: store link, website, licence and supported Nextcloud versions at the top.
+- Check service in the free trial: only if the licence server offers it for trials (off for now). Then an administrator agrees to the linked data processing agreement (checkbox, not pre-ticked, plus password) and up to 20 checks a day are possible. Without that offer the trial keeps the local quick check.
+
 ## 0.3.2 – 2026-12-18
 
 - Plus page: the result of an action (for example starting the trial) appears right below the status, no longer at the bottom of the page.

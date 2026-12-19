@@ -106,7 +106,7 @@ class AdminController extends Controller {
 			'ablagen' => $ablagen,
 			'plus' => ['eingang' => $this->lizenz->hat('eingang'), 'pruefdienst' => $this->zugang->erlaubt(), 'sperre' => $this->lizenz->hat('sperre'), 'mail' => $this->lizenz->hat('mail')],
 			'plaetze' => ['genutzt' => $this->plaetze->genutzt(), 'grenze' => $grenze, 'ueberschritten' => $this->plaetze->ueberschritten($grenze)],
-			'pruefdienst' => ['an' => $this->einstellungen->pruefdienstAn(), 'test' => $this->zugang->imTest(), 'zustimmung' => $this->zustimmung(), 'schluessel_da' => $this->einstellungen->pruefdienstSchluessel() !== []],
+			'pruefdienst' => ['an' => $this->einstellungen->pruefdienstAn(), 'test' => $this->zugang->gesperrt(), 'test_freigabe' => $this->zugang->testFreigabe(), 'test_je_tag' => Zugang::TEST_JE_TAG, 'zustimmung' => $this->zustimmung(), 'schluessel_da' => $this->einstellungen->pruefdienstSchluessel() !== []],
 			'muster_standard' => Ablagepfad::STANDARD,
 			'scan_laeuft' => $this->jobs->has(ScanJob::class, null) || $this->einstellungen->scanStand() > 0,
 			'echter_admin' => $this->gruppen->isAdmin($this->uid()),
@@ -227,8 +227,8 @@ class AdminController extends Controller {
 	#[FrontpageRoute(verb: 'POST', url: '/api/v1/admin/pruefdienst/an')]
 	#[PasswordConfirmationRequired]
 	public function pruefdienstAn(bool $zustimmung = false): JSONResponse {
-		if ($this->zugang->imTest()) {
-			// Recht (RECHTSTEXTE-APPS.md, Restrisiko 2): im Test kein externer Prüfdienst, kein AV-Vertrag
+		if ($this->zugang->gesperrt()) {
+			// Recht (RECHTSTEXTE-APPS.md, Restrisiko 2): im Test ohne Freigabe des Lizenzservers kein externer Prüfdienst
 			return self::fehler(Zugang::FEHLER_TEST, Http::STATUS_FORBIDDEN);
 		}
 		if (!$zustimmung) {

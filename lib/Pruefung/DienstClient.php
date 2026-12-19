@@ -31,6 +31,8 @@ class DienstClient {
 		private Einstellungen $einstellungen,
 		private Speicher $speicher,
 		private IAppManager $apps,
+		/** Fehlt nur in alten Tests; dann gilt jeder Testschlüssel als gesperrt. */
+		private ?Zugang $zugang = null,
 	) {
 	}
 
@@ -46,8 +48,8 @@ class DienstClient {
 		if ($schluessel === null || $instanz === null) {
 			return ['status' => 'fehler', 'fehler' => 'schluessel_fehlt', 'http' => 0, 'wiederholen' => false];
 		}
-		if (Zugang::testSchluessel($schluessel)) {
-			// Recht: im Test kein externer Prüfdienst (kein AV-Vertrag); letzte Sperre vor dem Senden
+		if (Zugang::testSchluessel($schluessel) && $this->zugang?->testFreigabe() !== true) {
+			// Recht: im Test ohne Freigabe des Lizenzservers (J1) kein externer Prüfdienst; letzte Sperre vor dem Senden
 			return ['status' => 'fehler', 'fehler' => Zugang::FEHLER_TEST, 'http' => 0, 'wiederholen' => false];
 		}
 		$ziel = self::ziel($this->einstellungen->pruefdienstUrl());

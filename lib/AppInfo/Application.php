@@ -17,12 +17,14 @@ use OCA\ERechnung\Listener\SkripteLaden;
 use OCA\ERechnung\Listener\SperreListener;
 use OCA\ERechnung\Lizenz\DiagnoseQuelle;
 use OCA\ERechnung\Lizenz\FunktionenQuelle;
+use OCA\ERechnung\Lizenz\HinweisQuelle;
 use OCA\ERechnung\Lizenz\InhaltQuelle;
 use OCA\ERechnung\Lizenz\Notifier;
 use OCA\ERechnung\Lizenz\PlusMiddleware;
 use OCA\ERechnung\Notification\Notifier as EingangNotifier;
 use OCA\ERechnung\Plus\Funktionen;
 use OCA\ERechnung\Plus\GepflegteInhalte;
+use OCA\ERechnung\Plus\Hinweise;
 use OCA\ERechnung\Search\BelegSuche;
 use OCA\ERechnung\SetupChecks\BesitzerCheck;
 use OCA\ERechnung\SetupChecks\CronCheck;
@@ -53,6 +55,7 @@ class Application extends App implements IBootstrap {
 	public function register(IRegistrationContext $context): void {
 		// Lizenzpaket (lib/Lizenz, erzeugt aus pakete/lizenz): Plus-Funktionen der App und Benachrichtigungen
 		$context->registerServiceAlias(FunktionenQuelle::class, Funktionen::class);
+		$context->registerServiceAlias(HinweisQuelle::class, Hinweise::class);
 		$context->registerServiceAlias(DiagnoseQuelle::class, AppDiagnose::class);
 		// gepflegte Codelisten vom Lizenzserver (SCHNITTSTELLE 3.15)
 		$context->registerServiceAlias(InhaltQuelle::class, GepflegteInhalte::class);

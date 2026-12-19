@@ -84,8 +84,8 @@ class BerichtService {
 		if (!$this->lizenz->hat('pruefdienst')) {
 			return ['status' => 'fehler', 'fehler' => 'plus_noetig', 'wiederholen' => false];
 		}
-		if ($this->zugang->imTest()) {
-			// Recht (RECHTSTEXTE-APPS.md, Restrisiko 2): im Test kein externer Prüfdienst, nur die lokale Prüfung
+		if ($this->zugang->gesperrt()) {
+			// Recht (RECHTSTEXTE-APPS.md, Restrisiko 2): im Test ohne Freigabe (J1) kein externer Prüfdienst, nur lokal
 			if ($beleg !== null && $beleg->getPruefErgebnis() === 'wartet') {
 				// sonst versucht der Prüfjob es immer wieder
 				$this->vermerke($beleg, 'keine');

@@ -2,27 +2,25 @@
   - SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
   - SPDX-License-Identifier: AGPL-3.0-or-later
   -
-  - Eine dezente Zeile „gibt es mit Plus“ mit Link zur Plus-Seite (nur Admins können sie öffnen). Kein Pop-up.
+  - Eine dezente Zeile „gibt es mit Plus“, dahinter das Testangebot bzw. der Link zur Plus-Seite (PlusTestZeile,
+  - Beschluss Reichweite 19.12., 1.4). Kein Pop-up.
 -->
 <template>
 	<p class="plus-hinweis" data-test="plus-hinweis">
 		<span>{{ text || t('erechnung', 'This function is part of Plus.') }}</span>
-		<a v-if="admin" :href="plusSeite">{{ t('erechnung', 'Learn more about Plus') }}</a>
-		<span v-else>{{ t('erechnung', 'Your administrator can activate Plus.') }}</span>
+		<PlusTestZeile :ohne-test="ohneTest" />
 	</p>
 </template>
 
 <script setup lang="ts">
-import { getCurrentUser } from '@nextcloud/auth'
 import { t } from '../dienste/l10n.ts'
-import { generateUrl } from '@nextcloud/router'
+import PlusTestZeile from '../lizenz/PlusTestZeile.vue'
 
 defineProps<{
 	text?: string
+	/** Im kostenlosen Test nicht enthalten (Prüfdienst ohne Freigabe des Lizenzservers) */
+	ohneTest?: boolean
 }>()
-
-const admin = getCurrentUser()?.isAdmin === true
-const plusSeite = generateUrl('/settings/admin/erechnung')
 </script>
 
 <style scoped lang="scss">

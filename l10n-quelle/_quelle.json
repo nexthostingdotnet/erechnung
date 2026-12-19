@@ -10,7 +10,7 @@
 		"_%n invoice marked as paid_::_%n invoices marked as paid_": {
 			"plural": true,
 			"fundstellen": [
-				"src/App.vue:469"
+				"src/App.vue:471"
 			]
 		},
 		"_%n mail could not be processed, for example because the storage is full. It is still in the mailbox._::_%n mails could not be processed, for example because the storage is full. They are still in the mailbox._": {
@@ -40,7 +40,7 @@
 		"_%n selected_::_%n selected_": {
 			"plural": true,
 			"fundstellen": [
-				"src/App.vue:116"
+				"src/App.vue:117"
 			]
 		},
 		"_Keep %n year_::_Keep %n years_": {
@@ -198,7 +198,7 @@
 		"All documents": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:267",
+				"src/App.vue:269",
 				"src/seiten/filter.ts:23"
 			]
 		},
@@ -242,7 +242,7 @@
 		"An administrator has to give you a role in an inbox. You can still open e-invoices from the Files app.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:63"
+				"src/App.vue:64"
 			]
 		},
 		"An amount cannot be read: {ist}": {
@@ -817,7 +817,7 @@
 		"Change locks": {
 			"plural": false,
 			"fundstellen": [
-				"src/Einstellungen.vue:41",
+				"src/Einstellungen.vue:43",
 				"src/verwaltung/SperrenAbschnitt.vue:8"
 			]
 		},
@@ -962,7 +962,7 @@
 		"Clear selection": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:127"
+				"src/App.vue:128"
 			]
 		},
 		"Clearing between partners": {
@@ -1089,7 +1089,7 @@
 		"Create an inbox in the settings to start.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:141"
+				"src/App.vue:142"
 			]
 		},
 		"Create inbox": {
@@ -1150,6 +1150,12 @@
 			"plural": false,
 			"fundstellen": [
 				"src/dienste/codes.ts:70"
+			]
+		},
+		"Data processing agreement": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:29"
 			]
 		},
 		"Date": {
@@ -1328,7 +1334,7 @@
 		"Drop files to upload them to the inbox": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:173"
+				"src/App.vue:174"
 			]
 		},
 		"drum": {
@@ -1431,7 +1437,7 @@
 		"E-invoices are recognized when they are uploaded. Files that were already there before the app was installed can be searched once in the background. This only marks them as e-invoices in Files; nothing is moved.": {
 			"plural": false,
 			"fundstellen": [
-				"src/Einstellungen.vue:31"
+				"src/Einstellungen.vue:33"
 			]
 		},
 		"each": {
@@ -1516,14 +1522,14 @@
 		"Existing files": {
 			"plural": false,
 			"fundstellen": [
-				"src/Einstellungen.vue:30"
+				"src/Einstellungen.vue:32"
 			]
 		},
 		"Export": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:104",
-				"src/App.vue:124",
+				"src/App.vue:105",
+				"src/App.vue:125",
 				"src/seiten/ExportDialog.vue:9"
 			]
 		},
@@ -1823,7 +1829,13 @@
 		"I agree that invoice XML files are sent to the check service for checking (data processing on behalf, Art. 28 GDPR).": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:20"
+				"src/verwaltung/PruefdienstAbschnitt.vue:36"
+			]
+		},
+		"I have read this and agree.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:33"
 			]
 		},
 		"I understand that this file is then no longer protected.": {
@@ -1859,7 +1871,13 @@
 		"In the free test, invoices are only checked locally (quick check). The full check against EN 16931 and XRechnung with the official rules comes with Plus.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/pruefdienstTest.ts:22"
+				"src/dienste/pruefdienstTest.ts:27"
+			]
+		},
+		"In the free trial: up to {n} checks per day.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:19"
 			]
 		},
 		"In the inbox: status {status}": {
@@ -2144,12 +2162,6 @@
 				"src/verwaltung/Postfaecher.vue:32"
 			]
 		},
-		"Learn more about Plus": {
-			"plural": false,
-			"fundstellen": [
-				"src/teile/PlusHinweis.vue:10"
-			]
-		},
 		"Lease invoice": {
 			"plural": false,
 			"fundstellen": [
@@ -2193,7 +2205,7 @@
 		"Load more": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:167"
+				"src/App.vue:168"
 			]
 		},
 		"Loading invoice …": {
@@ -2248,7 +2260,7 @@
 		"Locking filed invoices against changes until the end of the retention period is part of Plus.": {
 			"plural": false,
 			"fundstellen": [
-				"src/Einstellungen.vue:42"
+				"src/Einstellungen.vue:44"
 			]
 		},
 		"Locks": {
@@ -2302,7 +2314,7 @@
 		"Mark as paid": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:121",
+				"src/App.vue:122",
 				"src/seiten/BezahltDialog.vue:9",
 				"src/seiten/BezahltDialog.vue:30",
 				"src/seiten/aktionen.ts:27"
@@ -2490,7 +2502,7 @@
 		"No access to the invoice inbox": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:62"
+				"src/App.vue:63"
 			]
 		},
 		"No e-invoice data": {
@@ -2514,7 +2526,7 @@
 		"No inbox yet": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:140"
+				"src/App.vue:141"
 			]
 		},
 		"No inbox yet.": {
@@ -2533,13 +2545,13 @@
 		"No invoices here": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:152"
+				"src/App.vue:153"
 			]
 		},
 		"No invoices match your search": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:152"
+				"src/App.vue:153"
 			]
 		},
 		"No issues found.": {
@@ -2653,7 +2665,7 @@
 		"Not included: {list}": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:66"
+				"src/verwaltung/PruefdienstAbschnitt.vue:83"
 			]
 		},
 		"Not possible in the current status.": {
@@ -2741,13 +2753,13 @@
 		"Only administrators can switch on the check service. Delegated administration is not enough for this.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:30"
+				"src/verwaltung/PruefdienstAbschnitt.vue:47"
 			]
 		},
 		"Only approved invoices can be marked as paid.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:130"
+				"src/App.vue:131"
 			]
 		},
 		"Only attachments that are e-invoices or PDF files are taken. The password is never shown again.": {
@@ -2807,7 +2819,7 @@
 		"Open settings": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:147"
+				"src/App.vue:148"
 			]
 		},
 		"Open the original: {name}": {
@@ -3816,7 +3828,7 @@
 		"Rules as of {date}": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:62"
+				"src/verwaltung/PruefdienstAbschnitt.vue:79"
 			]
 		},
 		"sack": {
@@ -3865,13 +3877,13 @@
 		"Search existing files": {
 			"plural": false,
 			"fundstellen": [
-				"src/Einstellungen.vue:33"
+				"src/Einstellungen.vue:35"
 			]
 		},
 		"Search supplier, number or amount": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:84"
+				"src/App.vue:85"
 			]
 		},
 		"Seats in use: {used} of {limit}": {
@@ -3913,7 +3925,7 @@
 		"Selection": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:115"
+				"src/App.vue:116"
 			]
 		},
 		"Self billed credit note": {
@@ -4106,13 +4118,13 @@
 		"Switch off": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:37"
+				"src/verwaltung/PruefdienstAbschnitt.vue:54"
 			]
 		},
 		"Switch on": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:26"
+				"src/verwaltung/PruefdienstAbschnitt.vue:43"
 			]
 		},
 		"Switched off": {
@@ -4179,7 +4191,7 @@
 			"plural": false,
 			"fundstellen": [
 				"src/verwaltung/Postfaecher.vue:47",
-				"src/verwaltung/PruefdienstAbschnitt.vue:48"
+				"src/verwaltung/PruefdienstAbschnitt.vue:65"
 			]
 		},
 		"The amount due should be {soll}, but the invoice states {ist}.": {
@@ -4252,13 +4264,13 @@
 		"The check service is part of Plus.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:28"
+				"src/verwaltung/PruefdienstAbschnitt.vue:45"
 			]
 		},
 		"The check service is reachable.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:52"
+				"src/verwaltung/PruefdienstAbschnitt.vue:69"
 			]
 		},
 		"The check service is switched off. An administrator can switch it on in the settings.": {
@@ -4505,7 +4517,7 @@
 		"The search runs in the background. Depending on the number of files this can take a while.": {
 			"plural": false,
 			"fundstellen": [
-				"src/Einstellungen.vue:36"
+				"src/Einstellungen.vue:38"
 			]
 		},
 		"The seller has neither a VAT ID nor a tax number.": {
@@ -4640,7 +4652,7 @@
 			"plural": false,
 			"fundstellen": [
 				"src/dienste/fehler.ts:74",
-				"src/teile/PlusHinweis.vue:9"
+				"src/teile/PlusHinweis.vue:10"
 			]
 		},
 		"This group has group administrators. They could add accounts to it, so it cannot get a role. Please choose the people directly or a group without group administrators.": {
@@ -4737,6 +4749,12 @@
 			"plural": false,
 			"fundstellen": [
 				"src/seiten/ExportDialog.vue:32"
+			]
+		},
+		"To check invoices, their data is sent to our server. A data processing agreement applies:": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:25"
 			]
 		},
 		"tonne": {
@@ -4850,7 +4868,7 @@
 		"Upload": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:98"
+				"src/App.vue:99"
 			]
 		},
 		"Upload invoices": {
@@ -4868,7 +4886,7 @@
 		"Uploading and collecting invoices from mailboxes are part of Plus. Invoices already in the inbox stay readable.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:110"
+				"src/App.vue:111"
 			]
 		},
 		"Uploads invoices, checks them, rejects them and decides on duplicates.": {
@@ -4928,7 +4946,7 @@
 		"Validator: {name} {version}": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:56"
+				"src/verwaltung/PruefdienstAbschnitt.vue:73"
 			]
 		},
 		"VAT": {
@@ -5050,13 +5068,7 @@
 		"You do not have a role in any inbox yet.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:141"
-			]
-		},
-		"Your administrator can activate Plus.": {
-			"plural": false,
-			"fundstellen": [
-				"src/teile/PlusHinweis.vue:11"
+				"src/App.vue:142"
 			]
 		},
 		"Your export is ready": {

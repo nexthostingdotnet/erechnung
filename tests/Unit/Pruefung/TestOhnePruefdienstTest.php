@@ -31,9 +31,10 @@ use PHPUnit\Framework\TestCase;
  * Einschalt-Route und der Prüf-Route. In keinem Fall geht eine Rechnung hinaus.
  */
 class TestOhnePruefdienstTest extends TestCase {
-	private function lizenz(?string $art, ?string $stufe, bool $hat = true): Lizenz {
+	/** $freigabe: Lizenzserver meldet „pruefdienst_test“ (Beschluss J1, Schalter NH_LIZENZ_TEST_PRUEFDIENST an). */
+	private function lizenz(?string $art, ?string $stufe, bool $hat = true, bool $freigabe = false): Lizenz {
 		$l = $this->createMock(Lizenz::class);
-		$l->method('hat')->willReturn($hat);
+		$l->method('hat')->willReturnCallback(fn (string $f): bool => $f === Zugang::FUNKTION_TEST ? $freigabe : $hat);
 		$l->method('art')->willReturn($art);
 		$l->method('stufe')->willReturn($stufe);
 		return $l;
@@ -130,6 +131,80 @@ class TestOhnePruefdienstTest extends TestCase {
 			};
 		}
 		return new BerichtService(...$args);
+	}
+
+	/** J1, Schalter an: Freigabe nur im Test und nur mit Kennzeichen des Lizenzservers. */
+	public function testFreigabeDesLizenzservers(): void {
+		$z = new Zugang($this->lizenz('test', 'test', true, true), $this->speicher(Schluessel::erzeugen('T')));
+		self::assertTrue($z->imTest());
+		self::assertTrue($z->testFreigabe());
+		self::assertFalse($z->gesperrt());
+		self::assertTrue($z->erlaubt());
+		// ohne pruefdienst in der Liste trotzdem nicht
+		self::assertFalse((new Zugang($this->lizenz('test', 'test', false, true), $this->speicher(Schluessel::erzeugen('T'))))->erlaubt());
+		// das Kennzeichen allein macht aus Plus keinen Test
+		$plus = new Zugang($this->lizenz('abo', 'e1', true, true), $this->speicher(Schluessel::erzeugen('E')));
+		self::assertFalse($plus->testFreigabe());
+		self::assertTrue($plus->erlaubt());
+		// Schalter aus: kein Kennzeichen, gesperrt wie bisher
+		$aus = new Zugang($this->lizenz('test', 'test', true, false), $this->speicher(Schluessel::erzeugen('T')));
+		self::assertTrue($aus->gesperrt());
+		self::assertFalse($aus->erlaubt());
+	}
+
+	/** J1: Der Client sendet mit einem Testschlüssel nur bei Freigabe. */
+	public function testClientSendetMitFreigabe(): void {
+		$c = $this->createMock(IClient::class);
+		$c->expects(self::once())->method('post')->willThrowException(new \RuntimeException('Netz'));
+		$http = $this->createMock(IClientService::class);
+		$http->method('newClient')->willReturn($c);
+		$e = $this->createMock(Einstellungen::class);
+		$e->method('pruefdienstUrl')->willReturn('https://pruefung.nexthosting.net');
+		$sp = $this->speicher(Schluessel::erzeugen('T'));
+		$an = new Zugang($this->lizenz('test', 'test', true, true), $sp);
+		$client = new DienstClient($http, $e, $sp, $this->createMock(IAppManager::class), $an);
+		$r = $client->pruefe('<Invoice/>');
+		self::assertNotSame('test_ohne_pruefdienst', $r['fehler'] ?? null);
+		$aus = new Zugang($this->lizenz('test', 'test', true, false), $sp);
+		$r = (new DienstClient($http, $e, $sp, $this->createMock(IAppManager::class), $aus))->pruefe('<Invoice/>');
+		self::assertSame('test_ohne_pruefdienst', $r['fehler'] ?? null);
+	}
+
+	/** J1: Einschalten im Test mit Freigabe braucht weiter die Zustimmung (Häkchen; Passwort per Attribut). */
+	public function testEinschaltenImTestMitFreigabe(): void {
+		$einst = $this->createMock(Einstellungen::class);
+		$einst->expects(self::once())->method('pruefdienstSetzen')->with(true);
+		$lizenz = $this->lizenz('test', 'test', true, true);
+		$c = $this->admin($einst, $lizenz, new Zugang($lizenz, $this->speicher(Schluessel::erzeugen('T'))));
+		self::assertSame(Http::STATUS_BAD_REQUEST, $c->pruefdienstAn(false)->getStatus(), 'ohne Häkchen nicht');
+		self::assertSame(Http::STATUS_OK, $c->pruefdienstAn(true)->getStatus());
+		$m = new \ReflectionMethod(AdminController::class, 'pruefdienstAn');
+		self::assertNotEmpty($m->getAttributes(\OCP\AppFramework\Http\Attribute\PasswordConfirmationRequired::class), 'Passwort nötig');
+	}
+
+	/** Die Zahl im Text muss zum Lizenzserver passen (lizenz-server/src/config/lizenz.php, dienste.pruefdienst.test). */
+	public function testTagesgrenzeWieLizenzserver(): void {
+		$datei = __DIR__ . '/../../../../../lizenz-server/src/config/lizenz.php';
+		if (!is_file($datei)) {
+			self::markTestSkipped('lizenz-server nicht im Arbeitsbaum');
+		}
+		$text = (string)file_get_contents($datei);
+		self::assertSame(1, preg_match("/'dienste' => \\['pruefdienst' => \\[[^\\]]*'test' => (\\d+)\\]/", $text, $m), 'Eintrag gefunden');
+		self::assertSame(Zugang::TEST_JE_TAG, (int)$m[1]);
+	}
+
+	private function admin(Einstellungen $einst, Lizenz $lizenz, Zugang $zugang): AdminController {
+		$args = [];
+		foreach ((new \ReflectionClass(AdminController::class))->getConstructor()?->getParameters() ?? [] as $p) {
+			$typ = (string)$p->getType();
+			$args[] = match ($typ) {
+				Einstellungen::class => $einst,
+				Lizenz::class => $lizenz,
+				Zugang::class => $zugang,
+				default => $this->createMock($typ),
+			};
+		}
+		return new AdminController(...$args);
 	}
 
 	/** Einschalten per direktem Aufruf der Route im Test: 403, nichts gespeichert, keine Zustimmung vermerkt. */

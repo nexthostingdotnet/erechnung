@@ -9,6 +9,7 @@ namespace OCA\ERechnung\Controller;
 
 use OCA\ERechnung\AppInfo\Application;
 use OCA\ERechnung\Lizenz\Gratis;
+use OCA\ERechnung\Lizenz\Hinweise;
 use OCA\ERechnung\Lizenz\Uebersicht;
 use OCA\ERechnung\Service\Rechte;
 use OCP\AppFramework\Controller;
@@ -32,6 +33,7 @@ class PageController extends Controller {
 		private IUserSession $session,
 		private IInitialState $initialState,
 		private Uebersicht $uebersicht,
+		private Hinweise $hinweise,
 		private Rechte $rechte,
 	) {
 		parent::__construct(Application::APP_ID, $request);
@@ -44,6 +46,8 @@ class PageController extends Controller {
 	public function index(): TemplateResponse {
 		$uid = (string)$this->session->getUser()?->getUID();
 		$this->uebersicht->bereitstellen($this->initialState);
+		// Test- oder Bewertungskarte (nur Admins, höchstens eine je Aufruf; Beschluss Reichweite 19.12.)
+		$this->hinweise->bereitstellen($this->initialState);
 		$this->initialState->provideInitialState('nutzer', [
 			'admin' => $this->rechte->istAdmin($uid),
 			'rolle' => $this->rechte->hatIrgendeineRolle($uid),

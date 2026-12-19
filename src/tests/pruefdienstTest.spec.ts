@@ -47,6 +47,34 @@ describe('Prüfdienst im Test', () => {
 		expect(w.find('[data-test="nur-admin"]').exists()).toBe(false)
 	})
 
+	it('J1: mit Freigabe des Lizenzservers (pruefdienst_test) kein Testhinweis', () => {
+		lizenz.wert = { ...stand('test', 'test', 'test'), funktionen: ['pruefdienst', 'pruefdienst_test'] }
+		expect(usePruefdienstImTest().value).toBe(false)
+	})
+
+	it('J1: Test mit Freigabe zeigt AVV-Text, Link und ein leeres Häkchen; ohne Häkchen kein Einschalten', async () => {
+		const w = mount(PruefdienstAbschnitt, { props: { an: false, zustimmung: null, plusPruefdienst: true, echterAdmin: true, testFreigabe: true, testJeTag: 20 } })
+		expect(w.get('[data-test="test-freigabe"]').text()).toContain('up to 20 checks per day')
+		expect(w.get('[data-test="avv-text"]').text()).toContain('A data processing agreement applies')
+		const link = w.get('[data-test="avv-link"]')
+		expect(link.attributes('href')).toBe('https://nexthosting.net/avv')
+		expect(link.attributes('target')).toBe('_blank')
+		expect(link.attributes('rel')).toContain('noopener')
+		expect(w.text()).toContain('I have read this and agree.')
+		const haekchen = w.findAll('input[type="checkbox"]')
+		expect(haekchen).toHaveLength(1)
+		expect((haekchen[0]!.element as HTMLInputElement).checked).toBe(false)
+		expect(w.get('[data-test="pruefdienst-an"]').attributes('disabled')).toBeDefined()
+		expect(w.find('[data-test="test-nur-lokal"]').exists()).toBe(false)
+	})
+
+	it('J1: Schalter aus (keine Freigabe) – kein AVV-Text, Hinweis „nur lokal“', () => {
+		const w = mount(PruefdienstAbschnitt, { props: { an: false, zustimmung: null, plusPruefdienst: true, echterAdmin: true, imTest: true, testFreigabe: false } })
+		expect(w.find('[data-test="avv-text"]').exists()).toBe(false)
+		expect(w.find('[data-test="test-freigabe"]').exists()).toBe(false)
+		expect(w.find('[data-test="test-nur-lokal"]').exists()).toBe(true)
+	})
+
 	it('Verwaltung mit Plus: kein Testhinweis', () => {
 		const w = mount(PruefdienstAbschnitt, { props: { an: false, zustimmung: null, plusPruefdienst: true, echterAdmin: true } })
 		expect(w.find('[data-test="test-nur-lokal"]').exists()).toBe(false)

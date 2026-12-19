@@ -6,7 +6,17 @@
 
 Read incoming e-invoices (XRechnung, ZUGFeRD/Factur-X, Peppol UBL) as a readable invoice
 
-App for Nextcloud by Nexthosting (nexthosting.net). Licence: AGPL-3.0-or-later.
+[![Licence: AGPL-3.0-or-later](https://img.shields.io/badge/licence-AGPL--3.0--or--later-blue)](LICENSE)
+[![GitHub release](https://img.shields.io/github/v/release/nexthostingdotnet/erechnung)](https://github.com/nexthostingdotnet/erechnung/releases)
+[![Nextcloud 34–35](https://img.shields.io/badge/Nextcloud-34%E2%80%9335-0082c9)](https://apps.nextcloud.com/apps/erechnung)
+
+- App Store: https://apps.nextcloud.com/apps/erechnung
+- Website: https://nexthosting.net/en/apps/e-invoicing
+- Licence: AGPL-3.0-or-later
+- Nextcloud: 34–35
+- The free version sends nothing to us ([what the licence check sends](#what-the-licence-check-sends)).
+
+App for Nextcloud by Nexthosting (nexthosting.net).
 
 ## Free and Plus
 
@@ -23,7 +33,7 @@ database stores only a checksum of the shortened network (at most 30 days, for t
 address only. The licence check never sends: content, files, user names, email addresses, user counts. If our server cannot be reached,
 Plus keeps working for 14 days. If Plus ends, all data stays readable and exportable.
 
-With Plus and the check service switched on, the app sends each invoice XML to be checked to the check service of Nexthosting (server in Germany). It is checked in memory and deleted right away; nothing is stored. An administrator has to agree to this first (data processing on behalf, Art. 28 GDPR).
+With Plus and the check service switched on, the app sends each invoice XML to be checked to the check service of Nexthosting (server in Germany). It is checked in memory and deleted right away; nothing is stored. An administrator has to agree to this first (data processing on behalf, Art. 28 GDPR). In the free trial the check service is only available when the licence server offers it for trials; then the administrator agrees to the linked data processing agreement in the app, and up to 20 checks a day are possible.
 
 ### Maintained content (Plus)
 

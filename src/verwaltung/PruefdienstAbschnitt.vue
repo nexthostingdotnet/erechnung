@@ -15,9 +15,26 @@
 		</p>
 		<PlusHinweis v-if="imTest" data-test="test-nur-lokal" :text="pruefdienstTestText()" />
 
+		<p v-if="testFreigabe" class="pruefdienst__dezent" data-test="test-freigabe">
+			{{ t('erechnung', 'In the free trial: up to {n} checks per day.', { n: testJeTag ?? 20 }) }}
+		</p>
+
 		<template v-if="!istAn">
+			<!-- Beschluss J1: Im Test gibt es kein Kundenkonto, der AV-Vertrag wird hier verlinkt und angenommen -->
+			<p v-if="testFreigabe" data-test="avv-text">
+				{{ t('erechnung', 'To check invoices, their data is sent to our server. A data processing agreement applies:') }}
+				<a :href="AVV_URL"
+					target="_blank"
+					rel="noreferrer noopener"
+					data-test="avv-link">{{ t('erechnung', 'Data processing agreement') }} ↗</a>
+			</p>
 			<NcCheckboxRadioSwitch v-model="zugestimmt" :disabled="!plusPruefdienst || imTest || !echterAdmin" data-test="zustimmung">
-				{{ t('erechnung', 'I agree that invoice XML files are sent to the check service for checking (data processing on behalf, Art. 28 GDPR).') }}
+				<template v-if="testFreigabe">
+					{{ t('erechnung', 'I have read this and agree.') }}
+				</template>
+				<template v-else>
+					{{ t('erechnung', 'I agree that invoice XML files are sent to the check service for checking (data processing on behalf, Art. 28 GDPR).') }}
+				</template>
 			</NcCheckboxRadioSwitch>
 			<NcButton variant="primary"
 				:disabled="!plusPruefdienst || imTest || !echterAdmin || !zugestimmt || laeuft"
@@ -101,9 +118,15 @@ const props = defineProps<{
 	zustimmung: { uid?: string, name?: string | null, zeit?: number } | null
 	plusPruefdienst: boolean
 	echterAdmin: boolean
-	/** Kostenloser Test: kein externer Prüfdienst (Recht), nur lokale Prüfung. */
+	/** Kostenloser Test ohne Freigabe des Lizenzservers: kein externer Prüfdienst (Recht), nur lokale Prüfung. */
 	imTest?: boolean
+	/** Test mit Freigabe des Lizenzservers (J1): Einschalten nach AVV-Zustimmung, testJeTag Prüfungen am Tag. */
+	testFreigabe?: boolean
+	testJeTag?: number
 }>()
+
+/** Vertrag zur Auftragsverarbeitung (öffentlicher Rechtstext, Beschluss J1). */
+const AVV_URL = 'https://nexthosting.net/avv'
 
 const emit = defineEmits<{
 	geaendert: []

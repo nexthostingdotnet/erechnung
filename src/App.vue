@@ -58,6 +58,7 @@
 				@dragover.prevent="ziehenAn"
 				@dragleave="ziehenAus"
 				@drop.prevent="abgelegt">
+				<HinweisKarte v-if="nutzer.admin" />
 				<NcEmptyContent v-if="!nutzer.rolle && !nutzer.admin"
 					:name="t('erechnung', 'No access to the invoice inbox')"
 					:description="t('erechnung', 'An administrator has to give you a role in an inbox. You can still open e-invoices from the Files app.')">
@@ -222,6 +223,7 @@ import PlusHinweis from './teile/PlusHinweis.vue'
 import { fehlerAus, holen, senden } from './dienste/api.ts'
 import { fehlerText } from './dienste/fehler.ts'
 import { filterListe } from './seiten/filter.ts'
+import HinweisKarte from './lizenz/HinweisKarte.vue'
 
 const SEITE = 200
 
