@@ -2,11 +2,13 @@
   - SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
   - SPDX-License-Identifier: AGPL-3.0-or-later
   -
-  - Prüfdienst (EN 16931) ein- und ausschalten. Einschalten nur mit Plus „pruefdienst“, Zustimmung und Passwort.
+  - Prüfdienst (EN 16931) ein- und ausschalten. Einschalten nur mit Plus „pruefdienst“ und Passwort; wo der Lizenzserver
+  - einen Vertrag zur Auftragsverarbeitung verlangt (Test; Plus nur mit Pflicht), nur mit laufendem AVV und bestätigter
+  - Adresse (VORSITZ-2), sonst wie bisher mit Zustimmung. Den AVV schließen nur echte Admins (AvvDialog).
 -->
 <template>
 	<NcSettingsSection :name="t('erechnung', 'Check service (EN 16931)')"
-		:description="t('erechnung', 'Checks e-invoices against the standard EN 16931 and XRechnung with the official rules. For each check, the invoice XML is sent to the check service of Nexthosting in Germany, checked in memory and deleted right away. Nothing is stored.')">
+		:description="t('erechnung', 'Checks e-invoices against the standard EN 16931 and XRechnung with the official rules. For each check, the invoice XML is sent to the check service of Nexthosting in Germany, checked in memory and deleted right away. Invoice files are not stored.')">
 		<p class="pruefdienst__stand" data-test="pruefdienst-stand">
 			<strong>{{ istAn ? t('erechnung', 'Switched on') : t('erechnung', 'Switched off') }}</strong>
 			<span v-if="istAn && zust?.zeit" class="pruefdienst__dezent">
@@ -19,25 +21,80 @@
 			{{ t('erechnung', 'In the free trial: up to {n} checks per day.', { n: testJeTag ?? 20 }) }}
 		</p>
 
-		<template v-if="!istAn">
-			<!-- Beschluss J1: Im Test gibt es kein Kundenkonto, der AV-Vertrag wird hier verlinkt und angenommen -->
-			<p v-if="testFreigabe" data-test="avv-text">
-				{{ t('erechnung', 'To check invoices, their data is sent to our server. A data processing agreement applies:') }}
-				<a :href="AVV_URL"
-					target="_blank"
-					rel="noreferrer noopener"
-					data-test="avv-link">{{ t('erechnung', 'Data processing agreement') }} ↗</a>
+		<!-- AVV Prüfdienst (VORSITZ-2): Vertrag mit Text vom Lizenzserver statt Link und Häkchen -->
+		<div v-if="avvZeigen" class="pruefdienst__avv" data-test="avv-abschnitt">
+			<template v-if="!avvAktiv">
+				<p data-test="avv-noetig">
+					{{ avvPflicht
+						? t('erechnung', 'The check service needs a data processing agreement. To check invoices, their XML is sent to our server.')
+						: t('erechnung', 'You can conclude a data processing agreement for the check service.') }}
+				</p>
+				<p v-if="nachweis?.ende" class="pruefdienst__dezent" data-test="avv-beendet">
+					{{ t('erechnung', 'Agreement {id} ended on {date}.', { id: nachweis.nachweis_id ?? '', date: isoZeitpunkt(nachweis.ende) }) }}
+				</p>
+				<NcButton v-if="echterAdmin"
+					:variant="avvPflicht ? 'primary' : 'secondary'"
+					:disabled="!plusPruefdienst"
+					data-test="avv-oeffnen"
+					@click="dialogOffen = true">
+					{{ t('erechnung', 'Read and conclude agreement') }}
+				</NcButton>
+			</template>
+			<template v-else>
+				<p data-test="avv-laeuft">
+					{{ t('erechnung', 'Data processing agreement concluded on {date}, reference number {id}.', { date: isoZeitpunkt(nachweis?.zeit), id: nachweis?.nachweis_id ?? '' }) }}
+				</p>
+				<NcNoteCard v-if="emailOffen" type="warning" data-test="avv-email-offen">
+					{{ t('erechnung', 'We sent a confirmation to {email}. Please open the link in it. The check service starts after the confirmation; without it the agreement ends on {date}.', { email: server?.email_maskiert ?? nachweis?.email ?? '', date: isoZeitpunkt(server?.email_frist_bis) }) }}
+				</NcNoteCard>
+				<NcNoteCard v-if="server?.mail_fehler" type="error" data-test="avv-mail-fehler">
+					{{ t('erechnung', 'The confirmation could not be sent. Please check the email address; to change it, end the agreement and conclude a new one.') }}
+				</NcNoteCard>
+				<NcNoteCard v-if="neueFassung" type="info" data-test="avv-neu">
+					{{ t('erechnung', 'A new version of the agreement has been published. Please read and conclude it.') }}
+				</NcNoteCard>
+				<div v-if="echterAdmin" class="pruefdienst__knoepfe">
+					<NcButton v-if="emailOffen"
+						:disabled="laeuft"
+						data-test="avv-mail"
+						@click="mailErneut">
+						{{ t('erechnung', 'Send confirmation again') }}
+					</NcButton>
+					<NcButton v-if="neueFassung"
+						variant="primary"
+						data-test="avv-oeffnen"
+						@click="dialogOffen = true">
+						{{ t('erechnung', 'Read and conclude agreement') }}
+					</NcButton>
+					<NcButton variant="secondary" data-test="avv-kopie" @click="kopie">
+						{{ t('erechnung', 'Download agreement') }}
+					</NcButton>
+					<NcButton variant="tertiary"
+						:disabled="laeuft"
+						data-test="avv-ende"
+						@click="beenden">
+						{{ t('erechnung', 'End agreement') }}
+					</NcButton>
+				</div>
+				<p v-if="gesendet" class="pruefdienst__dezent" data-test="avv-gesendet">
+					{{ t('erechnung', 'The confirmation has been sent again.') }}
+				</p>
+			</template>
+			<p v-if="avvPflicht && !echterAdmin" class="pruefdienst__dezent">
+				{{ t('erechnung', 'Only administrators can conclude the agreement. Delegated administration is not enough for this.') }}
 			</p>
-			<NcCheckboxRadioSwitch v-model="zugestimmt" :disabled="!plusPruefdienst || imTest || !echterAdmin" data-test="zustimmung">
-				<template v-if="testFreigabe">
-					{{ t('erechnung', 'I have read this and agree.') }}
-				</template>
-				<template v-else>
-					{{ t('erechnung', 'I agree that invoice XML files are sent to the check service for checking (data processing on behalf, Art. 28 GDPR).') }}
-				</template>
+		</div>
+		<AvvDialog v-if="echterAdmin" v-model:open="dialogOffen" @abgeschlossen="avvLaden(true)" />
+
+		<template v-if="!istAn">
+			<NcCheckboxRadioSwitch v-if="!avvPflicht && !avvAktiv"
+				v-model="zugestimmt"
+				:disabled="!plusPruefdienst || imTest || !echterAdmin"
+				data-test="zustimmung">
+				{{ t('erechnung', 'I agree that invoice XML files are sent to the check service for checking (data processing on behalf, Art. 28 GDPR).') }}
 			</NcCheckboxRadioSwitch>
 			<NcButton variant="primary"
-				:disabled="!plusPruefdienst || imTest || !echterAdmin || !zugestimmt || laeuft"
+				:disabled="!plusPruefdienst || imTest || !echterAdmin || !einschaltbar || laeuft"
 				data-test="pruefdienst-an"
 				@click="einschalten">
 				{{ t('erechnung', 'Switch on') }}
@@ -93,17 +150,19 @@
 
 <script setup lang="ts">
 import { t } from '../dienste/l10n.ts'
-import { ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
+import { showConfirmation } from '@nextcloud/dialogs'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import NcCheckboxRadioSwitch from '@nextcloud/vue/components/NcCheckboxRadioSwitch'
 import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
 import NcNoteCard from '@nextcloud/vue/components/NcNoteCard'
 import NcSettingsSection from '@nextcloud/vue/components/NcSettingsSection'
 import PlusHinweis from '../teile/PlusHinweis.vue'
-import { fehlerAus, holen, senden, sendenMitPasswort } from '../dienste/api.ts'
+import AvvDialog from './AvvDialog.vue'
+import { fehlerAus, herunterladen, holen, senden, sendenMitPasswort } from '../dienste/api.ts'
 import { fehlerText } from '../dienste/fehler.ts'
 import { pruefdienstTestText } from '../dienste/pruefdienstTest.ts'
-import { datum, zeitpunkt } from '../dienste/format.ts'
+import { datum, isoZeitpunkt, zeitpunkt } from '../dienste/format.ts'
 import { nutzerName } from '../dienste/texte.ts'
 
 interface DienstStand {
@@ -123,10 +182,11 @@ const props = defineProps<{
 	/** Test mit Freigabe des Lizenzservers (J1): Einschalten nach AVV-Zustimmung, testJeTag Prüfungen am Tag. */
 	testFreigabe?: boolean
 	testJeTag?: number
+	/** AVV Prüfdienst: Vertrag nötig (Test; Plus mit Pflicht), Grund ohne Vertrag (avv_fehlt/avv_email_offen), Vertrag läuft. */
+	avvNoetig?: boolean
+	avvGrund?: string | null
+	avvLaeuft?: boolean
 }>()
-
-/** Vertrag zur Auftragsverarbeitung (öffentlicher Rechtstext, Beschluss J1). */
-const AVV_URL = 'https://nexthosting.net/avv'
 
 const emit = defineEmits<{
 	geaendert: []
@@ -149,7 +209,7 @@ async function einschalten(): Promise<void> {
 	laeuft.value = true
 	fehler.value = null
 	try {
-		const a = await sendenMitPasswort<{ an: boolean, zustimmung: { uid?: string, name?: string | null, zeit?: number } | null }>('/admin/pruefdienst/an', { zustimmung: true })
+		const a = await sendenMitPasswort<{ an: boolean, zustimmung: { uid?: string, name?: string | null, zeit?: number } | null }>('/admin/pruefdienst/an', { zustimmung: zugestimmt.value })
 		istAn.value = a.an
 		zust.value = a.zustimmung
 		zugestimmt.value = false
@@ -161,6 +221,109 @@ async function einschalten(): Promise<void> {
 		laeuft.value = false
 	}
 }
+
+interface AvvNachweis { nachweis_id?: string, zeit?: string, fassung?: string, email?: string, ende?: string | null }
+interface AvvServer { email_bestaetigt?: boolean, email_maskiert?: string | null, email_frist_bis?: string | null, mail_fehler?: boolean, aktuelle_fassung?: string | null, pflicht?: boolean }
+interface AvvAntwort { nachweis: AvvNachweis | null, laeuft: boolean, grund: string | null, server: AvvServer | null, pruefdienst_an: boolean, dienst_aus?: boolean, gesendet?: boolean }
+
+const dialogOffen = ref(false)
+const nachweis = ref<AvvNachweis | null>(null)
+const server = ref<AvvServer | null>(null)
+const avvLaeuftJetzt = ref(props.avvLaeuft === true)
+const avvGrundJetzt = ref<string | null>(props.avvGrund ?? null)
+const gesendet = ref(false)
+
+const avvPflicht = computed(() => props.avvNoetig === true || server.value?.pflicht === true)
+const avvAktiv = computed(() => avvLaeuftJetzt.value)
+/** AVV-Bereich: wo er nötig ist, wo einer läuft, und für Plus (freiwillig, ANFORDERUNGEN Freigabe 4) */
+const avvZeigen = computed(() => !props.imTest && (avvPflicht.value || avvAktiv.value || props.plusPruefdienst || nachweis.value !== null))
+const emailOffen = computed(() => avvAktiv.value && avvGrundJetzt.value === 'avv_email_offen')
+const neueFassung = computed(() => avvAktiv.value && !!server.value?.aktuelle_fassung && !!nachweis.value?.fassung && server.value.aktuelle_fassung !== nachweis.value.fassung)
+/** Einschalten: mit Pflicht nur mit gültigem Vertrag; ohne Pflicht mit Vertrag oder Zustimmung (Häkchen). */
+const einschaltbar = computed(() => avvPflicht.value ? avvAktiv.value && avvGrundJetzt.value === null : avvAktiv.value || zugestimmt.value)
+
+watch(() => [props.avvLaeuft, props.avvGrund], () => {
+	avvLaeuftJetzt.value = props.avvLaeuft === true
+	avvGrundJetzt.value = props.avvGrund ?? null
+})
+
+function avvUebernehmen(a: AvvAntwort): void {
+	nachweis.value = a.nachweis
+	server.value = a.server
+	avvLaeuftJetzt.value = a.laeuft
+	avvGrundJetzt.value = a.grund
+	istAn.value = a.pruefdienst_an
+}
+
+/** Stand beim Lizenzserver holen (nur echte Admins; die Route ist für delegierte Admins gesperrt). */
+async function avvLaden(geaendert = false): Promise<void> {
+	if (!props.echterAdmin || props.imTest) {
+		return
+	}
+	try {
+		const a = await holen<AvvAntwort>('/admin/avv/stand')
+		avvUebernehmen(a)
+		if (geaendert || a.dienst_aus === true) {
+			emit('geaendert')
+		}
+	} catch (e) {
+		fehler.value = fehlerAus(e).code
+	}
+}
+
+async function mailErneut(): Promise<void> {
+	laeuft.value = true
+	fehler.value = null
+	gesendet.value = false
+	try {
+		const a = await senden<AvvAntwort>('/admin/avv/mail')
+		avvUebernehmen(a)
+		gesendet.value = a.gesendet === true
+	} catch (e) {
+		fehler.value = fehlerAus(e).code
+	} finally {
+		laeuft.value = false
+	}
+}
+
+async function kopie(): Promise<void> {
+	fehler.value = null
+	try {
+		await herunterladen('/admin/avv/kopie', {}, 'AVV-Pruefdienst-' + (nachweis.value?.nachweis_id ?? '') + '.html')
+	} catch (e) {
+		fehler.value = fehlerAus(e).code
+	}
+}
+
+async function beenden(): Promise<void> {
+	fehler.value = null
+	const ja = await showConfirmation({
+		name: t('erechnung', 'End agreement?'),
+		text: t('erechnung', 'The check service is switched off right away and no more invoices are sent. You receive a confirmation by email. The copy of the agreement stays available here.'),
+		labelConfirm: t('erechnung', 'End agreement'),
+		labelReject: t('erechnung', 'Cancel'),
+		severity: 'warning',
+	}).catch(() => false)
+	if (!ja) {
+		return
+	}
+	laeuft.value = true
+	try {
+		avvUebernehmen(await sendenMitPasswort<AvvAntwort>('/admin/avv/ende'))
+		emit('geaendert')
+	} catch (e) {
+		const f = fehlerAus(e)
+		fehler.value = f.code === 'abgebrochen' ? null : f.code
+	} finally {
+		laeuft.value = false
+	}
+}
+
+onMounted(() => {
+	if (props.avvNoetig === true || props.avvLaeuft === true || props.plusPruefdienst) {
+		avvLaden()
+	}
+})
 
 async function ausschalten(): Promise<void> {
 	laeuft.value = true
@@ -202,6 +365,19 @@ async function testen(): Promise<void> {
 
 	&__dezent {
 		color: var(--color-text-maxcontrast);
+	}
+
+	&__avv {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		margin-bottom: 12px;
+	}
+
+	&__knoepfe {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
 	}
 
 	&__test {

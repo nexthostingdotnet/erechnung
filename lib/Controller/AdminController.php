@@ -23,6 +23,7 @@ use OCA\ERechnung\Export\Csv;
 use OCA\ERechnung\Lizenz\Gratis;
 use OCA\ERechnung\Lizenz\Lizenz;
 use OCA\ERechnung\Lizenz\Plus;
+use OCA\ERechnung\Pruefung\AvvSpeicher;
 use OCA\ERechnung\Pruefung\DienstClient;
 use OCA\ERechnung\Pruefung\Zugang;
 use OCA\ERechnung\Service\AblageService;
@@ -85,6 +86,7 @@ class AdminController extends Controller {
 		private VerlaufAnker $anker,
 		private Zugang $zugang,
 		private Anzeigenamen $namen,
+		private AvvSpeicher $avvSpeicher,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -106,7 +108,7 @@ class AdminController extends Controller {
 			'ablagen' => $ablagen,
 			'plus' => ['eingang' => $this->lizenz->hat('eingang'), 'pruefdienst' => $this->zugang->erlaubt(), 'sperre' => $this->lizenz->hat('sperre'), 'mail' => $this->lizenz->hat('mail')],
 			'plaetze' => ['genutzt' => $this->plaetze->genutzt(), 'grenze' => $grenze, 'ueberschritten' => $this->plaetze->ueberschritten($grenze)],
-			'pruefdienst' => ['an' => $this->einstellungen->pruefdienstAn(), 'test' => $this->zugang->gesperrt(), 'test_freigabe' => $this->zugang->testFreigabe(), 'test_je_tag' => Zugang::TEST_JE_TAG, 'zustimmung' => $this->zustimmung(), 'schluessel_da' => $this->einstellungen->pruefdienstSchluessel() !== []],
+			'pruefdienst' => ['an' => $this->einstellungen->pruefdienstAn(), 'test' => $this->zugang->gesperrt(), 'test_freigabe' => $this->zugang->testFreigabe(), 'test_je_tag' => Zugang::TEST_JE_TAG, 'zustimmung' => $this->zustimmung(), 'avv_noetig' => $this->zugang->avvNoetig(), 'avv_grund' => $this->zugang->avvGrund(), 'avv_laeuft' => $this->avvSpeicher->laeuft(), 'schluessel_da' => $this->einstellungen->pruefdienstSchluessel() !== []],
 			'muster_standard' => Ablagepfad::STANDARD,
 			'scan_laeuft' => $this->jobs->has(ScanJob::class, null) || $this->einstellungen->scanStand() > 0,
 			'echter_admin' => $this->gruppen->isAdmin($this->uid()),
@@ -231,7 +233,14 @@ class AdminController extends Controller {
 			// Recht (RECHTSTEXTE-APPS.md, Restrisiko 2): im Test ohne Freigabe des Lizenzservers kein externer Prüfdienst
 			return self::fehler(Zugang::FEHLER_TEST, Http::STATUS_FORBIDDEN);
 		}
-		if (!$zustimmung) {
+		// AVV Prüfdienst (VORSITZ-2): Wo der Vertrag nötig ist (Test; Plus nur mit Pflicht des Lizenzservers), schaltet nur
+		// ein laufender Vertrag mit bestätigter Adresse ein, kein Häkchen. Plus ohne Pflicht: wie bisher mit Zustimmung
+		// (gedeckt durch den AVV im Kundenkonto) oder mit einem freiwillig geschlossenen AVV.
+		$avv = $this->zugang->avvGrund();
+		if ($avv !== null) {
+			return self::fehler($avv, Http::STATUS_FORBIDDEN);
+		}
+		if (!$zustimmung && !$this->zugang->avvNoetig() && !$this->avvSpeicher->laeuft()) {
 			return self::fehler('zustimmung');
 		}
 		$this->einstellungen->pruefdienstSetzen(true, $this->uid(), $this->zeit->getTime());

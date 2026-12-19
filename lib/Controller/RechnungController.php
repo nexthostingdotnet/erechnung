@@ -198,7 +198,7 @@ class RechnungController extends Controller {
 		}
 		$code = $r['fehler'] ?? 'unbekannt';
 		$status = match ($code) {
-			'plus_noetig', 'nicht_berechtigt', 'test_ohne_pruefdienst' => Http::STATUS_FORBIDDEN,
+			'plus_noetig', 'nicht_berechtigt', 'test_ohne_pruefdienst', 'avv_fehlt', 'avv_email_offen' => Http::STATUS_FORBIDDEN,
 			'dienst_aus', 'keine_pruefung' => Http::STATUS_CONFLICT,
 			'kein_xml', 'keine_rechnung', 'format_unbekannt', 'zu_gross' => Http::STATUS_UNPROCESSABLE_ENTITY,
 			default => Http::STATUS_SERVICE_UNAVAILABLE,

@@ -25,6 +25,9 @@
 				:im-test="stand.pruefdienst.test === true"
 				:test-freigabe="stand.pruefdienst.test_freigabe === true"
 				:test-je-tag="stand.pruefdienst.test_je_tag"
+				:avv-noetig="stand.pruefdienst.avv_noetig === true"
+				:avv-grund="stand.pruefdienst.avv_grund ?? null"
+				:avv-laeuft="stand.pruefdienst.avv_laeuft === true"
 				@geaendert="laden" />
 
 			<AblagenAbschnitt :stand="stand" @geaendert="laden" />

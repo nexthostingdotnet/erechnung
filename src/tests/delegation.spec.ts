@@ -9,9 +9,11 @@ import PruefdienstAbschnitt from '../verwaltung/PruefdienstAbschnitt.vue'
 vi.mock('@nextcloud/router', () => ({ generateUrl: (p: string) => '/index.php' + p }))
 vi.mock('../dienste/api.ts', () => ({
 	fehlerAus: () => null,
-	holen: vi.fn(),
+	holen: vi.fn(() => new Promise(() => {})),
+	herunterladen: vi.fn(),
 	senden: vi.fn(),
 	sendenMitPasswort: vi.fn(),
+	speichern: vi.fn(),
 }))
 
 function zeige(echterAdmin: boolean) {
@@ -23,6 +25,8 @@ describe('Prüfdienst und delegierte Admins', () => {
 		const w = zeige(false)
 		expect(w.find('[data-test="nur-admin"]').exists()).toBe(true)
 		expect(w.get('[data-test="pruefdienst-an"]').attributes('disabled')).toBeDefined()
+		// AVV: delegierte Admins schließen keinen Vertrag (AvvController nur für echte Admins)
+		expect(w.find('[data-test="avv-oeffnen"]').exists()).toBe(false)
 	})
 
 	it('zeigt echten Admins keinen Hinweis', () => {

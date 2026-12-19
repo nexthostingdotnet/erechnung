@@ -33,7 +33,7 @@ database stores only a checksum of the shortened network (at most 30 days, for t
 address only. The licence check never sends: content, files, user names, email addresses, user counts. If our server cannot be reached,
 Plus keeps working for 14 days. If Plus ends, all data stays readable and exportable.
 
-With Plus and the check service switched on, the app sends each invoice XML to be checked to the check service of Nexthosting (server in Germany). It is checked in memory and deleted right away; nothing is stored. An administrator has to agree to this first (data processing on behalf, Art. 28 GDPR). In the free trial the check service is only available when the licence server offers it for trials; then the administrator agrees to the linked data processing agreement in the app, and up to 20 checks a day are possible.
+With Plus and the check service switched on, the app sends each invoice XML to be checked to the check service of Nexthosting (server in Germany). It is checked in memory and deleted right away; invoice files are not stored. An administrator has to agree to this first (data processing on behalf, Art. 28 GDPR). In the free trial the check service is only available when the licence server offers it for trials; then an administrator concludes the data processing agreement in the app (text from the licence server, confirmation of the email address), and up to 20 checks a day are possible. With Plus the agreement can be concluded the same way.
 
 ### Maintained content (Plus)
 

@@ -121,16 +121,28 @@
 				"lib/Notification/Notifier.php:68"
 			]
 		},
+		"A new version of the agreement has been published. Please read and conclude it.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:54"
+			]
+		},
+		"A new version of the agreement has been published. Please read it again; your entries are kept.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:213"
+			]
+		},
 		"A selected person is in a group with group administrators. They could set a new password for this person and sign in as them, so this person cannot get a role. Please remove the group administrators or choose someone else.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:132"
+				"src/dienste/fehler.ts:139"
 			]
 		},
 		"A selected user or group no longer exists.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:134"
+				"src/dienste/fehler.ts:141"
 			]
 		},
 		"A VAT amount should be {soll}, but the invoice states {ist}.": {
@@ -192,7 +204,19 @@
 		"Agreed by {user} on {date}": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:13"
+				"src/verwaltung/PruefdienstAbschnitt.vue:15"
+			]
+		},
+		"Agreement": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:142"
+			]
+		},
+		"Agreement {id} ended on {date}.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:33"
 			]
 		},
 		"All documents": {
@@ -243,6 +267,12 @@
 			"plural": false,
 			"fundstellen": [
 				"src/App.vue:64"
+			]
+		},
+		"An agreement is already in force for this Nextcloud.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:211"
 			]
 		},
 		"An amount cannot be read: {ist}": {
@@ -296,6 +326,12 @@
 				"src/verwaltung/AblageAssistent.vue:57",
 				"src/verwaltung/AblageAssistent.vue:68",
 				"src/verwaltung/AblagenAbschnitt.vue:34"
+			]
+		},
+		"At most 300 characters.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:241"
 			]
 		},
 		"Attachment {nr}": {
@@ -633,14 +669,16 @@
 				"src/seiten/ExportDialog.vue:88",
 				"src/teile/GrundDialog.vue:30",
 				"src/verwaltung/AblagenAbschnitt.vue:144",
+				"src/verwaltung/AvvDialog.vue:172",
 				"src/verwaltung/PostfachDialog.vue:99",
-				"src/verwaltung/Postfaecher.vue:196"
+				"src/verwaltung/Postfaecher.vue:196",
+				"src/verwaltung/PruefdienstAbschnitt.vue:304"
 			]
 		},
 		"Cancelled.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:140"
+				"src/dienste/fehler.ts:145"
 			]
 		},
 		"Card": {
@@ -808,6 +846,12 @@
 				"src/dienste/codes.ts:159"
 			]
 		},
+		"Change details": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:147"
+			]
+		},
 		"change lock": {
 			"plural": false,
 			"fundstellen": [
@@ -817,7 +861,7 @@
 		"Change locks": {
 			"plural": false,
 			"fundstellen": [
-				"src/Einstellungen.vue:43",
+				"src/Einstellungen.vue:46",
 				"src/verwaltung/SperrenAbschnitt.vue:8"
 			]
 		},
@@ -888,7 +932,7 @@
 		"Check service (EN 16931)": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:8"
+				"src/verwaltung/PruefdienstAbschnitt.vue:10"
 			]
 		},
 		"Checked": {
@@ -935,10 +979,10 @@
 				"src/dienste/fehler.ts:13"
 			]
 		},
-		"Checks e-invoices against the standard EN 16931 and XRechnung with the official rules. For each check, the invoice XML is sent to the check service of Nexthosting in Germany, checked in memory and deleted right away. Nothing is stored.": {
+		"Checks e-invoices against the standard EN 16931 and XRechnung with the official rules. For each check, the invoice XML is sent to the check service of Nexthosting in Germany, checked in memory and deleted right away. Invoice files are not stored.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:9"
+				"src/verwaltung/PruefdienstAbschnitt.vue:11"
 			]
 		},
 		"Cheque": {
@@ -1013,6 +1057,12 @@
 				"src/dienste/codes.ts:40"
 			]
 		},
+		"Conclude agreement (binding)": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:186"
+			]
+		},
 		"Connection works. Login and folders are fine.": {
 			"plural": false,
 			"fundstellen": [
@@ -1055,10 +1105,23 @@
 				"src/dienste/codes.ts:198"
 			]
 		},
+		"Continue to overview": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:179"
+			]
+		},
 		"Contract": {
 			"plural": false,
 			"fundstellen": [
 				"src/ansicht/RechnungsInhalt.vue:47"
+			]
+		},
+		"Controller": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:131",
+				"src/verwaltung/AvvDialog.vue:141"
 			]
 		},
 		"Copy IBAN": {
@@ -1078,6 +1141,13 @@
 			"plural": false,
 			"fundstellen": [
 				"src/ansicht/RechnungsInhalt.vue:303"
+			]
+		},
+		"Country": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:67",
+				"src/verwaltung/AvvDialog.vue:132"
 			]
 		},
 		"crate": {
@@ -1152,10 +1222,28 @@
 				"src/dienste/codes.ts:70"
 			]
 		},
-		"Data processing agreement": {
+		"Data processing agreement concluded on {date}, reference number {id}.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:29"
+				"src/verwaltung/PruefdienstAbschnitt.vue:45"
+			]
+		},
+		"Data processing agreement for the check service": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:12"
+			]
+		},
+		"Data protection officer": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:138"
+			]
+		},
+		"Data protection officer, name and email (optional)": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:87"
 			]
 		},
 		"Date": {
@@ -1283,6 +1371,12 @@
 				"src/seiten/BelegAnsicht.vue:51"
 			]
 		},
+		"Details of the controller": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:58"
+			]
+		},
 		"Direct debit": {
 			"plural": false,
 			"fundstellen": [
@@ -1305,6 +1399,18 @@
 			"plural": false,
 			"fundstellen": [
 				"src/seiten/ExportDialog.vue:97"
+			]
+		},
+		"Download agreement": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:70"
+			]
+		},
+		"Download as file": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:55"
 			]
 		},
 		"Download log (CSV)": {
@@ -1437,7 +1543,7 @@
 		"E-invoices are recognized when they are uploaded. Files that were already there before the app was installed can be searched once in the background. This only marks them as e-invoices in Files; nothing is moved.": {
 			"plural": false,
 			"fundstellen": [
-				"src/Einstellungen.vue:33"
+				"src/Einstellungen.vue:36"
 			]
 		},
 		"each": {
@@ -1474,13 +1580,33 @@
 		"Email": {
 			"plural": false,
 			"fundstellen": [
-				"src/ansicht/Partei.vue:27"
+				"src/ansicht/Partei.vue:27",
+				"src/verwaltung/AvvDialog.vue:133"
+			]
+		},
+		"Email for data protection notices": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:75"
 			]
 		},
 		"Encryption": {
 			"plural": false,
 			"fundstellen": [
 				"src/verwaltung/PostfachDialog.vue:35"
+			]
+		},
+		"End agreement": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:76",
+				"src/verwaltung/PruefdienstAbschnitt.vue:303"
+			]
+		},
+		"End agreement?": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:301"
 			]
 		},
 		"Enter invoice details": {
@@ -1522,7 +1648,7 @@
 		"Existing files": {
 			"plural": false,
 			"fundstellen": [
-				"src/Einstellungen.vue:32"
+				"src/Einstellungen.vue:35"
 			]
 		},
 		"Export": {
@@ -1829,13 +1955,19 @@
 		"I agree that invoice XML files are sent to the check service for checking (data processing on behalf, Art. 28 GDPR).": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:36"
+				"src/verwaltung/PruefdienstAbschnitt.vue:94"
 			]
 		},
-		"I have read this and agree.": {
+		"I am authorised to represent the controller. The check service is used for professional or business purposes, not purely private ones.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:33"
+				"src/verwaltung/AvvDialog.vue:162"
+			]
+		},
+		"I have read the agreement and conclude it on behalf of the controller named above.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:159"
 			]
 		},
 		"I understand that this file is then no longer protected.": {
@@ -1877,7 +2009,7 @@
 		"In the free trial: up to {n} checks per day.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:19"
+				"src/verwaltung/PruefdienstAbschnitt.vue:21"
 			]
 		},
 		"In the inbox: status {status}": {
@@ -2214,6 +2346,12 @@
 				"src/ansicht/RechnungsAnsicht.vue:11"
 			]
 		},
+		"Loading the agreement …": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:17"
+			]
+		},
 		"Local plausibility check, not a standard validation.": {
 			"plural": false,
 			"fundstellen": [
@@ -2260,7 +2398,7 @@
 		"Locking filed invoices against changes until the end of the retention period is part of Plus.": {
 			"plural": false,
 			"fundstellen": [
-				"src/Einstellungen.vue:44"
+				"src/Einstellungen.vue:47"
 			]
 		},
 		"Locks": {
@@ -2272,7 +2410,7 @@
 		"Login failed. Please check user name and password.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:162"
+				"src/dienste/fehler.ts:167"
 			]
 		},
 		"lump sum": {
@@ -2454,6 +2592,18 @@
 				"src/verwaltung/AblageAssistent.vue:27"
 			]
 		},
+		"Name of your client": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:113"
+			]
+		},
+		"Name or company of the controller": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:61"
+			]
+		},
 		"Net amount": {
 			"plural": false,
 			"fundstellen": [
@@ -2499,10 +2649,28 @@
 				"src/verwaltung/AblageAssistent.vue:158"
 			]
 		},
+		"Nextcloud: {address}": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:123"
+			]
+		},
+		"Nexthosting stores the agreement with your details and sends it to the email address above. You can download it here at any time.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:153"
+			]
+		},
 		"No access to the invoice inbox": {
 			"plural": false,
 			"fundstellen": [
 				"src/App.vue:63"
+			]
+		},
+		"No agreement is in force for this Nextcloud.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:220"
 			]
 		},
 		"No e-invoice data": {
@@ -2563,7 +2731,8 @@
 		"No license key is stored.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:25"
+				"src/dienste/fehler.ts:28",
+				"src/dienste/fehler.ts:222"
 			]
 		},
 		"No line items.": {
@@ -2659,13 +2828,13 @@
 		"Not found, or you no longer have access.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:76"
+				"src/dienste/fehler.ts:83"
 			]
 		},
 		"Not included: {list}": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:83"
+				"src/verwaltung/PruefdienstAbschnitt.vue:140"
 			]
 		},
 		"Not possible in the current status.": {
@@ -2750,10 +2919,16 @@
 				"src/verwaltung/AblageAssistent.vue:106"
 			]
 		},
+		"Only administrators can conclude the agreement. Delegated administration is not enough for this.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:84"
+			]
+		},
 		"Only administrators can switch on the check service. Delegated administration is not enough for this.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:47"
+				"src/verwaltung/PruefdienstAbschnitt.vue:104"
 			]
 		},
 		"Only approved invoices can be marked as paid.": {
@@ -2783,7 +2958,7 @@
 		"Only the IMAP ports 143 (STARTTLS) and 993 (SSL/TLS) are allowed.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:185"
+				"src/dienste/fehler.ts:190"
 			]
 		},
 		"Only the latest 500 locks are shown. The log contains all of them.": {
@@ -2801,7 +2976,7 @@
 		"Only XML, PDF and image files can be uploaded.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:102"
+				"src/dienste/fehler.ts:109"
 			]
 		},
 		"Open as e-invoice": {
@@ -2846,10 +3021,22 @@
 				"src/dienste/codes.ts:157"
 			]
 		},
+		"Our client has approved Nexthosting as a further processor.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:119"
+			]
+		},
 		"Outdated: the file was changed after this check. The report below belongs to the earlier content. Please check the invoice again.": {
 			"plural": false,
 			"fundstellen": [
 				"src/ansicht/Pruefbericht.vue:31"
+			]
+		},
+		"Overview before concluding": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:129"
 			]
 		},
 		"Owner": {
@@ -3053,101 +3240,145 @@
 				"src/verwaltung/AblageAssistent.vue:81"
 			]
 		},
+		"Please agree to the data processing first.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:209"
+			]
+		},
 		"Please check the entries.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:168",
-				"src/dienste/fehler.ts:192"
+				"src/dienste/fehler.ts:173",
+				"src/dienste/fehler.ts:197",
+				"src/dienste/fehler.ts:215",
+				"src/dienste/fehler.ts:245"
+			]
+		},
+		"Please choose": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:69"
 			]
 		},
 		"Please choose a new or empty folder. Files that are already in it are not taken over.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:116"
+				"src/dienste/fehler.ts:123"
 			]
 		},
 		"Please choose SSL/TLS or STARTTLS.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:186"
+				"src/dienste/fehler.ts:191"
+			]
+		},
+		"Please choose the country.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:237"
+			]
+		},
+		"Please choose the role.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:242"
 			]
 		},
 		"Please choose what happens with collected mails.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:190"
+				"src/dienste/fehler.ts:195"
 			]
 		},
-		"Please confirm the data processing first.": {
+		"Please confirm that your client has approved Nexthosting as a further processor.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:136"
+				"src/dienste/fehler.ts:244"
 			]
 		},
 		"Please confirm your password.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:142"
+				"src/dienste/fehler.ts:147"
 			]
 		},
 		"Please enter a name (up to 200 characters).": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:106"
+				"src/dienste/fehler.ts:113"
 			]
 		},
 		"Please enter a name.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:183"
+				"src/dienste/fehler.ts:188"
 			]
 		},
 		"Please enter a reason.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:87"
+				"src/dienste/fehler.ts:94"
 			]
 		},
 		"Please enter a target folder that differs from the folder to collect from.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:191"
+				"src/dienste/fehler.ts:196"
 			]
 		},
 		"Please enter a valid date.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:90"
+				"src/dienste/fehler.ts:97"
+			]
+		},
+		"Please enter a valid email address.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:238"
 			]
 		},
 		"Please enter a valid server name. Internal addresses are not allowed.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:184"
+				"src/dienste/fehler.ts:189"
 			]
 		},
 		"Please enter the folder to collect from.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:189"
+				"src/dienste/fehler.ts:194"
+			]
+		},
+		"Please enter the name of your client (2 to 200 characters).": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:243"
+			]
+		},
+		"Please enter the name or company of the controller (2 to 200 characters).": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:236"
 			]
 		},
 		"Please enter the password.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:188"
+				"src/dienste/fehler.ts:193"
 			]
 		},
 		"Please enter the user name.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:187"
+				"src/dienste/fehler.ts:192"
 			]
 		},
 		"Please fill in supplier, number, date and gross amount correctly.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:98"
+				"src/dienste/fehler.ts:105"
 			]
 		},
 		"Port": {
@@ -3172,6 +3403,18 @@
 			"plural": false,
 			"fundstellen": [
 				"lib/Activity/Provider.php:40"
+			]
+		},
+		"Postal address": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:134"
+			]
+		},
+		"Postal address (optional)": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:82"
 			]
 		},
 		"pound": {
@@ -3208,6 +3451,12 @@
 			"plural": false,
 			"fundstellen": [
 				"src/ansicht/RechnungsAnsicht.vue:74"
+			]
+		},
+		"Processor on behalf of {client}": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:141"
 			]
 		},
 		"Proforma invoice": {
@@ -3642,6 +3891,13 @@
 				"src/ansicht/RechnungsAnsicht.vue:141"
 			]
 		},
+		"Read and conclude agreement": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:40",
+				"src/verwaltung/PruefdienstAbschnitt.vue:67"
+			]
+		},
 		"Read incoming e-invoices (XRechnung, ZUGFeRD/Factur-X, Peppol UBL) as a readable invoice": {
 			"plural": false,
 			"fundstellen": [
@@ -3726,6 +3982,18 @@
 				"src/verwaltung/AblageAssistent.vue:117"
 			]
 		},
+		"Representative in the EU": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:139"
+			]
+		},
+		"Representative in the EU (optional, for controllers outside the EU)": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:91"
+			]
+		},
 		"Request for payment": {
 			"plural": false,
 			"fundstellen": [
@@ -3772,7 +4040,9 @@
 		"Role": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:131"
+				"src/verwaltung/AblageAssistent.vue:131",
+				"src/verwaltung/AvvDialog.vue:95",
+				"src/verwaltung/AvvDialog.vue:140"
 			]
 		},
 		"Roles": {
@@ -3828,7 +4098,7 @@
 		"Rules as of {date}": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:79"
+				"src/verwaltung/PruefdienstAbschnitt.vue:136"
 			]
 		},
 		"sack": {
@@ -3877,7 +4147,7 @@
 		"Search existing files": {
 			"plural": false,
 			"fundstellen": [
-				"src/Einstellungen.vue:35"
+				"src/Einstellungen.vue:38"
 			]
 		},
 		"Search supplier, number or amount": {
@@ -3953,6 +4223,12 @@
 				"src/ansicht/RechnungsInhalt.vue:11"
 			]
 		},
+		"Send confirmation again": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:61"
+			]
+		},
 		"SEPA credit transfer": {
 			"plural": false,
 			"fundstellen": [
@@ -4005,7 +4281,7 @@
 		"Something went wrong. Please try again.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:150"
+				"src/dienste/fehler.ts:155"
 			]
 		},
 		"Source: email": {
@@ -4101,6 +4377,12 @@
 				"src/verwaltung/AblageAssistent.vue:14"
 			]
 		},
+		"Steps: read the agreement (download it if you like), enter the details, check this overview, confirm the two declarations, click the button and confirm with your Nextcloud password.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:151"
+			]
+		},
 		"Sum of line items": {
 			"plural": false,
 			"fundstellen": [
@@ -4118,25 +4400,25 @@
 		"Switch off": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:54"
+				"src/verwaltung/PruefdienstAbschnitt.vue:111"
 			]
 		},
 		"Switch on": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:43"
+				"src/verwaltung/PruefdienstAbschnitt.vue:100"
 			]
 		},
 		"Switched off": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:11"
+				"src/verwaltung/PruefdienstAbschnitt.vue:13"
 			]
 		},
 		"Switched on": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:11"
+				"src/verwaltung/PruefdienstAbschnitt.vue:13"
 			]
 		},
 		"Target folder": {
@@ -4191,13 +4473,26 @@
 			"plural": false,
 			"fundstellen": [
 				"src/verwaltung/Postfaecher.vue:47",
-				"src/verwaltung/PruefdienstAbschnitt.vue:65"
+				"src/verwaltung/PruefdienstAbschnitt.vue:122"
+			]
+		},
+		"The agreement is available in German and English. The German version is binding.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:34",
+				"src/verwaltung/AvvDialog.vue:154"
 			]
 		},
 		"The amount due should be {soll}, but the invoice states {ist}.": {
 			"plural": false,
 			"fundstellen": [
 				"src/dienste/texte.ts:119"
+			]
+		},
+		"The answer of the license server could not be verified. Please try again later.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:227"
 			]
 		},
 		"The buyer name is missing.": {
@@ -4209,7 +4504,7 @@
 		"The certificate of the mail server is not valid.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:160"
+				"src/dienste/fehler.ts:165"
 			]
 		},
 		"The change lock is part of Plus.": {
@@ -4240,37 +4535,43 @@
 		"The check result could not be verified and was discarded. Please try again later.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:44"
+				"src/dienste/fehler.ts:47"
 			]
 		},
 		"The check service could not be reached.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:148"
+				"src/dienste/fehler.ts:153"
 			]
 		},
 		"The check service is busy. Please try again in a few seconds.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:39"
+				"src/dienste/fehler.ts:42"
 			]
 		},
 		"The check service is not available right now. Please try again later.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:51"
+				"src/dienste/fehler.ts:54"
 			]
 		},
 		"The check service is part of Plus.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:45"
+				"src/verwaltung/PruefdienstAbschnitt.vue:102"
 			]
 		},
 		"The check service is reachable.": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:69"
+				"src/verwaltung/PruefdienstAbschnitt.vue:126"
+			]
+		},
+		"The check service is switched off right away and no more invoices are sent. You receive a confirmation by email. The copy of the agreement stays available here.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:302"
 			]
 		},
 		"The check service is switched off. An administrator can switch it on in the settings.": {
@@ -4279,10 +4580,28 @@
 				"src/dienste/fehler.ts:17"
 			]
 		},
+		"The check service needs a data processing agreement. An administrator can conclude it in the settings.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:205"
+			]
+		},
+		"The check service needs a data processing agreement. To check invoices, their XML is sent to our server.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:29"
+			]
+		},
+		"The check service only starts after you have confirmed your email address with the link in the email.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:155"
+			]
+		},
 		"The check took too long. Please try again later.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:41"
+				"src/dienste/fehler.ts:44"
 			]
 		},
 		"The code {ist} is not in the official code list for this field.": {
@@ -4291,10 +4610,22 @@
 				"src/dienste/texte.ts:125"
 			]
 		},
+		"The confirmation could not be sent. Please check the email address; to change it, end the agreement and conclude a new one.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:51"
+			]
+		},
+		"The confirmation has been sent again.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:80"
+			]
+		},
 		"The connection must be encrypted (SSL/TLS or STARTTLS).": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:166"
+				"src/dienste/fehler.ts:171"
 			]
 		},
 		"The currency is missing.": {
@@ -4312,7 +4643,7 @@
 		"The daily quota of checks is used up. It starts again at midnight.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:37"
+				"src/dienste/fehler.ts:40"
 			]
 		},
 		"The DATEV package is part of Plus. The CSV export always works.": {
@@ -4346,34 +4677,40 @@
 				"lib/SetupChecks/CronCheck.php:46"
 			]
 		},
+		"The email address of the data processing agreement is not confirmed yet. Please open the link in the email.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:207"
+			]
+		},
 		"The file is too large (at most 50 MB).": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:80"
+				"src/dienste/fehler.ts:87"
 			]
 		},
 		"The file is too large for the check.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:33"
+				"src/dienste/fehler.ts:36"
 			]
 		},
 		"The file was not found or you no longer have access to it.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:46"
+				"src/dienste/fehler.ts:49"
 			]
 		},
 		"The filing pattern contains an unknown placeholder.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:124"
+				"src/dienste/fehler.ts:131"
 			]
 		},
 		"The folder does not exist in this mailbox.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:164"
+				"src/dienste/fehler.ts:169"
 			]
 		},
 		"The folders are created in the files of this account. Use a separate account for the company if possible, not a personal one.": {
@@ -4403,13 +4740,13 @@
 		"The inbox folder and the archive folder must not be inside each other.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:112"
+				"src/dienste/fehler.ts:119"
 			]
 		},
 		"The inbox folder of this inbox no longer exists.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:172"
+				"src/dienste/fehler.ts:177"
 			]
 		},
 		"The invoice cannot be shown": {
@@ -4433,7 +4770,7 @@
 		"The invoice file was changed or removed after it arrived. It can no longer be checked, approved or marked as paid. Please compare it with the supplier and reject it if needed.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:94"
+				"src/dienste/fehler.ts:101"
 			]
 		},
 		"The invoice has no line items.": {
@@ -4463,7 +4800,19 @@
 		"The license does not allow the check service at the moment. An administrator can look at the Plus page in the settings.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:21"
+				"src/dienste/fehler.ts:24"
+			]
+		},
+		"The license server cannot be reached at the moment. Please try again later.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:229"
+			]
+		},
+		"The license server does not offer the agreement for this Nextcloud: the check service needs Plus or an active free trial with the check service.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:217"
 			]
 		},
 		"The line items add up to {soll}, but the invoice states {ist}.": {
@@ -4475,7 +4824,7 @@
 		"The mail server could not be reached. Please check server and port.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:158"
+				"src/dienste/fehler.ts:163"
 			]
 		},
 		"The mailbox “{name}” is no longer collected. Mails and invoices already collected stay where they are.": {
@@ -4493,7 +4842,7 @@
 		"The owner account of this inbox was deleted. The mailbox is paused and its password was removed.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:174"
+				"src/dienste/fehler.ts:179"
 			]
 		},
 		"The package contains the unchanged original files and the overview table. You upload it to DATEV yourself.": {
@@ -4508,16 +4857,22 @@
 				"src/ansicht/RechnungsAnsicht.vue:122"
 			]
 		},
+		"The postal address is too long (at most 300 characters, 6 lines).": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:239"
+			]
+		},
 		"The retention period must be between 0 and 30 years.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:126"
+				"src/dienste/fehler.ts:133"
 			]
 		},
 		"The search runs in the background. Depending on the number of files this can take a while.": {
 			"plural": false,
 			"fundstellen": [
-				"src/Einstellungen.vue:38"
+				"src/Einstellungen.vue:41"
 			]
 		},
 		"The seller has neither a VAT ID nor a tax number.": {
@@ -4535,7 +4890,7 @@
 		"The server could not be reached. Please check your connection.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:146"
+				"src/dienste/fehler.ts:151"
 			]
 		},
 		"The skipped mails will be collected again with the next run.": {
@@ -4553,7 +4908,7 @@
 		"The status has changed in the meantime. Please reload.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:92"
+				"src/dienste/fehler.ts:99"
 			]
 		},
 		"The taxable amounts add up to {soll}, but the net total is {ist}.": {
@@ -4565,7 +4920,7 @@
 		"The upload failed.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:100"
+				"src/dienste/fehler.ts:107"
 			]
 		},
 		"The VAT breakdown adds up to {soll}, but the total VAT is {ist}.": {
@@ -4589,13 +4944,13 @@
 		"This account does not exist.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:108"
+				"src/dienste/fehler.ts:115"
 			]
 		},
 		"This action is not possible.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:96"
+				"src/dienste/fehler.ts:103"
 			]
 		},
 		"This action needs Plus.": {
@@ -4619,27 +4974,27 @@
 		"This file contains no readable invoice data.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:27"
+				"src/dienste/fehler.ts:30"
 			]
 		},
 		"This file is not an e-invoice in a supported format.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:29",
-				"src/dienste/fehler.ts:67",
-				"src/dienste/fehler.ts:78"
+				"src/dienste/fehler.ts:32",
+				"src/dienste/fehler.ts:70",
+				"src/dienste/fehler.ts:85"
 			]
 		},
 		"This folder is shared with you by another account. Please choose a folder of your own.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:118"
+				"src/dienste/fehler.ts:125"
 			]
 		},
 		"This folder path is not valid or cannot be written.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:110"
+				"src/dienste/fehler.ts:117"
 			]
 		},
 		"This format is recognized but cannot be shown in detail. Use the raw data tab.": {
@@ -4651,32 +5006,32 @@
 		"This function is part of Plus.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:74",
+				"src/dienste/fehler.ts:81",
 				"src/teile/PlusHinweis.vue:10"
 			]
 		},
 		"This group has group administrators. They could add accounts to it, so it cannot get a role. Please choose the people directly or a group without group administrators.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:130"
+				"src/dienste/fehler.ts:137"
 			]
 		},
 		"This inbox folder already belongs to another inbox.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:114"
+				"src/dienste/fehler.ts:121"
 			]
 		},
 		"This inbox still contains documents and cannot be deleted.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:128"
+				"src/dienste/fehler.ts:135"
 			]
 		},
 		"This invoice format cannot be checked yet.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:31"
+				"src/dienste/fehler.ts:34"
 			]
 		},
 		"This invoice has very many line items. Only the first 10,000 are shown.": {
@@ -4694,13 +5049,13 @@
 		"This lock has already been lifted.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:138"
+				"src/dienste/fehler.ts:143"
 			]
 		},
 		"This mailbox is being collected right now. Please try again in a minute.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:170"
+				"src/dienste/fehler.ts:175"
 			]
 		},
 		"This may be a duplicate of an invoice that is already in the inbox.": {
@@ -4712,13 +5067,13 @@
 		"This PDF contains no embedded e-invoice.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:59"
+				"src/dienste/fehler.ts:62"
 			]
 		},
 		"This PDF could not be read.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:62"
+				"src/dienste/fehler.ts:65"
 			]
 		},
 		"This profile (MINIMUM or BASIC WL) is not a complete invoice in Germany. It only helps with booking.": {
@@ -4742,19 +5097,13 @@
 		"This XML file could not be read safely.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:65"
+				"src/dienste/fehler.ts:68"
 			]
 		},
 		"To": {
 			"plural": false,
 			"fundstellen": [
 				"src/seiten/ExportDialog.vue:32"
-			]
-		},
-		"To check invoices, their data is sent to our server. A data processing agreement applies:": {
-			"plural": false,
-			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:25"
 			]
 		},
 		"tonne": {
@@ -4772,13 +5121,19 @@
 		"Too many checks in a short time. Please try again in a minute.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:35"
+				"src/dienste/fehler.ts:38"
+			]
+		},
+		"Too many requests. Please try again later.": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/fehler.ts:224"
 			]
 		},
 		"Too many requests. Please wait a moment.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:144"
+				"src/dienste/fehler.ts:149"
 			]
 		},
 		"Total VAT": {
@@ -4865,6 +5220,12 @@
 				"src/seiten/Eingang.vue:66"
 			]
 		},
+		"Until you click the button you can correct every entry with “Change details”. Nothing is sent before that.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:152"
+			]
+		},
 		"Upload": {
 			"plural": false,
 			"fundstellen": [
@@ -4946,7 +5307,7 @@
 		"Validator: {name} {version}": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/PruefdienstAbschnitt.vue:73"
+				"src/verwaltung/PruefdienstAbschnitt.vue:130"
 			]
 		},
 		"VAT": {
@@ -4972,6 +5333,18 @@
 			"plural": false,
 			"fundstellen": [
 				"src/ansicht/Partei.vue:20"
+			]
+		},
+		"Version {version} of {date}": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:22"
+			]
+		},
+		"Version {version}, {language}": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:143"
 			]
 		},
 		"View": {
@@ -5005,6 +5378,30 @@
 				"src/dienste/codes.ts:177"
 			]
 		},
+		"We are the controller for the invoices checked.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:101"
+			]
+		},
+		"We process the invoices on behalf of a client (we are a processor ourselves).": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:108"
+			]
+		},
+		"We send the confirmation link and the agreement to this address.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AvvDialog.vue:76"
+			]
+		},
+		"We sent a confirmation to {email}. Please open the link in it. The check service starts after the confirmation; without it the agreement ends on {date}.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:48"
+			]
+		},
 		"week": {
 			"plural": false,
 			"fundstellen": [
@@ -5026,13 +5423,13 @@
 		"With delegated administration you can only create inboxes in your own account.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:120"
+				"src/dienste/fehler.ts:127"
 			]
 		},
 		"With delegated administration you cannot give yourself a role. Please ask an administrator.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:122"
+				"src/dienste/fehler.ts:129"
 			]
 		},
 		"Without a selection, approved and paid invoices are exported.": {
@@ -5059,10 +5456,16 @@
 				"src/dienste/codes.ts:151"
 			]
 		},
+		"You can conclude a data processing agreement for the check service.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/PruefdienstAbschnitt.vue:30"
+			]
+		},
 		"You checked this invoice yourself. Another person has to approve it.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:85"
+				"src/dienste/fehler.ts:92"
 			]
 		},
 		"You do not have a role in any inbox yet.": {
@@ -5086,19 +5489,19 @@
 		"Your Plus plan has no free seats for more people with a working role.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:104"
+				"src/dienste/fehler.ts:111"
 			]
 		},
 		"Your role does not allow this action.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:83"
+				"src/dienste/fehler.ts:90"
 			]
 		},
 		"Your role in this inbox does not allow this action.": {
 			"plural": false,
 			"fundstellen": [
-				"src/dienste/fehler.ts:23",
+				"src/dienste/fehler.ts:26",
 				"src/dienste/texte.ts:183"
 			]
 		},

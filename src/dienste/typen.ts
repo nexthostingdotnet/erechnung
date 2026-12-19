@@ -347,7 +347,7 @@ export interface AdminStand {
 	ablagen: AblageVoll[]
 	plus: { eingang: boolean, pruefdienst: boolean, sperre: boolean, mail: boolean }
 	plaetze: { genutzt: number, grenze: number | null, ueberschritten: boolean }
-	pruefdienst: { an: boolean, test?: boolean, test_freigabe?: boolean, test_je_tag?: number, zustimmung: { uid?: string, name?: string | null, zeit?: number } | null, schluessel_da: boolean }
+	pruefdienst: { an: boolean, test?: boolean, test_freigabe?: boolean, test_je_tag?: number, zustimmung: { uid?: string, name?: string | null, zeit?: number } | null, schluessel_da: boolean, avv_noetig?: boolean, avv_grund?: string | null, avv_laeuft?: boolean }
 	muster_standard: string
 	scan_laeuft: boolean
 	/** false bei delegierten Admins: Ablage löschen, Sperre aufheben und Prüfdienst einschalten gehen dann nicht. */

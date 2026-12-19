@@ -14,9 +14,12 @@ vi.mock('@nextcloud/initial-state', () => ({ loadState: () => lizenz.wert }))
 vi.mock('@nextcloud/router', () => ({ generateUrl: (p: string) => '/index.php' + p }))
 vi.mock('../dienste/api.ts', () => ({
 	fehlerAus: () => null,
-	holen: vi.fn(),
+	// AVV-Stand bleibt offen: die Tests prüfen den Zustand aus den Props
+	holen: vi.fn(() => new Promise(() => {})),
+	herunterladen: vi.fn(),
 	senden: vi.fn(),
 	sendenMitPasswort: vi.fn(),
+	speichern: vi.fn(),
 }))
 
 function stand(zustand: string, art: string | null, stufe: string | null) {
@@ -52,20 +55,41 @@ describe('Prüfdienst im Test', () => {
 		expect(usePruefdienstImTest().value).toBe(false)
 	})
 
-	it('J1: Test mit Freigabe zeigt AVV-Text, Link und ein leeres Häkchen; ohne Häkchen kein Einschalten', async () => {
-		const w = mount(PruefdienstAbschnitt, { props: { an: false, zustimmung: null, plusPruefdienst: true, echterAdmin: true, testFreigabe: true, testJeTag: 20 } })
+	it('AVV: Test mit Freigabe zeigt den Vertrag statt Link und Häkchen; ohne Vertrag kein Einschalten', async () => {
+		const w = mount(PruefdienstAbschnitt, { props: { an: false, zustimmung: null, plusPruefdienst: true, echterAdmin: true, testFreigabe: true, testJeTag: 20, avvNoetig: true, avvGrund: 'avv_fehlt', avvLaeuft: false } })
 		expect(w.get('[data-test="test-freigabe"]').text()).toContain('up to 20 checks per day')
-		expect(w.get('[data-test="avv-text"]').text()).toContain('A data processing agreement applies')
-		const link = w.get('[data-test="avv-link"]')
-		expect(link.attributes('href')).toBe('https://nexthosting.net/avv')
-		expect(link.attributes('target')).toBe('_blank')
-		expect(link.attributes('rel')).toContain('noopener')
-		expect(w.text()).toContain('I have read this and agree.')
-		const haekchen = w.findAll('input[type="checkbox"]')
-		expect(haekchen).toHaveLength(1)
-		expect((haekchen[0]!.element as HTMLInputElement).checked).toBe(false)
+		expect(w.get('[data-test="avv-noetig"]').text()).toContain('needs a data processing agreement')
+		expect(w.find('[data-test="avv-oeffnen"]').exists()).toBe(true)
+		expect(w.find('a[href*="nexthosting.net/avv"]').exists()).toBe(false)
+		expect(w.html()).not.toContain('nexthosting.net/avv')
+		expect(w.find('[data-test="zustimmung"]').exists()).toBe(false)
 		expect(w.get('[data-test="pruefdienst-an"]').attributes('disabled')).toBeDefined()
 		expect(w.find('[data-test="test-nur-lokal"]').exists()).toBe(false)
+	})
+
+	it('AVV: Vertrag läuft, Adresse unbestätigt – Hinweis, Einschalten gesperrt', () => {
+		const w = mount(PruefdienstAbschnitt, { props: { an: false, zustimmung: null, plusPruefdienst: true, echterAdmin: true, testFreigabe: true, avvNoetig: true, avvGrund: 'avv_email_offen', avvLaeuft: true } })
+		expect(w.find('[data-test="avv-email-offen"]').exists()).toBe(true)
+		expect(w.find('[data-test="avv-ende"]').exists()).toBe(true)
+		expect(w.get('[data-test="pruefdienst-an"]').attributes('disabled')).toBeDefined()
+	})
+
+	it('AVV: Vertrag gültig – Einschalten möglich, ohne Häkchen', () => {
+		const w = mount(PruefdienstAbschnitt, { props: { an: false, zustimmung: null, plusPruefdienst: true, echterAdmin: true, testFreigabe: true, avvNoetig: true, avvGrund: null, avvLaeuft: true } })
+		expect(w.find('[data-test="zustimmung"]').exists()).toBe(false)
+		expect(w.get('[data-test="pruefdienst-an"]').attributes('disabled')).toBeUndefined()
+	})
+
+	it('AVV: delegierter Admin sieht keinen Knopf zum Abschließen', () => {
+		const w = mount(PruefdienstAbschnitt, { props: { an: false, zustimmung: null, plusPruefdienst: true, echterAdmin: false, testFreigabe: true, avvNoetig: true, avvGrund: 'avv_fehlt' } })
+		expect(w.find('[data-test="avv-oeffnen"]').exists()).toBe(false)
+		expect(w.find('[data-test="avv-dialog"]').exists()).toBe(false)
+	})
+
+	it('Plus ohne Pflicht: Häkchen wie bisher, Vertrag freiwillig', () => {
+		const w = mount(PruefdienstAbschnitt, { props: { an: false, zustimmung: null, plusPruefdienst: true, echterAdmin: true, avvNoetig: false } })
+		expect(w.find('[data-test="zustimmung"]').exists()).toBe(true)
+		expect(w.get('[data-test="avv-noetig"]').text()).toContain('You can conclude')
 	})
 
 	it('J1: Schalter aus (keine Freigabe) – kein AVV-Text, Hinweis „nur lokal“', () => {

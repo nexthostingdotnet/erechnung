@@ -13,6 +13,7 @@ use OCA\ERechnung\Db\BelegMapper;
 use OCA\ERechnung\Lizenz\Lizenz;
 use OCA\ERechnung\Lizenz\Schluessel;
 use OCA\ERechnung\Lizenz\Speicher;
+use OCA\ERechnung\Pruefung\AvvSpeicher;
 use OCA\ERechnung\Pruefung\BerichtService;
 use OCA\ERechnung\Pruefung\DienstClient;
 use OCA\ERechnung\Pruefung\Zugang;
@@ -38,6 +39,14 @@ class TestOhnePruefdienstTest extends TestCase {
 		$l->method('art')->willReturn($art);
 		$l->method('stufe')->willReturn($stufe);
 		return $l;
+	}
+
+	/** AVV-Stand: null = laufender Vertrag mit bestätigter Adresse, sonst der Grund. */
+	private function avv(?string $grund): AvvSpeicher {
+		$a = $this->createMock(AvvSpeicher::class);
+		$a->method('grund')->willReturn($grund);
+		$a->method('laeuft')->willReturn($grund !== 'avv_fehlt');
+		return $a;
 	}
 
 	private function speicher(?string $schluessel): Speicher {
@@ -161,23 +170,29 @@ class TestOhnePruefdienstTest extends TestCase {
 		$e = $this->createMock(Einstellungen::class);
 		$e->method('pruefdienstUrl')->willReturn('https://pruefung.nexthosting.net');
 		$sp = $this->speicher(Schluessel::erzeugen('T'));
-		$an = new Zugang($this->lizenz('test', 'test', true, true), $sp);
+		$an = new Zugang($this->lizenz('test', 'test', true, true), $sp, $this->avv(null));
 		$client = new DienstClient($http, $e, $sp, $this->createMock(IAppManager::class), $an);
 		$r = $client->pruefe('<Invoice/>');
 		self::assertNotSame('test_ohne_pruefdienst', $r['fehler'] ?? null);
-		$aus = new Zugang($this->lizenz('test', 'test', true, false), $sp);
+		$aus = new Zugang($this->lizenz('test', 'test', true, false), $sp, $this->avv(null));
 		$r = (new DienstClient($http, $e, $sp, $this->createMock(IAppManager::class), $aus))->pruefe('<Invoice/>');
 		self::assertSame('test_ohne_pruefdienst', $r['fehler'] ?? null);
 	}
 
-	/** J1: Einschalten im Test mit Freigabe braucht weiter die Zustimmung (Häkchen; Passwort per Attribut). */
+	/**
+	 * AVV Prüfdienst (VORSITZ-2, ersetzt das Häkchen aus J1): Einschalten im Test nur mit laufendem Vertrag und bestätigter
+	 * Adresse; das Häkchen allein reicht nicht (Passwort per Attribut).
+	 */
 	public function testEinschaltenImTestMitFreigabe(): void {
 		$einst = $this->createMock(Einstellungen::class);
 		$einst->expects(self::once())->method('pruefdienstSetzen')->with(true);
 		$lizenz = $this->lizenz('test', 'test', true, true);
-		$c = $this->admin($einst, $lizenz, new Zugang($lizenz, $this->speicher(Schluessel::erzeugen('T'))));
-		self::assertSame(Http::STATUS_BAD_REQUEST, $c->pruefdienstAn(false)->getStatus(), 'ohne Häkchen nicht');
-		self::assertSame(Http::STATUS_OK, $c->pruefdienstAn(true)->getStatus());
+		$ohne = $this->admin($einst, $lizenz, new Zugang($lizenz, $this->speicher(Schluessel::erzeugen('T')), $this->avv('avv_fehlt')));
+		self::assertSame(Http::STATUS_FORBIDDEN, $ohne->pruefdienstAn(true)->getStatus(), 'ohne AVV nicht, auch mit Häkchen');
+		$offen = $this->admin($einst, $lizenz, new Zugang($lizenz, $this->speicher(Schluessel::erzeugen('T')), $this->avv('avv_email_offen')));
+		self::assertSame(Http::STATUS_FORBIDDEN, $offen->pruefdienstAn(true)->getStatus(), 'Adresse unbestätigt');
+		$c = $this->admin($einst, $lizenz, new Zugang($lizenz, $this->speicher(Schluessel::erzeugen('T')), $this->avv(null)));
+		self::assertSame(Http::STATUS_OK, $c->pruefdienstAn(false)->getStatus());
 		$m = new \ReflectionMethod(AdminController::class, 'pruefdienstAn');
 		self::assertNotEmpty($m->getAttributes(\OCP\AppFramework\Http\Attribute\PasswordConfirmationRequired::class), 'Passwort nötig');
 	}

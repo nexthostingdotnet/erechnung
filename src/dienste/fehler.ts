@@ -17,6 +17,9 @@ export function pruefFehlerText(code: string): string {
 		return t('erechnung', 'The check service is switched off. An administrator can switch it on in the settings.')
 	case 'test_ohne_pruefdienst':
 		return pruefdienstTestText()
+	case 'avv_fehlt':
+	case 'avv_email_offen':
+		return avvFehlerText(code)
 	case 'nicht_berechtigt':
 		return t('erechnung', 'The license does not allow the check service at the moment. An administrator can look at the Plus page in the settings.')
 	case 'rolle':
@@ -70,6 +73,10 @@ export function keineRechnungText(grund: string | null | undefined): string {
 /** Allgemeine Fehler (Eingang, Status, Verwaltung). */
 export function fehlerText(code: string): string {
 	switch (code) {
+	case 'avv_fehlt':
+	case 'avv_email_offen':
+	case 'zustimmung':
+		return avvFehlerText(code)
 	case 'plus_noetig':
 		return t('erechnung', 'This function is part of Plus.')
 	case 'nicht_gefunden':
@@ -132,8 +139,6 @@ export function fehlerText(code: string): string {
 		return t('erechnung', 'A selected person is in a group with group administrators. They could set a new password for this person and sign in as them, so this person cannot get a role. Please remove the group administrators or choose someone else.')
 	case 'wer':
 		return t('erechnung', 'A selected user or group no longer exists.')
-	case 'zustimmung':
-		return t('erechnung', 'Please confirm the data processing first.')
 	case 'schon_aufgehoben':
 		return t('erechnung', 'This lock has already been lifted.')
 	case 'abgebrochen':
@@ -189,6 +194,54 @@ export function postfachFeldText(feld: unknown): string {
 	case 'ordner': return t('erechnung', 'Please enter the folder to collect from.')
 	case 'nach_abruf': return t('erechnung', 'Please choose what happens with collected mails.')
 	case 'ziel_ordner': return t('erechnung', 'Please enter a target folder that differs from the folder to collect from.')
+	default: return t('erechnung', 'Please check the entries.')
+	}
+}
+
+/** AVV Prüfdienst: Fehler beim Abschluss, Stand, Ende (lib/Controller/AvvController.php, lib/Pruefung/AvvFehler.php). */
+export function avvFehlerText(code: string): string {
+	switch (code) {
+	case 'avv_fehlt':
+		return t('erechnung', 'The check service needs a data processing agreement. An administrator can conclude it in the settings.')
+	case 'avv_email_offen':
+		return t('erechnung', 'The email address of the data processing agreement is not confirmed yet. Please open the link in the email.')
+	case 'zustimmung':
+		return t('erechnung', 'Please agree to the data processing first.')
+	case 'avv_laeuft':
+		return t('erechnung', 'An agreement is already in force for this Nextcloud.')
+	case 'avv_fassung_alt':
+		return t('erechnung', 'A new version of the agreement has been published. Please read it again; your entries are kept.')
+	case 'eingabe':
+		return t('erechnung', 'Please check the entries.')
+	case 'unbekannt':
+		return t('erechnung', 'The license server does not offer the agreement for this Nextcloud: the check service needs Plus or an active free trial with the check service.')
+	case 'kein_vertrag':
+	case 'nachweis_unbekannt':
+		return t('erechnung', 'No agreement is in force for this Nextcloud.')
+	case 'schluessel_fehlt':
+		return t('erechnung', 'No license key is stored.')
+	case 'server_429':
+		return t('erechnung', 'Too many requests. Please try again later.')
+	case 'signatur':
+	case 'text_passt_nicht':
+		return t('erechnung', 'The answer of the license server could not be verified. Please try again later.')
+	default:
+		return t('erechnung', 'The license server cannot be reached at the moment. Please try again later.')
+	}
+}
+
+/** AVV Prüfdienst: Feld mit falscher Eingabe (dienste/avvText.ts angabenFehler, Lizenzserver 422 feld). */
+export function avvFeldText(feld: string): string {
+	switch (feld) {
+	case 'name': return t('erechnung', 'Please enter the name or company of the controller (2 to 200 characters).')
+	case 'land': return t('erechnung', 'Please choose the country.')
+	case 'email': return t('erechnung', 'Please enter a valid email address.')
+	case 'anschrift': return t('erechnung', 'The postal address is too long (at most 300 characters, 6 lines).')
+	case 'dsb':
+	case 'vertreter': return t('erechnung', 'At most 300 characters.')
+	case 'rolle': return t('erechnung', 'Please choose the role.')
+	case 'auftraggeber': return t('erechnung', 'Please enter the name of your client (2 to 200 characters).')
+	case 'genehmigung': return t('erechnung', 'Please confirm that your client has approved Nexthosting as a further processor.')
 	default: return t('erechnung', 'Please check the entries.')
 	}
 }

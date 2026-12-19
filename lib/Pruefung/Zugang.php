@@ -35,6 +35,8 @@ class Zugang {
 	public function __construct(
 		private Lizenz $lizenz,
 		private Speicher $speicher,
+		/** AVV Prüfdienst; fehlt nur in alten Tests, dann gilt ein nötiger AVV als nicht geschlossen. */
+		private ?AvvSpeicher $avv = null,
 	) {
 	}
 
@@ -50,6 +52,29 @@ class Zugang {
 	/** Test mit Freigabe des Lizenzservers (J1): Prüfdienst nach AVV-Zustimmung, TEST_JE_TAG am Tag. */
 	public function testFreigabe(): bool {
 		return $this->imTest() && $this->lizenz->hat(self::FUNKTION_TEST);
+	}
+
+	/**
+	 * AVV Prüfdienst (VORSITZ-2): Ist für den Prüfdienst ein Vertrag zur Auftragsverarbeitung nötig? Im Test immer
+	 * (sobald der Lizenzserver ihn freigibt), mit Plus nur, wenn der Lizenzserver die Pflicht meldet (avvstand „pflicht“
+	 * oder Hinweis „avv_fehlt“, Schalter NH_LIZENZ_AVV_PFLICHT_PLUS). Ohne Pflicht bleibt Plus wie bisher.
+	 */
+	public function avvNoetig(): bool {
+		if ($this->imTest()) {
+			return true;
+		}
+		return $this->lizenz->hinweis() === 'avv_fehlt' || ($this->avv?->pflichtLautServer() ?? false);
+	}
+
+	/**
+	 * Grund, warum ohne AVV nichts gesendet wird: null = in Ordnung oder nicht nötig; avv_fehlt (kein laufender Vertrag);
+	 * avv_email_offen (Adresse noch nicht bestätigt). Der Lizenzserver prüft dasselbe noch einmal (berechtigt).
+	 */
+	public function avvGrund(): ?string {
+		if (!$this->avvNoetig()) {
+			return null;
+		}
+		return $this->avv === null ? 'avv_fehlt' : $this->avv->grund();
 	}
 
 	public function imTest(): bool {

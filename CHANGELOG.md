@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.1 – 2026-12-19
+
+- Check service: a data processing agreement is now concluded in the app. An administrator reads the full text (German or English, the German version is binding), can download it first, enters the details of the controller (name, country, email for data protection notices, optional address, data protection officer and EU representative, role), checks an overview with "Change details" and concludes with the Nextcloud password. The text comes from the licence server; the app keeps a signed record and offers the agreement as a file at any time.
+- The check service only starts after the email address has been confirmed with the link in the confirmation email. The email can be sent again; the agreement can be ended at any time (the check service is switched off right away).
+- In the free trial the agreement is required. With Plus it stays optional unless the licence server requires it.
+- Without a valid agreement where it is required, no invoice leaves the Nextcloud (local quick check only).
+- Texts: "invoice files are not stored" instead of "nothing is stored".
+
 ## 0.4.0 – 2026-12-19
 
 - Start page (administrators only): after a few days of real use the app may show one quiet card offering the free 30-day trial of Plus, and later one asking for an honest rating in the Nextcloud App Store. At most one card per page view, each with "Later" and "Don't show again". No notification, no pop-up. They can be switched off on the Plus page ("Hints in this app (trial, rating)").

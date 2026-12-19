@@ -52,6 +52,11 @@ class DienstClient {
 			// Recht: im Test ohne Freigabe des Lizenzservers (J1) kein externer Prüfdienst; letzte Sperre vor dem Senden
 			return ['status' => 'fehler', 'fehler' => Zugang::FEHLER_TEST, 'http' => 0, 'wiederholen' => false];
 		}
+		$avv = $this->zugang?->avvGrund();
+		if ($avv !== null) {
+			// AVV Prüfdienst: ohne laufenden Vertrag mit bestätigter Adresse geht keine Rechnung hinaus
+			return ['status' => 'fehler', 'fehler' => $avv, 'http' => 0, 'wiederholen' => false];
+		}
 		$ziel = self::ziel($this->einstellungen->pruefdienstUrl());
 		if ($ziel === null) {
 			return ['status' => 'fehler', 'fehler' => 'url_ungueltig', 'http' => 0, 'wiederholen' => false];

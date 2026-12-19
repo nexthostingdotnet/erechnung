@@ -61,6 +61,11 @@ class Einstellungen {
 		$this->appConfig->setValueBool(Application::APP_ID, 'pruefdienst_an', $an);
 	}
 
+	/** AVV Prüfdienst: lokaler Vermerk, wer in dieser Nextcloud den Vertrag geschlossen hat (uid geht nicht an den Server). */
+	public function avvAbschlussVermerken(string $uid, int $jetzt): void {
+		$this->appConfig->setValueString(Application::APP_ID, 'pruefdienst_zustimmung', (string)json_encode(['uid' => $uid, 'zeit' => $jetzt]));
+	}
+
 	public function pruefdienstUrl(): string {
 		$url = $this->config->getSystemValueString('erechnung.pruefdienst_url', '');
 		return rtrim($url !== '' ? $url : self::PRUEFDIENST_URL, '/');

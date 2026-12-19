@@ -48,7 +48,7 @@ class BerichtService {
 	}
 
 	public function erlaubt(): bool {
-		return $this->einstellungen->pruefdienstAn() && $this->zugang->erlaubt();
+		return $this->einstellungen->pruefdienstAn() && $this->zugang->erlaubt() && $this->zugang->avvGrund() === null;
 	}
 
 	/**
@@ -94,6 +94,14 @@ class BerichtService {
 		}
 		if (!$this->einstellungen->pruefdienstAn()) {
 			return ['status' => 'fehler', 'fehler' => 'dienst_aus', 'wiederholen' => false];
+		}
+		$avv = $this->zugang->avvGrund();
+		if ($avv !== null) {
+			// AVV Prüfdienst: ohne laufenden Vertrag (bestätigte Adresse) nur lokal; der Prüfjob versucht es nicht weiter
+			if ($beleg !== null && $beleg->getPruefErgebnis() === 'wartet') {
+				$this->vermerke($beleg, 'keine');
+			}
+			return ['status' => 'fehler', 'fehler' => $avv, 'wiederholen' => false];
 		}
 		try {
 			$x = $this->leser->xmlAus($datei->getContent());
