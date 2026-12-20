@@ -25,11 +25,11 @@
 				<div class="export__zeitraum">
 					<NcDateTimePickerNative v-model="von"
 						type="date"
-						:label="t('erechnung', 'From')"
+						:label="t('erechnung', 'Invoice date from')"
 						clearable />
 					<NcDateTimePickerNative v-model="bis"
 						type="date"
-						:label="t('erechnung', 'To')"
+						:label="t('erechnung', 'Invoice date to')"
 						clearable />
 				</div>
 			</fieldset>

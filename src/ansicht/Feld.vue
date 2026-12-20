@@ -41,6 +41,17 @@ const sichtbar = computed(() => props.immer || (slots.default !== undefined) || 
 	gap: 4px 12px;
 	padding: 2px 0;
 
+	// Nextcloud-Kern gibt dt/dd eigene Breite, Mindesthöhe, Innenabstand und rechtsbündigen Text; auf schmalen
+	// Bildschirmen zerfiel „Rechnungsdatum“ dadurch in „Rechnungsdatu / m“ (Prüfbericht 20.12., K04). Hier zurücksetzen.
+	dt,
+	dd {
+		width: auto;
+		min-height: 0;
+		padding: 0;
+		float: none;
+		text-align: start;
+	}
+
 	dt {
 		color: var(--color-text-maxcontrast);
 		// Lange deutsche Begriffe („Umsatzsteuer gesamt in Buchungswährung“) bleiben in ihrer Spalte
@@ -67,8 +78,9 @@ const sichtbar = computed(() => props.immer || (slots.default !== undefined) || 
 }
 
 @media (max-width: 480px) {
+	// Begriff und Wert als Einheit untereinander, linksbündig, ohne Lücke dazwischen
 	.feld {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 0;
 		padding: 4px 0;
 	}

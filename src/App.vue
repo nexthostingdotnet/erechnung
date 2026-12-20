@@ -139,14 +139,26 @@
 					<NcLoadingIcon v-if="laedt && belege.length === 0" :size="44" class="seite__laden" />
 					<NcEmptyContent v-else-if="ablagen.length === 0 && geladen"
 						:name="t('erechnung', 'No inbox yet')"
-						:description="nutzer.admin ? t('erechnung', 'Create an inbox in the settings to start.') : t('erechnung', 'You do not have a role in any inbox yet.')">
+						:description="leerText"
+						data-test="ohne-eingang">
 						<template #icon>
 							<NcIconSvgWrapper :path="mdiInboxOutline" />
 						</template>
-						<template v-if="nutzer.admin" #action>
-							<NcButton :href="einstellungenUrl" variant="primary">
-								{{ t('erechnung', 'Open settings') }}
-							</NcButton>
+						<!-- Zwei Wege (Prüfbericht 20.12., K01): kostenlos in Dateien lesen oder einen Eingang einrichten -->
+						<template #action>
+							<div class="seite__wege">
+								<NcButton v-if="nutzer.admin"
+									:href="einstellungenUrl + '#eingaenge'"
+									variant="primary"
+									data-test="eingang-einrichten">
+									{{ plusInfo.eingang ? t('erechnung', 'Set up inbox') : t('erechnung', 'Set up inbox with Plus') }}
+								</NcButton>
+								<NcButton :href="dateienUrl"
+									:variant="nutzer.admin ? 'secondary' : 'primary'"
+									data-test="aus-dateien">
+									{{ t('erechnung', 'Open invoice from Files') }}
+								</NcButton>
+							</div>
 						</template>
 					</NcEmptyContent>
 					<NcEmptyContent v-else-if="sichtbar.length === 0 && geladen"
@@ -229,11 +241,21 @@ const SEITE = 200
 
 const nutzer = loadState<{ admin: boolean, rolle: boolean }>('erechnung', 'nutzer', { admin: false, rolle: false })
 const einstellungenUrl = generateUrl('/settings/admin/erechnung')
+const dateienUrl = generateUrl('/apps/files')
 const filter = filterListe()
 
 const ablagen = ref<AblageKurz[]>([])
 const zaehlung = ref<Record<string, number>>({})
 const plusInfo = ref<AblagenAntwort['plus']>({ eingang: false, freigabe: false, export: false, pruefdienst: false })
+/** Leerer Eingang: der kostenlose Weg über Dateien steht immer dabei (Prüfbericht 20.12., K01) */
+const leerText = computed((): string => {
+	if (!nutzer.admin) {
+		return t('erechnung', 'You do not have a role in any inbox yet. You can always open e-invoices in Files for free.')
+	}
+	return plusInfo.value.eingang
+		? t('erechnung', 'Create an inbox in the settings to start. Reading e-invoices in Files stays free.')
+		: t('erechnung', 'Reading e-invoices is free: open an XML or PDF invoice in Files. An inbox with roles and approval is part of Plus.')
+})
 const ablageId = ref<number | null>(null)
 const filterId = ref<FilterId>('alle')
 const suche = ref('')
@@ -544,6 +566,13 @@ onBeforeUnmount(() => {
 
 	&__laden {
 		margin-top: 48px;
+	}
+
+	&__wege {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 8px 12px;
 	}
 
 	&__mehr {

@@ -498,6 +498,12 @@ button.schild {
 	.erechnung-ansicht {
 		padding: 8px;
 	}
+
+	/* Eckdaten im mobilen Kopf zweispaltig: Zahlbetrag steht ohne langes Scrollen im ersten Blick (K04) */
+	.erechnung-ansicht__eckdaten {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 4px 16px;
+	}
 }
 </style>
 

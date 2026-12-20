@@ -186,3 +186,17 @@ export function gesperrtGrund(grund: string | null): string {
 	default: return t('erechnung', 'Not possible right now.')
 	}
 }
+
+/**
+ * Belegte Plätze für Verwaltung und Assistent (gleiche Formatierung an beiden Stellen). Grenze 0 heißt unbegrenzt
+ * (Plaetze::ueberschritten), dann kein Bruch wie „1 von 0“ (Prüfbericht 20.12., W08); null = keine Lizenz, nichts zeigen.
+ */
+export function plaetzeText(p: { genutzt: number, grenze: number | null }): string {
+	if (p.grenze === null) {
+		return ''
+	}
+	if (p.grenze <= 0) {
+		return t('erechnung', 'Seats in use: {used} (unlimited)', { used: p.genutzt })
+	}
+	return t('erechnung', 'Seats in use: {used} of {limit}', { used: p.genutzt, limit: p.grenze })
+}

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.2 – 2026-12-20
+
+- Settings: the inboxes come first. A short line at the top shows the licence status (free version, trial until …, Plus active) with a link to the Plus section, which now sits at the end of the page.
+- After starting the trial or entering a key, "New inbox", seats and the other Plus settings update at once, without reloading the page.
+- Plus page: in the free trial the check against EN 16931, XRechnung and Peppol is no longer shown as active. It is marked as limited (local quick check only).
+- Unlimited seats are shown as "Seats in use: 1 (unlimited)" instead of "1 of 0", in the overview and in the inbox assistant.
+- Empty inbox: two clear ways, "Open invoice from Files" (free) and "Set up inbox". The second one leads straight to the inboxes in the settings.
+- Invoice list: switches to the card view whenever the content area is too narrow (for example 1024 px with the navigation open), so amount, check and status stay visible.
+- Export: the end of the period is labelled as the end date ("to"), not as a recipient.
+- Invoice view on phones: labels such as "Invoice date" no longer break apart; the key facts sit in two columns.
+- Inbox assistant: the role field shows the role name (for example "Clerk") instead of an internal value.
+
 ## 0.4.1 – 2026-12-19
 
 - Check service: a data processing agreement is now concluded in the app. An administrator reads the full text (German or English, the German version is binding), can download it first, enters the details of the controller (name, country, email for data protection notices, optional address, data protection officer and EU representative, role), checks an overview with "Change details" and concludes with the Nextcloud password. The text comes from the licence server; the app keeps a signed record and offers the agreement as a file at any time.

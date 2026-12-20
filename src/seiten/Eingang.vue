@@ -2,7 +2,8 @@
   - SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
   - SPDX-License-Identifier: AGPL-3.0-or-later
   -
-  - Eingangsliste als Tabelle; auf schmalen Bildschirmen wird jede Zeile zur Karte.
+  - Eingangsliste als Tabelle; wird der Inhaltsbereich zu schmal, wird jede Zeile zur Karte (Containerabfrage auf die
+  - Breite neben der Navigation, nicht auf die Fensterbreite: Prüfbericht 20.12., K02, 707 px bei 1024 px Fenster).
 -->
 <template>
 	<div class="eingang">
@@ -153,6 +154,7 @@ function faelligBald(b: BelegListe): boolean {
 <style scoped lang="scss">
 .eingang {
 	width: 100%;
+	container: eingang / inline-size;
 
 	&__tabelle {
 		width: 100%;
@@ -247,8 +249,8 @@ function faelligBald(b: BelegListe): boolean {
 	}
 }
 
-/* Schmal: jede Zeile als Karte mit Beschriftung aus data-label */
-@media (max-width: 768px) {
+/* Schmaler Inhaltsbereich: jede Zeile als Karte mit Beschriftung aus data-label */
+@container eingang (max-width: 960px) {
 	.eingang__tabelle {
 		thead tr {
 			display: flex;

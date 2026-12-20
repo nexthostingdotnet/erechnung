@@ -10,7 +10,7 @@
 		"_%n invoice marked as paid_::_%n invoices marked as paid_": {
 			"plural": true,
 			"fundstellen": [
-				"src/App.vue:471"
+				"src/App.vue:493"
 			]
 		},
 		"_%n mail could not be processed, for example because the storage is full. It is still in the mailbox._::_%n mails could not be processed, for example because the storage is full. They are still in the mailbox._": {
@@ -222,7 +222,7 @@
 		"All documents": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:269",
+				"src/App.vue:291",
 				"src/seiten/filter.ts:23"
 			]
 		},
@@ -356,7 +356,7 @@
 		"Back": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:152"
+				"src/verwaltung/AblageAssistent.vue:156"
 			]
 		},
 		"Back to the list": {
@@ -669,7 +669,7 @@
 				"src/seiten/ExportDialog.vue:88",
 				"src/teile/GrundDialog.vue:30",
 				"src/verwaltung/AblagenAbschnitt.vue:144",
-				"src/verwaltung/AvvDialog.vue:172",
+				"src/verwaltung/AvvDialog.vue:175",
 				"src/verwaltung/PostfachDialog.vue:99",
 				"src/verwaltung/Postfaecher.vue:196",
 				"src/verwaltung/PruefdienstAbschnitt.vue:304"
@@ -861,7 +861,7 @@
 		"Change locks": {
 			"plural": false,
 			"fundstellen": [
-				"src/Einstellungen.vue:46",
+				"src/Einstellungen.vue:52",
 				"src/verwaltung/SperrenAbschnitt.vue:8"
 			]
 		},
@@ -892,8 +892,8 @@
 		"Check": {
 			"plural": false,
 			"fundstellen": [
-				"src/seiten/Eingang.vue:41",
-				"src/seiten/Eingang.vue:82"
+				"src/seiten/Eingang.vue:42",
+				"src/seiten/Eingang.vue:83"
 			]
 		},
 		"Check (EN 16931)": {
@@ -1060,7 +1060,7 @@
 		"Conclude agreement (binding)": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AvvDialog.vue:186"
+				"src/verwaltung/AvvDialog.vue:189"
 			]
 		},
 		"Connection works. Login and folders are fine.": {
@@ -1108,7 +1108,7 @@
 		"Continue to overview": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AvvDialog.vue:179"
+				"src/verwaltung/AvvDialog.vue:182"
 			]
 		},
 		"Contract": {
@@ -1156,16 +1156,16 @@
 				"src/dienste/codes.ts:195"
 			]
 		},
-		"Create an inbox in the settings to start.": {
+		"Create an inbox in the settings to start. Reading e-invoices in Files stays free.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:142"
+				"src/App.vue:256"
 			]
 		},
 		"Create inbox": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:158"
+				"src/verwaltung/AblageAssistent.vue:162"
 			]
 		},
 		"Credit card": {
@@ -1249,8 +1249,8 @@
 		"Date": {
 			"plural": false,
 			"fundstellen": [
-				"src/seiten/Eingang.vue:32",
-				"src/seiten/Eingang.vue:73"
+				"src/seiten/Eingang.vue:33",
+				"src/seiten/Eingang.vue:74"
 			]
 		},
 		"DATEV package (ZIP)": {
@@ -1440,7 +1440,7 @@
 		"Drop files to upload them to the inbox": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:174"
+				"src/App.vue:186"
 			]
 		},
 		"drum": {
@@ -1452,8 +1452,8 @@
 		"Due": {
 			"plural": false,
 			"fundstellen": [
-				"src/seiten/Eingang.vue:35",
-				"src/seiten/Eingang.vue:76"
+				"src/seiten/Eingang.vue:36",
+				"src/seiten/Eingang.vue:77"
 			]
 		},
 		"Due date": {
@@ -1537,13 +1537,13 @@
 			"plural": false,
 			"fundstellen": [
 				"lib/Search/BelegSuche.php:54",
-				"src/Einstellungen.vue:13"
+				"src/Einstellungen.vue:15"
 			]
 		},
 		"E-invoices are recognized when they are uploaded. Files that were already there before the app was installed can be searched once in the background. This only marks them as e-invoices in Files; nothing is moved.": {
 			"plural": false,
 			"fundstellen": [
-				"src/Einstellungen.vue:36"
+				"src/Einstellungen.vue:42"
 			]
 		},
 		"each": {
@@ -1648,7 +1648,7 @@
 		"Existing files": {
 			"plural": false,
 			"fundstellen": [
-				"src/Einstellungen.vue:35"
+				"src/Einstellungen.vue:41"
 			]
 		},
 		"Export": {
@@ -1662,7 +1662,7 @@
 		"Export (CSV, DATEV)": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Plus/Funktionen.php:35"
+				"lib/Plus/Funktionen.php:54"
 			]
 		},
 		"Export outside the EU": {
@@ -1767,7 +1767,7 @@
 		"Folders": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:188"
+				"src/verwaltung/AblageAssistent.vue:192"
 			]
 		},
 		"Folders in this mailbox: {list}": {
@@ -1872,12 +1872,6 @@
 				"src/dienste/codes.ts:64"
 			]
 		},
-		"From": {
-			"plural": false,
-			"fundstellen": [
-				"src/seiten/ExportDialog.vue:28"
-			]
-		},
 		"gallon (US)": {
 			"plural": false,
 			"fundstellen": [
@@ -1899,8 +1893,8 @@
 		"Gross": {
 			"plural": false,
 			"fundstellen": [
-				"src/seiten/Eingang.vue:38",
-				"src/seiten/Eingang.vue:79"
+				"src/seiten/Eingang.vue:39",
+				"src/seiten/Eingang.vue:80"
 			]
 		},
 		"Gross amount": {
@@ -2006,6 +2000,12 @@
 				"src/dienste/pruefdienstTest.ts:27"
 			]
 		},
+		"In the free trial only the local quick check. The full check comes with Plus.": {
+			"plural": false,
+			"fundstellen": [
+				"lib/Plus/Funktionen.php:44"
+			]
+		},
 		"In the free trial: up to {n} checks per day.": {
 			"plural": false,
 			"fundstellen": [
@@ -2021,8 +2021,8 @@
 		"Inbox": {
 			"plural": false,
 			"fundstellen": [
-				"src/seiten/Eingang.vue:47",
-				"src/seiten/Eingang.vue:89",
+				"src/seiten/Eingang.vue:48",
+				"src/seiten/Eingang.vue:90",
 				"src/seiten/ExportDialog.vue:19",
 				"src/seiten/HochladenDialog.vue:18",
 				"src/verwaltung/SperrenAbschnitt.vue:18"
@@ -2039,7 +2039,7 @@
 		"Inbox folders with automatic filing and duplicate detection": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Plus/Funktionen.php:32"
+				"lib/Plus/Funktionen.php:51"
 			]
 		},
 		"Inboxes": {
@@ -2070,7 +2070,7 @@
 		"Incoming invoices": {
 			"plural": false,
 			"fundstellen": [
-				"src/seiten/Eingang.vue:11"
+				"src/seiten/Eingang.vue:12"
 			]
 		},
 		"Insurer's invoice": {
@@ -2183,6 +2183,18 @@
 				"src/ansicht/RechnungsAnsicht.vue:43",
 				"src/seiten/ExportDialog.vue:24",
 				"src/seiten/FelderFormular.vue:21"
+			]
+		},
+		"Invoice date from": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/ExportDialog.vue:28"
+			]
+		},
+		"Invoice date to": {
+			"plural": false,
+			"fundstellen": [
+				"src/seiten/ExportDialog.vue:32"
 			]
 		},
 		"Invoice inbox": {
@@ -2337,7 +2349,7 @@
 		"Load more": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:168"
+				"src/App.vue:180"
 			]
 		},
 		"Loading invoice …": {
@@ -2367,7 +2379,7 @@
 		"Lock against changes and deletion": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Plus/Funktionen.php:36"
+				"lib/Plus/Funktionen.php:55"
 			]
 		},
 		"Lock filed invoices against changes until the end of the retention period": {
@@ -2398,7 +2410,7 @@
 		"Locking filed invoices against changes until the end of the retention period is part of Plus.": {
 			"plural": false,
 			"fundstellen": [
-				"src/Einstellungen.vue:47"
+				"src/Einstellungen.vue:53"
 			]
 		},
 		"Locks": {
@@ -2422,7 +2434,7 @@
 		"Mail import (IMAP)": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Plus/Funktionen.php:34"
+				"lib/Plus/Funktionen.php:53"
 			]
 		},
 		"Mail import failed repeatedly for a mailbox": {
@@ -2582,7 +2594,7 @@
 			"plural": false,
 			"fundstellen": [
 				"src/ansicht/Partei.vue:14",
-				"src/verwaltung/AblageAssistent.vue:187",
+				"src/verwaltung/AblageAssistent.vue:191",
 				"src/verwaltung/PostfachDialog.vue:16"
 			]
 		},
@@ -2620,7 +2632,7 @@
 		"New IBAN": {
 			"plural": false,
 			"fundstellen": [
-				"src/seiten/Eingang.vue:87"
+				"src/seiten/Eingang.vue:88"
 			]
 		},
 		"New inbox": {
@@ -2646,7 +2658,7 @@
 			"plural": false,
 			"fundstellen": [
 				"src/ansicht/Positionen.vue:77",
-				"src/verwaltung/AblageAssistent.vue:158"
+				"src/verwaltung/AblageAssistent.vue:162"
 			]
 		},
 		"Nextcloud: {address}": {
@@ -2676,7 +2688,7 @@
 		"No e-invoice data": {
 			"plural": false,
 			"fundstellen": [
-				"src/seiten/Eingang.vue:68"
+				"src/seiten/Eingang.vue:69"
 			]
 		},
 		"No errors found, but there are notes.": {
@@ -2713,13 +2725,13 @@
 		"No invoices here": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:153"
+				"src/App.vue:165"
 			]
 		},
 		"No invoices match your search": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:153"
+				"src/App.vue:165"
 			]
 		},
 		"No issues found.": {
@@ -2878,8 +2890,8 @@
 		"Number": {
 			"plural": false,
 			"fundstellen": [
-				"src/seiten/Eingang.vue:29",
-				"src/seiten/Eingang.vue:70"
+				"src/seiten/Eingang.vue:30",
+				"src/seiten/Eingang.vue:71"
 			]
 		},
 		"number of articles": {
@@ -2991,10 +3003,10 @@
 				"src/ansicht/RechnungsAnsicht.vue:58"
 			]
 		},
-		"Open settings": {
+		"Open invoice from Files": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:148"
+				"src/App.vue:159"
 			]
 		},
 		"Open the original: {name}": {
@@ -3910,6 +3922,18 @@
 				"src/dienste/texte.ts:62"
 			]
 		},
+		"Readers do not need a seat.": {
+			"plural": false,
+			"fundstellen": [
+				"src/verwaltung/AblageAssistent.vue:145"
+			]
+		},
+		"Reading e-invoices is free: open an XML or PDF invoice in Files. An inbox with roles and approval is part of Plus.": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:257"
+			]
+		},
 		"Reason": {
 			"plural": false,
 			"fundstellen": [
@@ -3921,8 +3945,8 @@
 			"plural": false,
 			"fundstellen": [
 				"src/dienste/texte.ts:144",
-				"src/seiten/Eingang.vue:23",
-				"src/seiten/Eingang.vue:61",
+				"src/seiten/Eingang.vue:24",
+				"src/seiten/Eingang.vue:62",
 				"src/seiten/HochladenDialog.vue:145"
 			]
 		},
@@ -4048,7 +4072,7 @@
 		"Roles": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:190",
+				"src/verwaltung/AblageAssistent.vue:194",
 				"src/verwaltung/AblagenAbschnitt.vue:38"
 			]
 		},
@@ -4091,7 +4115,7 @@
 		"Rules": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:189",
+				"src/verwaltung/AblageAssistent.vue:193",
 				"src/verwaltung/AblagenAbschnitt.vue:36"
 			]
 		},
@@ -4116,7 +4140,7 @@
 		"Save": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:158",
+				"src/verwaltung/AblageAssistent.vue:162",
 				"src/verwaltung/PostfachDialog.vue:105"
 			]
 		},
@@ -4147,7 +4171,7 @@
 		"Search existing files": {
 			"plural": false,
 			"fundstellen": [
-				"src/Einstellungen.vue:38"
+				"src/Einstellungen.vue:44"
 			]
 		},
 		"Search supplier, number or amount": {
@@ -4156,16 +4180,16 @@
 				"src/App.vue:85"
 			]
 		},
+		"Seats in use: {used} (unlimited)": {
+			"plural": false,
+			"fundstellen": [
+				"src/dienste/texte.ts:199"
+			]
+		},
 		"Seats in use: {used} of {limit}": {
 			"plural": false,
 			"fundstellen": [
-				"src/verwaltung/AblagenAbschnitt.vue:11"
-			]
-		},
-		"Seats in your Plus plan: {used} of {limit} in use. Readers do not need a seat.": {
-			"plural": false,
-			"fundstellen": [
-				"src/verwaltung/AblageAssistent.vue:142"
+				"src/dienste/texte.ts:201"
 			]
 		},
 		"second": {
@@ -4183,13 +4207,13 @@
 		"Select {name}": {
 			"plural": false,
 			"fundstellen": [
-				"src/seiten/Eingang.vue:58"
+				"src/seiten/Eingang.vue:59"
 			]
 		},
 		"Select all": {
 			"plural": false,
 			"fundstellen": [
-				"src/seiten/Eingang.vue:18"
+				"src/seiten/Eingang.vue:19"
 			]
 		},
 		"Selection": {
@@ -4251,6 +4275,18 @@
 			"plural": false,
 			"fundstellen": [
 				"src/dienste/codes.ts:137"
+			]
+		},
+		"Set up inbox": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:154"
+			]
+		},
+		"Set up inbox with Plus": {
+			"plural": false,
+			"fundstellen": [
+				"src/App.vue:154"
 			]
 		},
 		"Settings": {
@@ -4354,8 +4390,8 @@
 			"plural": false,
 			"fundstellen": [
 				"src/seiten/BelegAnsicht.vue:55",
-				"src/seiten/Eingang.vue:44",
-				"src/seiten/Eingang.vue:85",
+				"src/seiten/Eingang.vue:45",
+				"src/seiten/Eingang.vue:86",
 				"src/seiten/ExportDialog.vue:38"
 			]
 		},
@@ -4368,7 +4404,7 @@
 		"Status, approval by a second person and history": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Plus/Funktionen.php:33"
+				"lib/Plus/Funktionen.php:52"
 			]
 		},
 		"Steps": {
@@ -4392,8 +4428,8 @@
 		"Supplier": {
 			"plural": false,
 			"fundstellen": [
-				"src/seiten/Eingang.vue:26",
-				"src/seiten/Eingang.vue:64",
+				"src/seiten/Eingang.vue:27",
+				"src/seiten/Eingang.vue:65",
 				"src/seiten/FelderFormular.vue:14"
 			]
 		},
@@ -4872,7 +4908,7 @@
 		"The search runs in the background. Depending on the number of files this can take a while.": {
 			"plural": false,
 			"fundstellen": [
-				"src/Einstellungen.vue:41"
+				"src/Einstellungen.vue:47"
 			]
 		},
 		"The seller has neither a VAT ID nor a tax number.": {
@@ -5100,12 +5136,6 @@
 				"src/dienste/fehler.ts:68"
 			]
 		},
-		"To": {
-			"plural": false,
-			"fundstellen": [
-				"src/seiten/ExportDialog.vue:32"
-			]
-		},
 		"tonne": {
 			"plural": false,
 			"fundstellen": [
@@ -5217,7 +5247,7 @@
 		"Unknown supplier": {
 			"plural": false,
 			"fundstellen": [
-				"src/seiten/Eingang.vue:66"
+				"src/seiten/Eingang.vue:67"
 			]
 		},
 		"Until you click the button you can correct every entry with “Change details”. Nothing is sent before that.": {
@@ -5271,7 +5301,7 @@
 		"users with a role in the app": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Plus/Funktionen.php:53"
+				"lib/Plus/Funktionen.php:72"
 			]
 		},
 		"Usually 8 or 10 years for invoices in Germany. Ask your tax advisor.": {
@@ -5295,7 +5325,7 @@
 		"Validation against EN 16931, XRechnung and Peppol, code lists kept up to date": {
 			"plural": false,
 			"fundstellen": [
-				"lib/Plus/Funktionen.php:31"
+				"lib/Plus/Funktionen.php:50"
 			]
 		},
 		"Validator": {
@@ -5468,10 +5498,10 @@
 				"src/dienste/fehler.ts:92"
 			]
 		},
-		"You do not have a role in any inbox yet.": {
+		"You do not have a role in any inbox yet. You can always open e-invoices in Files for free.": {
 			"plural": false,
 			"fundstellen": [
-				"src/App.vue:142"
+				"src/App.vue:253"
 			]
 		},
 		"Your export is ready": {

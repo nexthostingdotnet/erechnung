@@ -8,7 +8,7 @@
 	<NcSettingsSection :name="t('erechnung', 'Inboxes')"
 		:description="t('erechnung', 'An inbox is a pair of folders: new invoices arrive in the inbox folder, checked invoices are filed in the archive folder. People get roles per inbox.')">
 		<p v-if="stand.plaetze.grenze !== null" class="ablagen__dezent" data-test="plaetze">
-			{{ t('erechnung', 'Seats in use: {used} of {limit}', { used: stand.plaetze.genutzt, limit: stand.plaetze.grenze }) }}
+			{{ plaetzeText(stand.plaetze) }}
 		</p>
 		<NcNoteCard v-if="stand.plaetze.ueberschritten" type="warning">
 			{{ t('erechnung', 'More people have a working role than your Plus plan allows. Remove roles or get more seats.') }}
@@ -107,7 +107,7 @@ import Postfaecher from './Postfaecher.vue'
 import PlusHinweis from '../teile/PlusHinweis.vue'
 import { fehlerAus, sendenMitPasswort } from '../dienste/api.ts'
 import { fehlerText } from '../dienste/fehler.ts'
-import { rolleText } from '../dienste/texte.ts'
+import { plaetzeText, rolleText } from '../dienste/texte.ts'
 
 defineProps<{
 	stand: AdminStand
@@ -195,6 +195,16 @@ async function loeschen(a: AblageVoll): Promise<void> {
 		grid-template-columns: minmax(100px, auto) 1fr;
 		gap: 4px 16px;
 		margin: 8px 0;
+
+		// Nextcloud-Kern gibt dt/dd eigene Breite, Mindesthöhe, Innenabstand und rechtsbündigen Text (wie K04)
+		dt,
+		dd {
+			width: auto;
+			min-height: 0;
+			padding: 0;
+			float: none;
+			text-align: start;
+		}
 
 		dt {
 			color: var(--color-text-maxcontrast);

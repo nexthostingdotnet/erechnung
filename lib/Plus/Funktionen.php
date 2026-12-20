@@ -7,7 +7,11 @@ declare(strict_types=1);
 
 namespace OCA\ERechnung\Plus;
 
+use OCA\ERechnung\Lizenz\FunktionenEinschraenkung;
 use OCA\ERechnung\Lizenz\FunktionenQuelle;
+use OCA\ERechnung\Lizenz\Lizenz;
+use OCA\ERechnung\Lizenz\Speicher;
+use OCA\ERechnung\Pruefung\Zugang;
 use OCA\ERechnung\Service\Plaetze;
 use OCP\IL10N;
 
@@ -18,11 +22,26 @@ use OCP\IL10N;
  *
  * @psalm-api
  */
-class Funktionen implements FunktionenQuelle {
+class Funktionen implements FunktionenQuelle, FunktionenEinschraenkung {
 	public function __construct(
 		private IL10N $l,
 		private Plaetze $plaetze,
+		/** fehlt nur in alten Tests; dann gilt keine Einschränkung */
+		private ?Speicher $speicher = null,
 	) {
+	}
+
+	/**
+	 * Im Test ohne Freigabe des Lizenzservers gibt es den externen Prüfdienst nicht, nur den lokalen Schnellcheck
+	 * (Zugang::gesperrt). Die Plus-Seite zeigt „pruefdienst“ dann als eingeschränkt statt mit Haken (Prüfbericht
+	 * 20.12., W07). Zugang wird hier gebaut statt eingespritzt, weil Lizenz selbst an dieser Klasse hängt.
+	 */
+	#[\Override]
+	public function eingeschraenkt(Lizenz $lizenz): array {
+		if ($this->speicher === null || !(new Zugang($lizenz, $this->speicher))->gesperrt()) {
+			return [];
+		}
+		return ['pruefdienst' => $this->l->t('In the free trial only the local quick check. The full check comes with Plus.')];
 	}
 
 	#[\Override]

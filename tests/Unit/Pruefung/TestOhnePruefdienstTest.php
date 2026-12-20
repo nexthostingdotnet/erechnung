@@ -13,16 +13,19 @@ use OCA\ERechnung\Db\BelegMapper;
 use OCA\ERechnung\Lizenz\Lizenz;
 use OCA\ERechnung\Lizenz\Schluessel;
 use OCA\ERechnung\Lizenz\Speicher;
+use OCA\ERechnung\Plus\Funktionen;
 use OCA\ERechnung\Pruefung\AvvSpeicher;
 use OCA\ERechnung\Pruefung\BerichtService;
 use OCA\ERechnung\Pruefung\DienstClient;
 use OCA\ERechnung\Pruefung\Zugang;
 use OCA\ERechnung\Service\Einstellungen;
+use OCA\ERechnung\Service\Plaetze;
 use OCP\App\IAppManager;
 use OCP\AppFramework\Http;
 use OCP\Files\File;
 use OCP\Http\Client\IClient;
 use OCP\Http\Client\IClientService;
+use OCP\IL10N;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -242,5 +245,16 @@ class TestOhnePruefdienstTest extends TestCase {
 		$r = $c->pruefdienstAn(true);
 		self::assertSame(Http::STATUS_FORBIDDEN, $r->getStatus());
 		self::assertSame('test_ohne_pruefdienst', $r->getData()['fehler'] ?? null);
+	}
+
+	/** W07: Plus-Seite zeigt den Prüfdienst im Test ohne Freigabe als eingeschränkt, sonst normal. */
+	public function testPlusSeiteZeigtPruefdienstImTestEingeschraenkt(): void {
+		$l10n = $this->createMock(IL10N::class);
+		$l10n->method('t')->willReturnArgument(0);
+		$f = new Funktionen($l10n, $this->createMock(Plaetze::class), $this->speicher(Schluessel::erzeugen('T')));
+		self::assertSame(['pruefdienst'], array_keys($f->eingeschraenkt($this->lizenz('test', 'test'))), 'Test ohne Freigabe');
+		self::assertSame([], $f->eingeschraenkt($this->lizenz('test', 'test', true, true)), 'Test mit Freigabe (J1)');
+		$plus = new Funktionen($l10n, $this->createMock(Plaetze::class), $this->speicher(Schluessel::erzeugen('E')));
+		self::assertSame([], $plus->eingeschraenkt($this->lizenz('abo', 'e1')), 'Plus');
 	}
 }

@@ -126,11 +126,11 @@
 			</ul>
 			<div class="assistent__neu">
 				<WerSuche v-model="neuWer" :label="t('erechnung', 'User or group')" />
-				<NcSelect v-model="neuRolle"
-					:options="ROLLEN"
+				<NcSelect v-model="neuRolleOption"
+					:options="rollenOptionen"
+					label="name"
 					:input-label="t('erechnung', 'Role')"
-					:clearable="false"
-					:get-option-label="(r: Rolle) => rolleText(r)" />
+					:clearable="false" />
 				<NcButton :disabled="!neuWer" @click="rolleDazu">
 					{{ t('erechnung', 'Add') }}
 				</NcButton>
@@ -138,8 +138,12 @@
 			<p class="assistent__hinweis">
 				{{ rolleErklaerung(neuRolle) }}
 			</p>
-			<p v-if="plaetze.grenze !== null" class="assistent__hinweis">
-				{{ t('erechnung', 'Seats in your Plus plan: {used} of {limit} in use. Readers do not need a seat.', { used: plaetze.genutzt, limit: plaetze.grenze }) }}
+			<!-- gleiche Formatierung wie in der Verwaltung (W08: Grenze 0 = unbegrenzt, nie „1 von 0“) -->
+			<p v-if="plaetze.grenze !== null" class="assistent__hinweis" data-test="assistent-plaetze">
+				{{ plaetzeText(plaetze) }}
+				<template v-if="plaetze.grenze > 0">
+					{{ t('erechnung', 'Readers do not need a seat.') }}
+				</template>
 			</p>
 		</div>
 
@@ -179,7 +183,7 @@ import WerSuche from './WerSuche.vue'
 import PlusHinweis from '../teile/PlusHinweis.vue'
 import { fehlerAus, sendenMitPasswort } from '../dienste/api.ts'
 import { fehlerText } from '../dienste/fehler.ts'
-import { rolleErklaerung, rolleText } from '../dienste/texte.ts'
+import { plaetzeText, rolleErklaerung, rolleText } from '../dienste/texte.ts'
 
 const ROLLEN: Rolle[] = ['bearbeiter', 'freigeber', 'buchhaltung', 'leser']
 const PLATZHALTER = '{supplier} {year} {month} {date} {number} {received_year} {received_month} {extension}'
@@ -222,6 +226,16 @@ const sperreAktiv = ref(false)
 const rollen = ref<RolleEintrag[]>([])
 const neuWer = ref<Treffer | null>(null)
 const neuRolle = ref<Rolle>('bearbeiter')
+// Auswahl als Objekte: bei reinen Zeichenketten zeigte NcSelect den Rohwert (z. B. „bearbeiter“) als gewählten Eintrag
+const rollenOptionen = computed(() => ROLLEN.map((r) => ({ id: r, name: rolleText(r) })))
+const neuRolleOption = computed({
+	get: () => rollenOptionen.value.find((o) => o.id === neuRolle.value) ?? null,
+	set: (o: { id: Rolle, name: string } | null) => {
+		if (o) {
+			neuRolle.value = o.id
+		}
+	},
+})
 const laeuft = ref(false)
 const fehler = ref<string | null>(null)
 
