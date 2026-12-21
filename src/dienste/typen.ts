@@ -159,6 +159,12 @@ export interface Auffaelligkeit {
 	feld: string | null
 	soll?: string | null
 	ist?: string | null
+	/** Kennung der Regel aus dem Regelstand (z. B. „BR-DE-15“) */
+	regel?: string
+	/** regel_fehlt: alle Felder, von denen eines genügt (nur bei mehreren) */
+	felder?: string[]
+	/** Stichtag bei version_veraltet (angenommen bis) und version_neu (gilt ab) */
+	datum?: string | null
 }
 
 export interface Meldung {
@@ -204,12 +210,63 @@ export interface BelegKurz {
 	status: BelegStatus
 }
 
+/** Text eines Inhaltspakets in mehreren Sprachen (en und de immer da) */
+export type MehrsprachigerText = Record<string, string>
+
+/** Regelstand der lokalen Prüfung (Regelstand::info) */
+export interface RegelstandInfo {
+	quelle: 'paket' | 'eingebaut'
+	stand: string
+	version: number | null
+	zustand: string
+	regeln: number
+	uebersprungen: number
+}
+
+export interface RegelstandFormat {
+	familie: string
+	version: string
+	name: string
+	gilt_ab: string | null
+	gilt_bis: string | null
+	angekuendigt: boolean
+	hinweis: MehrsprachigerText | null
+	status: 'gilt' | 'veraltet' | 'kuenftig' | 'angekuendigt'
+}
+
+export interface RegelstandNeuerung {
+	datum: string
+	art: 'neu' | 'geaendert' | 'entfallen' | 'angekuendigt' | 'stand'
+	betrifft: string
+	regeln: string[]
+	text: MehrsprachigerText
+}
+
+export interface RegelstandFrist {
+	land: string
+	ab: string
+	bis: string | null
+	art: 'empfang' | 'ausstellen' | 'uebergang' | 'b2g' | 'info'
+	text: MehrsprachigerText
+}
+
+/** GET /api/v1/admin/stand → regelstand (Regelstand::uebersicht) */
+export interface RegelstandUebersicht extends RegelstandInfo {
+	herkunft: string
+	regelwerk: Record<string, string>
+	formate: RegelstandFormat[]
+	neuerungen: RegelstandNeuerung[]
+	fristen: RegelstandFrist[]
+}
+
 /** GET /api/v1/rechnung/{fileId} und /api/v1/belege/{id}/rechnung */
 export interface RechnungsAntwort {
 	datei: { id: number, name: string, mime: string, groesse: number, pdf: boolean }
 	erkennung: Erkennung
 	rechnung: Rechnung | null
 	auffaellig: Auffaelligkeit[]
+	/** Regelstand, mit dem der Schnellcheck lief (fehlt bei älteren Antworten) */
+	regelstand?: RegelstandInfo | null
 	xml: string | null
 	bericht?: Bericht | null
 	pruefen_moeglich?: boolean
@@ -345,13 +402,14 @@ export interface AblageVoll {
 
 export interface AdminStand {
 	ablagen: AblageVoll[]
-	plus: { eingang: boolean, pruefdienst: boolean, sperre: boolean, mail: boolean }
+	plus: { eingang: boolean, pruefdienst: boolean, sperre: boolean, mail: boolean, inhalte?: boolean }
 	plaetze: { genutzt: number, grenze: number | null, ueberschritten: boolean }
 	pruefdienst: { an: boolean, test?: boolean, test_freigabe?: boolean, test_je_tag?: number, zustimmung: { uid?: string, name?: string | null, zeit?: number } | null, schluessel_da: boolean, avv_noetig?: boolean, avv_grund?: string | null, avv_laeuft?: boolean }
 	muster_standard: string
 	scan_laeuft: boolean
 	/** false bei delegierten Admins: Ablage löschen, Sperre aufheben und Prüfdienst einschalten gehen dann nicht. */
 	echter_admin: boolean
+	regelstand?: RegelstandUebersicht
 }
 
 export interface Sperre {

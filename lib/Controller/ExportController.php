@@ -15,6 +15,7 @@ use OCA\ERechnung\Lizenz\Gratis;
 use OCA\ERechnung\Lizenz\Plus;
 use OCA\ERechnung\Service\Rechte;
 use OCP\AppFramework\Controller;
+use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\FrontpageRoute;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\Attribute\UserRateLimit;
@@ -90,6 +91,9 @@ class ExportController extends Controller {
 		$von = ($von === '' ? null : $von);
 		$bis = ($bis === '' ? null : $bis);
 		$belege = $this->export->auswahl($a, $von, $bis, array_map('strval', $status), $nurNeue);
+		if (count($belege) > ExportService::MAX_BELEGE) {
+			return self::fehler('zu_viele', Http::STATUS_UNPROCESSABLE_ENTITY);
+		}
 		$pfade = $this->export->pfade($a, $belege);
 		$csv = Csv::erzeuge($belege, $pfade);
 		$name = self::dateiname('erechnung-' . $a->getName() . '-' . ($von ?? 'alle') . '-' . ($bis ?? 'heute'), 'erechnung-export');

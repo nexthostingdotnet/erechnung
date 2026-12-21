@@ -238,6 +238,8 @@ const neuRolleOption = computed({
 })
 const laeuft = ref(false)
 const fehler = ref<string | null>(null)
+/** Gerade angelegt, aber die Rollen wurden abgelehnt: Der nächste Klick ändert diesen Eingang, statt einen zweiten anzulegen */
+const angelegt = ref<AblageVoll | null>(null)
 
 watch(() => props.open, (offen) => {
 	if (!offen) {
@@ -246,6 +248,7 @@ watch(() => props.open, (offen) => {
 	const a = props.ablage
 	schritt.value = 0
 	fehler.value = null
+	angelegt.value = null
 	name.value = a?.name ?? ''
 	const ich = getCurrentUser()
 	besitzer.value = ich ? { typ: 'user', wer: ich.uid, name: ich.displayName ?? ich.uid } : null
@@ -303,6 +306,10 @@ async function weiter(): Promise<void> {
 		schritt.value++
 		return
 	}
+	// Person ausgewählt, aber „Hinzufügen“ vergessen: mitnehmen statt still verwerfen
+	if (props.echterAdmin !== false) {
+		rolleDazu()
+	}
 	laeuft.value = true
 	fehler.value = null
 	const regeln = {
@@ -315,8 +322,9 @@ async function weiter(): Promise<void> {
 	}
 	try {
 		let a: AblageVoll
-		if (props.ablage) {
-			a = (await sendenMitPasswort<{ ablage: AblageVoll }>(`/admin/ablagen/${props.ablage.id}`, regeln, 'put')).ablage
+		const bestehend = props.ablage ?? angelegt.value
+		if (bestehend) {
+			a = (await sendenMitPasswort<{ ablage: AblageVoll }>(`/admin/ablagen/${bestehend.id}`, regeln, 'put')).ablage
 		} else {
 			a = (await sendenMitPasswort<{ ablage: AblageVoll }>('/admin/ablagen', {
 				...regeln,
@@ -324,6 +332,7 @@ async function weiter(): Promise<void> {
 				eingang_pfad: eingangPfad.value.trim(),
 				ablage_pfad: ablagePfad.value.trim(),
 			})).ablage
+			angelegt.value = a
 		}
 		try {
 			// Rollen vergeben nur echte Admins (Sicherheit-3 Nr. 72)

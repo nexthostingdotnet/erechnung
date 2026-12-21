@@ -19,6 +19,7 @@ use OCA\ERechnung\Pruefung\Schnellcheck;
 final class Gelesen {
 	/**
 	 * @param list<Auffaelligkeit> $auffaellig
+	 * @param array<string, mixed>|null $regelstand
 	 */
 	public function __construct(
 		public readonly Erkennung $erkennung,
@@ -28,6 +29,8 @@ final class Gelesen {
 		public readonly bool $ausPdf,
 		public readonly string $xml,
 		public readonly \DOMDocument $dokument,
+		/** Herkunft und Datum des Regelstands, mit dem geprüft wurde (Regelstand::info) */
+		public readonly ?array $regelstand = null,
 	) {
 	}
 }

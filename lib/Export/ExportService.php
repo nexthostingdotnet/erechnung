@@ -36,6 +36,8 @@ class ExportService {
 	}
 
 	/**
+	 * Höchstens MAX_BELEGE + 1 Belege: Der Aufrufer lehnt mehr als MAX_BELEGE ab, statt still zu kürzen.
+	 *
 	 * @param list<string> $status
 	 * @return list<Beleg>
 	 */
@@ -44,7 +46,7 @@ class ExportService {
 		if ($erlaubt === []) {
 			$erlaubt = ['freigegeben', 'bezahlt'];
 		}
-		return array_slice($this->belege->fuerExport($a->getId(), $von, $bis, $erlaubt, $nurNeue), 0, self::MAX_BELEGE);
+		return array_slice($this->belege->fuerExport($a->getId(), $von, $bis, $erlaubt, $nurNeue), 0, self::MAX_BELEGE + 1);
 	}
 
 	/**

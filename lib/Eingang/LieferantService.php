@@ -83,12 +83,30 @@ class LieferantService {
 	 * Sicherheit-6 Nr. 135: Früher merkte schon der Eingang die IBAN. Eine Fälschung mit Täter-IBAN löste die Warnung
 	 * aus und wurde abgelehnt; die zweite Fälschung kam dann ohne Warnung, und die nächste echte Rechnung bekam sie.
 	 */
-	public function ibanNeu(Lieferant $l, ?string $iban): bool {
+	public function ibanNeu(Lieferant $l, ?string $iban, ?string $name = null): bool {
 		if ($iban === null || $iban === '') {
 			return false;
 		}
 		$vorher = $l->getLetzteIban();
-		return $vorher !== null && $vorher !== $iban;
+		if ($vorher !== null) {
+			return $vorher !== $iban;
+		}
+		// Fälschung mit anderer oder fehlender USt-ID: gilt als neuer Lieferant. Trägt ein bekannter Lieferant denselben
+		// Namen und wurde an eine andere IBAN bezahlt, trotzdem warnen.
+		$n = self::normalName($name ?? $l->getName());
+		if ($n === '') {
+			return false;
+		}
+		$abweichend = false;
+		foreach ($this->mapper->mitIban($l->getAblageId()) as $anderer) {
+			if ($anderer->getId() !== $l->getId() && self::normalName($anderer->getName()) === $n) {
+				if ($anderer->getLetzteIban() === $iban) {
+					return false;
+				}
+				$abweichend = true;
+			}
+		}
+		return $abweichend;
 	}
 
 	/** IBAN eines freigegebenen oder bezahlten Belegs als bekannt merken (StatusService). */

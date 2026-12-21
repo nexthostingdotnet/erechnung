@@ -113,6 +113,10 @@ class StatusService {
 				if (preg_match('/^\d{4}-\d{2}-\d{2}$/D', $tag) !== 1 || !checkdate((int)substr($tag, 5, 2), (int)substr($tag, 8, 2), (int)substr($tag, 0, 4))) {
 					throw new StatusFehler('datum_ungueltig');
 				}
+				// „bezahlt am“ liegt nicht in der Zukunft (ein Tag Luft für andere Zeitzonen)
+				if ($tag > gmdate('Y-m-d', $jetzt + 86400)) {
+					throw new StatusFehler('datum_ungueltig');
+				}
 				$b->setBezahltAm($tag);
 				$bezahltNotiz = mb_substr(trim($daten['notiz'] ?? ''), 0, 500);
 				$b->setBezahltNotiz($bezahltNotiz === '' ? null : $bezahltNotiz);
@@ -137,6 +141,11 @@ class StatusService {
 					$b->setBezahltNotiz(null);
 				} elseif ($alt === 'abgelehnt') {
 					$b->setAbgelehntGrund(null);
+					// zurück auf „neu“: Prüfung und Freigabe von vor der Ablehnung gelten nicht mehr (Anzeige, CSV)
+					$b->setGeprueftVon(null);
+					$b->setGeprueftAm(null);
+					$b->setFreigegebenVon(null);
+					$b->setFreigegebenAm(null);
 				}
 				break;
 		}
@@ -145,6 +154,10 @@ class StatusService {
 
 		// Sperre der Prüfkette bis nach dem Commit halten
 		$b = $this->verlauf->gesperrt($a->getId(), function () use ($a, $b, $uid, $aktion, $alt, $neu, $notiz): Beleg {
+			// Zwei gleichzeitige Klicks (z. B. Ablehnen und Freigeben): Der zweite gilt nicht mehr
+			if ($this->belege->finde($b->getId())?->getStatus() !== $alt) {
+				throw new StatusFehler('status');
+			}
 			$this->db->beginTransaction();
 			try {
 				$b = $this->belege->update($b);

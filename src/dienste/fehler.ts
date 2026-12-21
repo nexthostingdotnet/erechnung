@@ -85,6 +85,10 @@ export function fehlerText(code: string): string {
 		return t('erechnung', 'This file is not an e-invoice in a supported format.')
 	case 'zu_gross':
 		return t('erechnung', 'The file is too large (at most 50 MB).')
+	case 'zu_viele':
+		return t('erechnung', 'Too many invoices for one export (at most 5,000). Please choose a shorter period.')
+	case 'zu_gross_server':
+		return t('erechnung', 'The file is larger than this server accepts. An administrator can raise the PHP limits upload_max_filesize and post_max_size.')
 	case 'rolle':
 	case 'verboten':
 		return t('erechnung', 'Your role does not allow this action.')

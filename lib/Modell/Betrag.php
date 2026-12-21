@@ -13,14 +13,19 @@ namespace OCA\ERechnung\Modell;
  */
 final class Betrag {
 	public const SKALA = 10000;
+	/** Summen werden nur bis hierher gebildet; darüber wäre der Wert keine ganze Zahl mehr */
+	public const SUMME_MAX = 4 * 10 ** 18;
 
-	/** "1234.5" → 12345000; null bei leerem oder ungültigem Text. */
+	/**
+	 * "1234.5" → 12345000; null bei leerem oder ungültigem Text. Höchstens 14 Stellen vor dem Komma: Mit 15 passt der
+	 * Wert in Zehntausendsteln nicht mehr in eine ganze Zahl (eine präparierte Rechnung brach damit Ansicht und Eingang ab).
+	 */
 	public static function lies(?string $text): ?int {
 		if ($text === null) {
 			return null;
 		}
 		$t = trim($text);
-		if (preg_match('/^([+-])?(\d{1,15})(?:\.(\d{0,12}))?$/D', $t, $m) !== 1) {
+		if (preg_match('/^([+-])?(\d{1,14})(?:\.(\d{0,12}))?$/D', $t, $m) !== 1) {
 			return null;
 		}
 		$vorz = ($m[1] ?? '') === '-' ? -1 : 1;
@@ -31,6 +36,21 @@ final class Betrag {
 			$vier++;
 		}
 		return $vorz * ($ganz * self::SKALA + $vier);
+	}
+
+	/**
+	 * Von Hand eingegebener Betrag: „1.234,56“, „1,234.56“, „1 234,56“, „1234.5“, auch mit €. Das letzte Trennzeichen mit
+	 * ein oder zwei Ziffern dahinter ist das Komma; mit genau drei Ziffern dahinter trennt es Tausender.
+	 */
+	public static function ausEingabe(string $text): ?int {
+		$t = (string)preg_replace('/[\s\x{00A0}\x{202F}\'’€]|EUR/u', '', $text);
+		if (preg_match('/^([+-]?)(\d{1,3}(?:([.,])\d{3})(?:\3\d{3})*|\d+)(?:([.,])(\d{1,2}))?$/D', $t, $m) !== 1) {
+			return null;
+		}
+		if (($m[3] ?? '') !== '' && ($m[3] === ($m[4] ?? ''))) {
+			return null;
+		}
+		return self::lies($m[1] . str_replace(['.', ','], '', $m[2]) . (($m[5] ?? '') === '' ? '' : '.' . $m[5]));
 	}
 
 	/** 12345000 → "1234.50" (mindestens 2 Nachkommastellen, überflüssige Nullen dahinter weg). */

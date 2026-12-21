@@ -129,11 +129,11 @@ class BelegController extends Controller {
 			}
 		}
 		$filter = ['status' => $status === 'faellig' ? null : $status, 'pruefung' => $pruefung === 'fehler' ? 'fehler' : null, 'suche' => $suche === null ? null : mb_substr($suche, 0, 100), 'von' => ($von === '' ? null : $von), 'bis' => ($bis === '' ? null : $bis), 'lieferant' => $lieferant];
-		$liste = $this->belege->liste($ids, $filter, 200, max(0, $versatz));
 		if ($status === 'faellig') {
-			$grenze = gmdate('Y-m-d', $this->zeit->getTime() + 7 * 86400);
-			$liste = array_values(array_filter($liste, static fn (Beleg $b): bool => in_array($b->getStatus(), ['neu', 'geprueft', 'freigegeben'], true) && $b->getFaelligAm() !== null && $b->getFaelligAm() <= $grenze));
+			// in der Abfrage, nicht danach: sonst fehlen fällige Rechnungen, sobald mehr als 200 neuere Belege da sind
+			$filter['faellig_bis'] = gmdate('Y-m-d', $this->zeit->getTime() + 7 * 86400);
 		}
+		$liste = $this->belege->liste($ids, $filter, 200, max(0, $versatz));
 		return new JSONResponse(['belege' => array_map(static fn (Beleg $b): array => $b->alsListe(), $liste)]);
 	}
 
@@ -232,6 +232,12 @@ class BelegController extends Controller {
 	#[UserRateLimit(limit: 120, period: 600)]
 	#[FrontpageRoute(verb: 'POST', url: '/api/v1/belege/hochladen')]
 	public function hochladen(int $ablage = 0): JSONResponse {
+		// Größer als post_max_size: PHP verwirft alle Felder, auch die Ablage. Ohne diese Zeile hieße es „nicht gefunden“.
+		/** @var array{error?: int, tmp_name?: string, size?: int, name?: string}|null $datei */
+		$datei = $this->request->getUploadedFile('datei');
+		if ($ablage === 0 && $datei === null && (int)$this->request->getHeader('Content-Length') > 0) {
+			return self::fehler('zu_gross_server', Http::STATUS_REQUEST_ENTITY_TOO_LARGE);
+		}
 		$a = $this->ablagen->finde($ablage);
 		if ($a === null || !$this->rechte->darf($this->uid(), $a, 'lesen')) {
 			return self::nichtGefunden();
@@ -239,9 +245,10 @@ class BelegController extends Controller {
 		if (!$this->rechte->darf($this->uid(), $a, 'hochladen')) {
 			return self::verboten('rolle');
 		}
-		/** @var array{error?: int, tmp_name?: string, size?: int, name?: string}|null $datei */
-		$datei = $this->request->getUploadedFile('datei');
 		$tmp = $datei['tmp_name'] ?? '';
+		if (in_array($datei['error'] ?? 0, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) {
+			return self::fehler('zu_gross_server', Http::STATUS_REQUEST_ENTITY_TOO_LARGE);
+		}
 		if (($datei['error'] ?? 1) !== UPLOAD_ERR_OK || $tmp === '' || !is_uploaded_file($tmp)) {
 			return self::fehler('upload');
 		}
@@ -324,7 +331,7 @@ class BelegController extends Controller {
 		}
 		$lieferant = trim($lieferant);
 		$nummer = trim($nummer);
-		$wert = Betrag::lies(str_replace(',', '.', trim($brutto)));
+		$wert = Betrag::ausEingabe($brutto);
 		$ok = static fn (string $t): bool => preg_match('/^\d{4}-\d{2}-\d{2}$/D', $t) === 1 && checkdate((int)substr($t, 5, 2), (int)substr($t, 8, 2), (int)substr($t, 0, 4));
 		if ($lieferant === '' || mb_strlen($lieferant) > 300 || $nummer === '' || mb_strlen($nummer) > 200 || !$ok($datum) || $wert === null || ($faellig !== '' && !$ok($faellig))) {
 			return self::fehler('felder');

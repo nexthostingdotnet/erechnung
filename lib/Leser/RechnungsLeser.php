@@ -74,7 +74,7 @@ class RechnungsLeser {
 			default => null,
 		};
 		$auffaellig = $rechnung === null ? [['code' => 'altes_format', 'stufe' => 'hinweis', 'feld' => null]] : $this->schnellcheck->pruefe($rechnung, $erkennung);
-		return new Gelesen($erkennung, $rechnung, $auffaellig, $x['pdf'], $x['xml'], $doc);
+		return new Gelesen($erkennung, $rechnung, $auffaellig, $x['pdf'], $x['xml'], $doc, $this->schnellcheck->regelstand()->info());
 	}
 
 	/**

@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.5.0 – 2026-12-21
+
+- Rule status: the quick check takes its rules, format versions and dates from a maintained content package (`regelstand`). With Plus, Nexthosting keeps it current without an app update; without Plus the app uses the rule status built into this version.
+- With Plus the quick check also runs 27 rules of XRechnung 3.0 and Peppol (BR-DE, for example buyer reference, seller contact, electronic addresses, payment details) on the fields the app reads. Rules that need a newer app version are skipped and counted, never guessed.
+- Invoices in an outdated format version get a hint, judged at the invoice date, for example "This invoice uses XRechnung 2.3. It was only accepted until 31 Jan 2024; since then XRechnung 3.0 applies." Versions that are not in force yet are marked as well.
+- Invoice view and settings show "Rules as of …, source: Nexthosting", or the built-in date with a hint.
+- Settings: new section "Rule status" with format versions, recent changes and deadlines for e-invoicing (Germany and other EU countries).
+- Required details (number, date, document type, currency, seller, buyer, VAT identifier, invoice lines) are checked as before; with Plus their level can be adjusted by the package.
+- Rule status: outdated format versions are folded away, dates and titles wrap cleanly on phones, and the section updates right after "Update now" and in the free trial without a wrong Plus hint.
+- Quick check: rules that accept one of several fields name all of them. A VAT amount that differs by less than one currency unit is a note instead of a warning (valid under EN 16931, for example rounding per line). Payments to third parties of the XRechnung extension count towards the amount due. Impossible dates such as 2026-13-45 are reported and no longer used for filing.
+- Fixed: an invoice with an extremely large amount stopped the view and the inbox with an internal error.
+- Fixed: invoices uploaded to an inbox by someone other than the owner opened as XML source in Files. They now open as a readable invoice. For invoices already filed, run "Search existing files" once in the settings.
+- On narrow screens the invoice comes right after the status, no longer below the history.
+- Fixed: very long supplier names or invoice numbers pushed amount and status of all invoices out of the list.
+- Inbox list: searching for an amount works (238, 238.00 or 1.234,56). "Due in 7 days" also finds invoices beyond the newest 200.
+- Possible duplicates (same supplier and amount, date within three days) are now shown in the list, in the document and after the upload.
+- The warning about a new IBAN also appears if a supplier with the same name but another VAT ID was paid to a different account before.
+- Approval: two people acting at the same moment can no longer overwrite each other. After a rejection is reset, the earlier check and approval no longer count. "Paid on" cannot be in the future.
+- The history of an inbox records which settings were changed (for example the four-eyes rule).
+- Inbox assistant: a selected person is added even if "Add" was not clicked. If the roles are refused, saving again no longer tries to create a second inbox.
+- Export: more than 5,000 invoices at once are refused with a hint to choose a shorter period. Before, the export was cut off without notice.
+- Entering an amount by hand accepts 1.234,56 and 1,234.56. Files larger than the PHP limits get a clear message instead of "not found".
+
 ## 0.4.2 – 2026-12-20
 
 - Settings: the inboxes come first. A short line at the top shows the licence status (free version, trial until …, Plus active) with a link to the Plus section, which now sits at the end of the page.

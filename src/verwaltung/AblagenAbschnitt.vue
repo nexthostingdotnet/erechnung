@@ -6,7 +6,7 @@
 -->
 <template>
 	<NcSettingsSection :name="t('erechnung', 'Inboxes')"
-		:description="t('erechnung', 'An inbox is a pair of folders: new invoices arrive in the inbox folder, checked invoices are filed in the archive folder. People get roles per inbox.')">
+		:description="t('erechnung', 'An inbox is a pair of folders: new invoices arrive in the inbox folder, recognized invoices are filed in the archive folder right away. People get roles per inbox.')">
 		<p v-if="stand.plaetze.grenze !== null" class="ablagen__dezent" data-test="plaetze">
 			{{ plaetzeText(stand.plaetze) }}
 		</p>

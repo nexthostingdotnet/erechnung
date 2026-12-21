@@ -26,6 +26,7 @@ use OCP\DB\Exception as DbFehler;
 use OCP\EventDispatcher\IEventDispatcher;
 use OCP\Files\File;
 use OCP\Files\Folder;
+use OCP\FilesMetadata\IFilesMetadataManager;
 use Psr\Log\LoggerInterface;
 
 /**
@@ -51,6 +52,8 @@ class Verarbeitung {
 		private IEventDispatcher $events,
 		private LoggerInterface $log,
 		private Zugang $zugang,
+		/** fehlt nur in alten Tests */
+		private ?IFilesMetadataManager $metadaten = null,
 	) {
 	}
 
@@ -186,6 +189,10 @@ class Verarbeitung {
 			throw $e;
 		}
 
+		if ($gelesen !== null && $quelle !== 'ordner' && $uid !== $a->getBesitzerUid()) {
+			$this->erkennungMerken($datei);
+		}
+
 		// Datei an ihren Platz
 		try {
 			if ($b->getStatus() === 'dublette') {
@@ -202,6 +209,19 @@ class Verarbeitung {
 		$this->verlauf->schreibe($a->getId(), $b->getId(), $uid, $b->getStatus() === 'dublette' ? 'dublette' : 'eingang', null, $b->getStatus(), $quelle);
 		$this->events->dispatchTyped(new BelegGeaendert($a, $b, $uid, $b->getStatus() === 'dublette' ? 'dublette' : 'eingang', null, $b->getStatus()));
 		return $b;
+	}
+
+	/**
+	 * Erkennung als Datei-Metadaten merken, damit ein Klick in Dateien die lesbare Rechnung öffnet. Nextcloud meldet
+	 * geschriebene Dateien nur im Konto des angemeldeten Nutzers: Lädt jemand anderes als der Besitzer hoch, lief der
+	 * MetadatenListener nie, und die abgelegte Rechnung öffnete sich als XML-Quelltext.
+	 */
+	private function erkennungMerken(File $datei): void {
+		try {
+			$this->metadaten?->refreshMetadata($datei);
+		} catch (\Throwable $e) {
+			$this->log->warning('E-Rechnung: Erkennung für Datei {id} nicht gemerkt', ['id' => $datei->getId(), 'exception' => $e]);
+		}
 	}
 
 	/** Datei nach Muster in die Ablage verschieben und sperren. */
@@ -255,7 +275,7 @@ class Verarbeitung {
 		if ($l !== null) {
 			$b->setLieferantId($l->getId());
 			// Sicherheit-6 Nr. 135: nur vergleichen; gemerkt wird die IBAN erst bei Freigabe oder „bezahlt“ (StatusService)
-			$b->setIbanNeu($this->lieferanten->ibanNeu($l, $b->getIban()) ? 1 : 0);
+			$b->setIbanNeu($this->lieferanten->ibanNeu($l, $b->getIban(), $v['name']) ? 1 : 0);
 		}
 	}
 
@@ -273,7 +293,8 @@ class Verarbeitung {
 	}
 
 	private static function datum(?string $s): ?string {
-		return $s !== null && preg_match('/^\d{4}-\d{2}-\d{2}$/D', $s) === 1 ? $s : null;
+		// nur echte Kalendertage: „2026-13-45“ landete sonst als Datum in Liste, Export und Ablageordner
+		return $s !== null && preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $s, $m) === 1 && checkdate((int)$m[2], (int)$m[3], (int)$m[1]) ? $s : null;
 	}
 
 	private static function geld(?string $s): ?string {

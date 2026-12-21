@@ -38,8 +38,9 @@
 					<th scope="col" class="zahl">
 						{{ t('erechnung', 'Gross') }}
 					</th>
-					<th scope="col">
-						{{ t('erechnung', 'Check') }}
+					<!-- nicht nur „Prüfung“: Der Status heißt auch „Geprüft“ (Person), hier geht es um die Norm -->
+					<th scope="col" class="eingang__umbruch">
+						{{ t('erechnung', 'Check (EN 16931)') }}
 					</th>
 					<th scope="col">
 						{{ t('erechnung', 'Status') }}
@@ -63,13 +64,17 @@
 						{{ tagAusZeit(b.eingegangen_am) }}
 					</td>
 					<td :data-label="t('erechnung', 'Supplier')" class="eingang__lieferant">
-						<a :href="link(b)" data-test="oeffnen" @click.prevent="emit('oeffnen', b.id)">
+						<a :href="link(b)"
+							class="eingang__kurz"
+							:title="b.lieferant ?? undefined"
+							data-test="oeffnen"
+							@click.prevent="emit('oeffnen', b.id)">
 							{{ b.lieferant || t('erechnung', 'Unknown supplier') }}
 						</a>
 						<span v-if="b.art === 'sonstig'" class="eingang__klein">{{ t('erechnung', 'No e-invoice data') }}</span>
 					</td>
-					<td :data-label="t('erechnung', 'Number')">
-						{{ b.nummer }}
+					<td :data-label="t('erechnung', 'Number')" class="eingang__nummer">
+						<span class="eingang__kurz" :title="b.nummer ?? undefined">{{ b.nummer }}</span>
 					</td>
 					<td :data-label="t('erechnung', 'Date')">
 						{{ datum(b.datum) }}
@@ -80,15 +85,18 @@
 					<td :data-label="t('erechnung', 'Gross')" class="zahl">
 						{{ geld(b.brutto, b.waehrung) }}
 					</td>
-					<td :data-label="t('erechnung', 'Check')">
+					<td :data-label="t('erechnung', 'Check (EN 16931)')">
 						<span class="marke" :class="'marke--' + pruefSchild(b.pruef_ergebnis).typ">{{ pruefSchild(b.pruef_ergebnis).text }}</span>
 					</td>
 					<td :data-label="t('erechnung', 'Status')">
-						<span class="marke" :class="'marke--status-' + b.status">{{ statusText(b.status) }}</span>
-						<span v-if="b.iban_neu" class="eingang__klein eingang__warnung">{{ t('erechnung', 'New IBAN') }}</span>
+						<div>
+							<span class="marke" :class="'marke--status-' + b.status">{{ statusText(b.status) }}</span>
+							<span v-if="b.iban_neu" class="eingang__klein eingang__warnung">{{ t('erechnung', 'New IBAN') }}</span>
+							<span v-if="b.dublette_art === 'moeglich' && ['neu', 'geprueft', 'freigegeben'].includes(b.status)" class="eingang__klein eingang__warnung" data-test="moeglich-doppelt">{{ t('erechnung', 'Possible duplicate') }}</span>
+						</div>
 					</td>
 					<td v-if="mitAblage" :data-label="t('erechnung', 'Inbox')">
-						{{ ablageName(b.ablage_id) }}
+						<span class="eingang__kurz" :title="ablageName(b.ablage_id)">{{ ablageName(b.ablage_id) }}</span>
 					</td>
 				</tr>
 			</tbody>
@@ -190,6 +198,28 @@ function faelligBald(b: BelegListe): boolean {
 
 	&__wahl {
 		width: 44px;
+	}
+
+	/* Fremde Angaben: Ein überlanger Name oder eine überlange Nummer schob sonst Betrag und Status aller Zeilen aus dem Bild */
+	&__kurz {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		overflow: hidden;
+		overflow-wrap: anywhere;
+		white-space: normal; /* Nextcloud setzt für Tabellen nowrap */
+	}
+
+	&__tabelle th.eingang__umbruch {
+		white-space: normal;
+	}
+
+	&__nummer {
+		min-width: 9em;
+	}
+
+	&__lieferant {
+		min-width: 12em;
 	}
 
 	&__lieferant a {

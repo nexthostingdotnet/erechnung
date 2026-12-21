@@ -121,6 +121,7 @@ class AblageService {
 	 * @throws EingabeFehler
 	 */
 	public function aendern(Ablage $a, array $d, string $uid): Ablage {
+		$vorher = self::regelText($a);
 		if (isset($d['name'])) {
 			$name = trim((string)$d['name']);
 			if ($name === '' || mb_strlen($name) > 200) {
@@ -131,8 +132,27 @@ class AblageService {
 		$this->regeln($a, $d);
 		$a = $this->ablagen->update($a);
 		$this->ablagen->vergessen();
-		$this->verlauf->schreibe($a->getId(), null, $uid, 'ablage_geaendert');
+		// Was sich geändert hat, steht im Verlauf: Wer die Vier-Augen-Regel kurz abschaltet, hinterlässt eine Spur
+		$aus = [];
+		foreach (self::regelText($a) as $k => $w) {
+			if ($w !== $vorher[$k]) {
+				$aus[] = $k . ': ' . $vorher[$k] . ' → ' . $w;
+			}
+		}
+		$this->verlauf->schreibe($a->getId(), null, $uid, 'ablage_geaendert', null, null, $aus === [] ? null : implode('; ', $aus));
 		return $a;
+	}
+
+	/** @return array<string, string> */
+	private static function regelText(Ablage $a): array {
+		return [
+			'name' => $a->getName(),
+			'muster' => $a->getMuster(),
+			'frist_jahre' => (string)$a->getFristJahre(),
+			'vier_augen' => (string)$a->getVierAugen(),
+			'auto_pruefung' => (string)$a->getAutoPruefung(),
+			'sperre_aktiv' => (string)$a->getSperreAktiv(),
+		];
 	}
 
 	/** @throws EingabeFehler */

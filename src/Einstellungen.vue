@@ -38,6 +38,8 @@
 				:avv-laeuft="stand.pruefdienst.avv_laeuft === true"
 				@geaendert="laden" />
 
+			<RegelstandAbschnitt v-if="stand.regelstand" :regelstand="stand.regelstand" :plus="stand.plus.inhalte ?? stand.plus.pruefdienst" />
+
 			<NcSettingsSection :name="t('erechnung', 'Existing files')"
 				:description="t('erechnung', 'E-invoices are recognized when they are uploaded. Files that were already there before the app was installed can be searched once in the background. This only marks them as e-invoices in Files; nothing is moved.')">
 				<NcButton :disabled="scanLaeuft || scanGestartet" data-test="scan" @click="scannen">
@@ -62,17 +64,18 @@
 import type { AdminStand } from './dienste/typen.ts'
 
 import { t } from './dienste/l10n.ts'
-import { nextTick, onMounted, ref } from 'vue'
+import { nextTick, onMounted, ref, watch } from 'vue'
 import NcButton from '@nextcloud/vue/components/NcButton'
 import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
 import NcNoteCard from '@nextcloud/vue/components/NcNoteCard'
 import NcSettingsSection from '@nextcloud/vue/components/NcSettingsSection'
 import PlusKurzstatus from './lizenz/PlusKurzstatus.vue'
 import PlusSeite from './lizenz/PlusSeite.vue'
-import { beiPlusWechsel } from './lizenz/plusWechsel.ts'
+import { usePlus } from './lizenz/usePlus.ts'
 import PlusHinweis from './teile/PlusHinweis.vue'
 import AblagenAbschnitt from './verwaltung/AblagenAbschnitt.vue'
 import PruefdienstAbschnitt from './verwaltung/PruefdienstAbschnitt.vue'
+import RegelstandAbschnitt from './verwaltung/RegelstandAbschnitt.vue'
 import SperrenAbschnitt from './verwaltung/SperrenAbschnitt.vue'
 import { fehlerAus, holen, senden } from './dienste/api.ts'
 import { fehlerText } from './dienste/fehler.ts'
@@ -124,8 +127,10 @@ onMounted(async () => {
 	await zuEingaengen()
 })
 // Test gestartet, Schlüssel eingegeben oder Plan gewechselt: Eingänge, Plätze und gesperrte Knöpfe ohne Neuladen
-// angleichen (Prüfbericht 20.12., W06)
-beiPlusWechsel(() => { laden() })
+// angleichen (Prüfbericht 20.12., W06). Jede Aktion der Plus-Seite zählt, auch „Jetzt aktualisieren“: Der Regelstand
+// zeigte sonst bis zum Neuladen die alten Regeln.
+const { stand: plusStand } = usePlus()
+watch(plusStand, () => { laden() })
 </script>
 
 <style scoped>

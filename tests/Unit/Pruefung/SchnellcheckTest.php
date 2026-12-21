@@ -39,6 +39,42 @@ class SchnellcheckTest extends TestCase {
 		self::assertSame([], self::codes(self::gut()));
 	}
 
+	/** Rundung je Position: unter einer Währungseinheit nach EN 16931 gültig (BR-CO-17), darum nur ein Hinweis. */
+	public function testKleineSteuerabweichungIstNurHinweis(): void {
+		$r = self::gut();
+		$r->steuern[0]['betrag'] = '38.05';
+		$r->summen['steuer'] = '38.05';
+		$r->summen['brutto'] = '238.05';
+		$r->summen['zahlbetrag'] = '238.05';
+		$a = (new Schnellcheck())->pruefe($r, self::erk());
+		self::assertSame([['code' => 'steuer_zeile', 'stufe' => 'hinweis', 'feld' => 'BT-117', 'soll' => '38.00', 'ist' => '38.05']], $a);
+	}
+
+	/** Zahlungen an Dritte (XRechnung Extension, BG-DEX-09) gehören zum Zahlbetrag. */
+	public function testZahlungenAnDritte(): void {
+		$xml = str_replace(['  <cac:TaxTotal>', '<cbc:PayableAmount currencyID="EUR">238.00'], ['  <cac:PrepaidPayment><cbc:ID>x</cbc:ID><cbc:PaidAmount currencyID="EUR">19.96</cbc:PaidAmount></cac:PrepaidPayment>
+  <cac:TaxTotal>', '<cbc:PayableAmount currencyID="EUR">257.96'], (string)file_get_contents(dirname(__DIR__, 2) . '/daten/ubl-einfach.xml'));
+		self::assertSame([], RechnungsLeserTest::leser()->lies($xml)->auffaellig);
+	}
+
+	/** Präparierte Beträge brechen die Prüfung nicht ab (Überlauf beim Aufsummieren). */
+	public function testRiesigeBetraegeBrechenNichtAb(): void {
+		$r = self::gut();
+		$p = $r->positionen[0];
+		$p['netto'] = '99999999999999.99';
+		$r->positionen = array_fill(0, 20, $p);
+		$st = $r->steuern[0];
+		$st['basis'] = $st['betrag'] = $st['satz'] = '99999999999999.99';
+		$r->steuern = array_fill(0, 20, $st);
+		self::assertNotContains('summe_positionen', self::codes($r));
+	}
+
+	public function testUnmoeglichesDatum(): void {
+		$r = self::gut();
+		$r->datum = '2026-13-45';
+		self::assertContains('datum_ungueltig', self::codes($r));
+	}
+
 	/** @return array<string, array{\Closure(Rechnung): void, string}> */
 	public static function faelle(): array {
 		return [

@@ -57,7 +57,7 @@ class Application extends App implements IBootstrap {
 		$context->registerServiceAlias(FunktionenQuelle::class, Funktionen::class);
 		$context->registerServiceAlias(HinweisQuelle::class, Hinweise::class);
 		$context->registerServiceAlias(DiagnoseQuelle::class, AppDiagnose::class);
-		// gepflegte Codelisten vom Lizenzserver (SCHNITTSTELLE 3.15)
+		// gepflegte Codelisten und Regelstand vom Lizenzserver (SCHNITTSTELLE 3.15)
 		$context->registerServiceAlias(InhaltQuelle::class, GepflegteInhalte::class);
 		$context->registerNotifierService(Notifier::class);
 		// #[Plus(…)] an Controller-Methoden serverseitig durchsetzen (403 plus_noetig)

@@ -136,7 +136,7 @@ async function hochladenAlle(dateien: File[]): Promise<void> {
 			if (a.beleg === null) {
 				e.stand = 'hinweis'
 				e.text = t('erechnung', 'No invoice found. The file was put into the folder “{ordner}”.', { ordner: NICHT_ERKANNT })
-			} else if (a.beleg.status === 'dublette') {
+			} else if (a.beleg.status === 'dublette' || a.beleg.dublette_art === 'moeglich') {
 				e.stand = 'hinweis'
 				e.text = t('erechnung', 'Received, possibly a duplicate.')
 				neu++

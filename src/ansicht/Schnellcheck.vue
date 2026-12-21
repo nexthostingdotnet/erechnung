@@ -2,7 +2,8 @@
   - SPDX-FileCopyrightText: 2026 Friedl & Friedl GbR (Nexthosting)
   - SPDX-License-Identifier: AGPL-3.0-or-later
   -
-  - Ergebnis des lokalen Schnellchecks (gratis, ohne Kontakt nach außen). Heißt nie „gültig“.
+  - Ergebnis des lokalen Schnellchecks (gratis, ohne Kontakt nach außen). Heißt nie „gültig“. Darunter der Regelstand
+  - (eingebaut oder Paket vom Lizenzserver) mit Datum.
 -->
 <template>
 	<section class="schnellcheck" :aria-labelledby="kopfId">
@@ -11,6 +12,9 @@
 		</h3>
 		<p class="schnellcheck__hinweis">
 			{{ t('erechnung', 'Local plausibility check, not a standard validation.') }}
+		</p>
+		<p v-if="regelstand" class="schnellcheck__hinweis" data-test="regelstand">
+			{{ regelstandZeile(regelstand, plus ?? false) }}
 		</p>
 		<p v-if="auffaellig.length === 0" data-test="schnellcheck-leer">
 			{{ t('erechnung', 'No issues found.') }}
@@ -26,16 +30,21 @@
 </template>
 
 <script setup lang="ts">
-import type { Auffaelligkeit } from '../dienste/typen.ts'
+import type { Auffaelligkeit, RegelstandInfo } from '../dienste/typen.ts'
 
 import { t } from '../dienste/l10n.ts'
 import { useId } from 'vue'
 import { useFeldnummern } from './feldnummern.ts'
 import { auffaelligText } from '../dienste/texte.ts'
+import { regelstandZeile } from '../dienste/regelstand.ts'
 
 defineProps<{
 	auffaellig: Auffaelligkeit[]
 	waehrung: string | null
+	/** Herkunft und Datum der Regeln (fehlt bei gespeicherten Ergebnissen) */
+	regelstand?: RegelstandInfo | null
+	/** Plus mit Prüfdienst vorhanden: dann kommt der aktuelle Stand im Hintergrund */
+	plus?: boolean
 }>()
 
 const kopfId = useId()
@@ -68,7 +77,7 @@ const nummern = useFeldnummern()
 	}
 
 	li.schnellcheck__warnung {
-		border-inline-start-color: var(--color-warning);
+		border-inline-start-color: var(--color-element-warning, var(--color-warning));
 	}
 
 	&__stufe {

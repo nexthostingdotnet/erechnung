@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace OCA\ERechnung\Db;
 
+use OCA\ERechnung\Modell\Betrag;
 use OCP\DB\QueryBuilder\IQueryBuilder;
 use OCP\IDBConnection;
 
@@ -68,7 +69,7 @@ class BelegMapper extends Mapper {
 
 	/**
 	 * @param list<int> $ablagen
-	 * @param array{status?: ?string, pruefung?: ?string, lieferant?: ?int, von?: ?string, bis?: ?string, suche?: ?string} $filter
+	 * @param array{status?: ?string, pruefung?: ?string, lieferant?: ?int, von?: ?string, bis?: ?string, suche?: ?string, faellig_bis?: ?string} $filter
 	 * @return list<Beleg>
 	 */
 	public function liste(array $ablagen, array $filter, int $grenze = 200, int $versatz = 0): array {
@@ -97,13 +98,26 @@ class BelegMapper extends Mapper {
 		if ($bis !== null) {
 			$qb->andWhere($qb->expr()->lte('rechnungsdatum', $qb->createNamedParameter($bis)));
 		}
+		$faelligBis = $filter['faellig_bis'] ?? null;
+		if ($faelligBis !== null) {
+			$qb->andWhere($qb->expr()->in('status', $qb->createNamedParameter(['neu', 'geprueft', 'freigegeben'], IQueryBuilder::PARAM_STR_ARRAY)))
+				->andWhere($qb->expr()->isNotNull('faellig_am'))
+				->andWhere($qb->expr()->lte('faellig_am', $qb->createNamedParameter($faelligBis)));
+		}
 		$suche = trim($filter['suche'] ?? '');
 		if ($suche !== '') {
 			$muster = '%' . $this->db->escapeLikeParameter(mb_strtolower($suche)) . '%';
-			$qb->andWhere($qb->expr()->orX(
+			$oder = [
 				$qb->expr()->iLike('lieferant_name', $qb->createNamedParameter($muster)),
 				$qb->expr()->iLike('rechnungsnr', $qb->createNamedParameter($muster)),
-			));
+			];
+			// Betrag („238“, „1.234,56“): genau dieser Brutto- oder Zahlbetrag
+			$betrag = Betrag::ausEingabe($suche);
+			if ($betrag !== null) {
+				$oder[] = $qb->expr()->eq('brutto', $qb->createNamedParameter(Betrag::zweiStellen($betrag)));
+				$oder[] = $qb->expr()->eq('zahlbetrag', $qb->createNamedParameter(Betrag::zweiStellen($betrag)));
+			}
+			$qb->andWhere($qb->expr()->orX(...$oder));
 		}
 		$qb->orderBy('eingegangen_am', 'DESC')->addOrderBy('id', 'DESC')
 			->setMaxResults(max(1, min(500, $grenze)))->setFirstResult(max(0, $versatz));

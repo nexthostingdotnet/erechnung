@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace OCA\ERechnung\Leser;
 
+use OCA\ERechnung\Modell\Betrag;
 use OCA\ERechnung\Modell\Rechnung;
 
 /**
@@ -140,6 +141,14 @@ final class UblLeser extends LeserBasis {
 			$r->summen['vorausbezahlt'] = $this->b('cbc:PrepaidAmount', $s);
 			$r->summen['rundung'] = $this->b('cbc:PayableRoundingAmount', $s);
 			$r->summen['zahlbetrag'] = $this->b('cbc:PayableAmount', $s);
+		}
+		// XRechnung Extension, BG-DEX-09: Zahlungen an Dritte (BT-DEX-002) sind im Zahlbetrag enthalten
+		foreach ($this->x->elemente('cac:PrepaidPayment', $w) as $pp) {
+			$r->drittzahlungen += Betrag::lies($this->b('cbc:PaidAmount', $pp)) ?? 0;
+			if (abs($r->drittzahlungen) > Betrag::SUMME_MAX) {
+				$r->drittzahlungen = 0;
+				break;
+			}
 		}
 
 		$zeilen = $this->x->elemente($gs ? 'cac:CreditNoteLine' : 'cac:InvoiceLine', $w);

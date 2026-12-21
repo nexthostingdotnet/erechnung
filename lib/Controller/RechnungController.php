@@ -166,6 +166,7 @@ class RechnungController extends Controller {
 			'erkennung' => $g->erkennung->alsArray($g->ausPdf) + ['nur_buchungshilfe' => $g->erkennung->nurBuchungshilfe(), 'eingeschraenkt' => $g->erkennung->eingeschraenkt()],
 			'rechnung' => $g->rechnung?->alsArray(),
 			'auffaellig' => $g->auffaellig,
+			'regelstand' => $g->regelstand,
 			'xml' => strlen($g->xml) <= self::MAX_ROH ? $g->xml : null,
 			'xml_sha256' => hash('sha256', $g->xml),
 		];

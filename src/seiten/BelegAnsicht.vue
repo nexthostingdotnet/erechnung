@@ -85,7 +85,7 @@
 						{{ t('erechnung', 'This supplier uses a new IBAN. Confirm it with the supplier before paying.') }}
 					</NcNoteCard>
 
-					<NcNoteCard v-if="a.beleg.status === 'dublette'" type="warning" data-test="doppel-hinweis">
+					<NcNoteCard v-if="doppelHinweis" type="warning" data-test="doppel-hinweis">
 						<p>{{ t('erechnung', 'This may be a duplicate of an invoice that is already in the inbox.') }}</p>
 						<p v-if="a.original">
 							<a :href="link(a.original.id)"
@@ -262,6 +262,12 @@ const sichtbareAktionen = computed(() => {
 		.filter((x) => x.sicht !== 'versteckt')
 })
 
+/** Doppel, das auf eine Entscheidung wartet, oder „möglicherweise doppelt“ (gleicher Lieferant und Betrag, Datum ±3 Tage) */
+const doppelHinweis = computed(() => {
+	const b = a.value?.beleg
+	return b !== undefined && (b.status === 'dublette' || (b.dublette_art === 'moeglich' && ['neu', 'geprueft', 'freigegeben'].includes(b.status)))
+})
+
 const ohnePlus = computed(() => a.value !== null && Object.values(a.value.aktionen).some((m) => m.grund === 'plus') && sichtbareAktionen.value.some((x) => x.sicht === 'gesperrt'))
 
 const grundBeschreibung = computed(() => {
@@ -436,6 +442,10 @@ onMounted(() => zurueckKnopf.value?.$el?.focus())
 		gap: 2px 12px;
 		margin: 8px 0;
 
+		&:empty {
+			display: none;
+		}
+
 		dt {
 			color: var(--color-text-maxcontrast);
 		}
@@ -459,8 +469,9 @@ onMounted(() => zurueckKnopf.value?.$el?.focus())
 		margin: 0 0 6px;
 	}
 
+	/* wie die Links der Plus-Hinweise: auf den gelben Karten war Blau im dunklen Design kaum lesbar */
 	&__link {
-		color: var(--color-primary-element);
+		color: var(--color-main-text);
 		text-decoration: underline;
 	}
 
@@ -499,9 +510,17 @@ onMounted(() => zurueckKnopf.value?.$el?.focus())
 		grid-template-columns: minmax(0, 1fr);
 	}
 
+	/* Schmal: erst Status und Knöpfe, dann die Rechnung, dann Prüfung und Verlauf (die Rechnung lag sonst unter dem Verlauf) */
 	.beleg__leiste {
-		position: static;
-		order: -1;
+		display: contents;
+	}
+
+	.beleg__leiste > .beleg__block {
+		order: 1;
+
+		&:first-child {
+			order: -1;
+		}
 	}
 }
 </style>

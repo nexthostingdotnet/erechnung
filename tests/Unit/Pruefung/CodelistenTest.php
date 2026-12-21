@@ -68,7 +68,7 @@ class CodelistenTest extends TestCase {
 
 	public function testPaketDesLizenzserversIstGueltig(): void {
 		$q = new GepflegteInhalte();
-		self::assertSame(['codelisten' => 'pruefdienst'], $q->inhaltPakete());
+		self::assertSame(['codelisten' => 'pruefdienst', 'regelstand' => 'pruefdienst'], $q->inhaltPakete());
 		self::assertTrue($q->inhaltPruefen('codelisten', self::paket()));
 		self::assertFalse($q->inhaltPruefen('laenderprofile', self::paket()));
 	}

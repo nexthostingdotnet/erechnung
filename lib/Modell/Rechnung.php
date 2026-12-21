@@ -66,6 +66,8 @@ final class Rechnung {
 	public array $steuern = [];
 	/** @var Summen BG-22 */
 	public array $summen;
+	/** Zahlungen an Dritte (XRechnung Extension, BG-DEX-09) in Zehntausendsteln, nur für die Rechenprobe */
+	public int $drittzahlungen = 0;
 	/** @var list<Position> BG-25 */
 	public array $positionen = [];
 	public bool $positionenGekuerzt = false;

@@ -189,11 +189,11 @@ function stufeText(stufe: string): string {
 	}
 
 	li.pruefbericht__fehler {
-		border-inline-start-color: var(--color-error);
+		border-inline-start-color: var(--color-element-error, var(--color-error));
 	}
 
 	li.pruefbericht__warnung {
-		border-inline-start-color: var(--color-warning);
+		border-inline-start-color: var(--color-element-warning, var(--color-warning));
 	}
 
 	&__stufe {

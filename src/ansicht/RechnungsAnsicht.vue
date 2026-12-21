@@ -52,6 +52,10 @@
 				<NcNoteCard v-if="antwort.erkennung.eingeschraenkt" type="info">
 					{{ t('erechnung', 'Old format (ZUGFeRD 1.0). Only limited display is possible.') }}
 				</NcNoteCard>
+				<!-- Bei offenem Schnellcheck steht derselbe Satz schon dort -->
+				<NcNoteCard v-if="versionHinweis && !schnellcheckOffen" :type="versionHinweis.stufe === 'warnung' ? 'warning' : 'info'" data-test="version-hinweis">
+					{{ auffaelligText(versionHinweis, null) }}
+				</NcNoteCard>
 
 				<div v-if="beleg" class="erechnung-ansicht__eingang nicht-drucken" data-test="eingang-leiste">
 					<span>{{ t('erechnung', 'In the inbox: status {status}', { status: statusText(beleg.status) }) }}</span>
@@ -97,7 +101,10 @@
 				</template>
 
 				<div v-show="schnellcheckOffen" :id="schnellcheckId" class="erechnung-ansicht__schnellcheck">
-					<Schnellcheck :auffaellig="antwort.auffaellig" :waehrung="r?.waehrung ?? null" />
+					<Schnellcheck :auffaellig="antwort.auffaellig"
+						:waehrung="r?.waehrung ?? null"
+						:regelstand="antwort.regelstand ?? null"
+						:plus="plus.hat('pruefdienst')" />
 				</div>
 			</header>
 
@@ -172,7 +179,7 @@ import { apiUrl, fehlerAus, holen, senden } from '../dienste/api.ts'
 import { belegtyp } from '../dienste/codes.ts'
 import { fehlerText as allgemeinFehler, keineRechnungText } from '../dienste/fehler.ts'
 import { datum, geld } from '../dienste/format.ts'
-import { formatSchild, statusText } from '../dienste/texte.ts'
+import { auffaelligText, formatSchild, statusText } from '../dienste/texte.ts'
 
 const props = defineProps<{
 	/** Datei-ID (Nextcloud fileid). */
@@ -238,6 +245,9 @@ const titel = computed(() => {
 	const typ = r.value?.belegtyp ? belegtyp(r.value.belegtyp) : t('erechnung', 'E-invoice')
 	return r.value?.nummer ? typ + ' ' + r.value.nummer : typ
 })
+
+/** Rechnung in einer Version, die am Rechnungsdatum nicht (mehr) galt: gut sichtbar im Kopf, nicht nur im Schnellcheck */
+const versionHinweis = computed(() => antwort.value?.auffaellig.find((a) => a.code === 'version_veraltet' || a.code === 'version_neu') ?? null)
 
 const anzahlWarnungen = computed(() => antwort.value?.auffaellig.filter((a) => a.stufe === 'warnung').length ?? 0)
 

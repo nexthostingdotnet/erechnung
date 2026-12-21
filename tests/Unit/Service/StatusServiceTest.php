@@ -36,10 +36,13 @@ class StatusServiceTest extends TestCase {
 	private bool $dateiDa = true;
 	private LieferantMapper&MockObject $lieferanten;
 	private ?Lieferant $lieferant = null;
+	/** Status des Belegs in der Datenbank, wenn die Sperre erreicht ist */
+	private ?string $inDatenbank = null;
 
 	private function dienst(): StatusService {
 		$belege = $this->createMock(BelegMapper::class);
 		$belege->method('update')->willReturnArgument(0);
+		$belege->method('finde')->willReturnCallback(fn (int $id): ?Beleg => $this->inDatenbank === null ? null : self::beleg($this->inDatenbank));
 		$verlauf = $this->createMock(VerlaufService::class);
 		$verlauf->method('gesperrt')->willReturnCallback(static fn (int $id, callable $f): mixed => $f());
 		$rechte = $this->createMock(Rechte::class);
@@ -65,6 +68,13 @@ class StatusServiceTest extends TestCase {
 			$this->createMock(IEventDispatcher::class), $ordner, new LieferantService($this->lieferanten));
 	}
 
+	/** @param array<string, string> $daten */
+	private function wechsle(string $status, string $aktion, array $daten = [], ?Beleg $b = null): Beleg {
+		$d = $this->dienst();
+		$this->inDatenbank = $status;
+		return $d->wechsle('lea', self::ablage(), $b ?? self::beleg($status), $aktion, $daten);
+	}
+
 	private static function ablage(): Ablage {
 		$a = new Ablage();
 		$a->setId(3);
@@ -85,8 +95,57 @@ class StatusServiceTest extends TestCase {
 	}
 
 	public function testUnveraenderteDateiDarfWeiter(): void {
-		$b = $this->dienst()->wechsle('lea', self::ablage(), self::beleg('neu'), 'pruefen');
+		$b = $this->wechsle('neu', 'pruefen');
 		self::assertSame('geprueft', $b->getStatus());
+	}
+
+	/** Zwei gleichzeitige Klicks: Inzwischen hat jemand abgelehnt, die Freigabe gilt nicht mehr. */
+	public function testGleichzeitigerWechselWirdAbgelehnt(): void {
+		$d = $this->dienst();
+		$this->inDatenbank = 'abgelehnt';
+		$this->expectExceptionObject(new StatusFehler('status'));
+		$d->wechsle('lea', self::ablage(), self::beleg('geprueft'), 'freigeben');
+	}
+
+	/** Nach Ablehnen und Zurücksetzen gelten alte Prüfung und Freigabe nicht mehr (Anzeige und CSV). */
+	public function testZurueckNachAblehnungLoeschtPruefungUndFreigabe(): void {
+		$b = self::beleg('abgelehnt');
+		$b->setGeprueftVon('lea');
+		$b->setGeprueftAm(1);
+		$b->setFreigegebenVon('tom');
+		$b->setFreigegebenAm(2);
+		$b->setAbgelehntGrund('falsch');
+		$b = $this->wechsle('abgelehnt', 'zurueck', ['grund' => 'doch richtig'], $b);
+		self::assertSame('neu', $b->getStatus());
+		self::assertNull($b->getGeprueftVon());
+		self::assertNull($b->getGeprueftAm());
+		self::assertNull($b->getFreigegebenVon());
+		self::assertNull($b->getFreigegebenAm());
+		self::assertNull($b->getAbgelehntGrund());
+	}
+
+	public function testBezahltNichtInDerZukunft(): void {
+		$this->expectExceptionObject(new StatusFehler('datum_ungueltig'));
+		$this->wechsle('freigegeben', 'bezahlt', ['bezahlt_am' => '9999-12-31']);
+	}
+
+	/** Fälschung mit anderer USt-ID, aber dem Namen eines bekannten Lieferanten: trotzdem warnen. */
+	public function testNeueIbanUnterBekanntemNamen(): void {
+		$bekannt = new Lieferant();
+		$bekannt->setId(5);
+		$bekannt->setAblageId(3);
+		$bekannt->setName('Muster Lieferant GmbH');
+		$bekannt->setLetzteIban('DE02120300000000202051');
+		$neu = new Lieferant();
+		$neu->setId(6);
+		$neu->setAblageId(3);
+		$neu->setName('MUSTER Lieferant');
+		$m = $this->createMock(LieferantMapper::class);
+		$m->method('mitIban')->willReturn([$bekannt]);
+		$s = new LieferantService($m);
+		self::assertTrue($s->ibanNeu($neu, 'DE89370400440532013000'), 'gleicher Name, andere IBAN');
+		self::assertFalse($s->ibanNeu($neu, 'DE02120300000000202051'), 'gleicher Name, bekannte IBAN');
+		self::assertFalse($s->ibanNeu($neu, 'DE89370400440532013000', 'Ganz Andere AG'), 'anderer Name');
 	}
 
 	/** Angriff: guter Inhalt geprüft, danach unter derselben Datei-ID überschrieben (andere IBAN). */
@@ -111,7 +170,7 @@ class StatusServiceTest extends TestCase {
 	/** Eine veränderte Rechnung muss sich trotzdem ablehnen lassen. */
 	public function testAblehnenGehtAuchBeiVeraenderterDatei(): void {
 		$this->dateiInhalt = 'anders';
-		$b = $this->dienst()->wechsle('lea', self::ablage(), self::beleg('geprueft'), 'ablehnen', ['grund' => 'Datei verändert']);
+		$b = $this->wechsle('geprueft', 'ablehnen', ['grund' => 'Datei verändert']);
 		self::assertSame('abgelehnt', $b->getStatus());
 	}
 
@@ -123,6 +182,7 @@ class StatusServiceTest extends TestCase {
 		$this->lieferant = $l;
 		$d = $this->dienst();
 		$this->lieferanten->expects(self::never())->method('update');
+		$this->inDatenbank = 'neu';
 		$d->wechsle('lea', self::ablage(), self::beleg('neu'), 'pruefen');
 		self::assertSame('DE89370400440532013000', $l->getLetzteIban(), 'Prüfen merkt nichts');
 	}
@@ -134,6 +194,7 @@ class StatusServiceTest extends TestCase {
 		$this->lieferant = $l;
 		$d = $this->dienst();
 		$this->lieferanten->expects(self::once())->method('update')->with($l);
+		$this->inDatenbank = 'geprueft';
 		$d->wechsle('lea', self::ablage(), self::beleg('geprueft'), 'freigeben');
 		self::assertSame('DE02120300000000202051', $l->getLetzteIban());
 	}

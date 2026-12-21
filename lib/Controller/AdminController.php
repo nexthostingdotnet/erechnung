@@ -25,6 +25,7 @@ use OCA\ERechnung\Lizenz\Lizenz;
 use OCA\ERechnung\Lizenz\Plus;
 use OCA\ERechnung\Pruefung\AvvSpeicher;
 use OCA\ERechnung\Pruefung\DienstClient;
+use OCA\ERechnung\Pruefung\Regelstand;
 use OCA\ERechnung\Pruefung\Zugang;
 use OCA\ERechnung\Service\AblageService;
 use OCA\ERechnung\Service\Anzeigenamen;
@@ -87,6 +88,7 @@ class AdminController extends Controller {
 		private Zugang $zugang,
 		private Anzeigenamen $namen,
 		private AvvSpeicher $avvSpeicher,
+		private Regelstand $regelstand,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -106,12 +108,16 @@ class AdminController extends Controller {
 		$grenze = $this->lizenz->plaetze();
 		return new JSONResponse([
 			'ablagen' => $ablagen,
-			'plus' => ['eingang' => $this->lizenz->hat('eingang'), 'pruefdienst' => $this->zugang->erlaubt(), 'sperre' => $this->lizenz->hat('sperre'), 'mail' => $this->lizenz->hat('mail')],
+			'plus' => ['eingang' => $this->lizenz->hat('eingang'), 'pruefdienst' => $this->zugang->erlaubt(), 'sperre' => $this->lizenz->hat('sperre'), 'mail' => $this->lizenz->hat('mail'),
+				// gepflegte Inhalte (Regelstand, Codelisten) gibt es auch im Test, den externen Prüfdienst nicht
+				'inhalte' => $this->lizenz->hat('pruefdienst')],
 			'plaetze' => ['genutzt' => $this->plaetze->genutzt(), 'grenze' => $grenze, 'ueberschritten' => $this->plaetze->ueberschritten($grenze)],
 			'pruefdienst' => ['an' => $this->einstellungen->pruefdienstAn(), 'test' => $this->zugang->gesperrt(), 'test_freigabe' => $this->zugang->testFreigabe(), 'test_je_tag' => Zugang::TEST_JE_TAG, 'zustimmung' => $this->zustimmung(), 'avv_noetig' => $this->zugang->avvNoetig(), 'avv_grund' => $this->zugang->avvGrund(), 'avv_laeuft' => $this->avvSpeicher->laeuft(), 'schluessel_da' => $this->einstellungen->pruefdienstSchluessel() !== []],
 			'muster_standard' => Ablagepfad::STANDARD,
 			'scan_laeuft' => $this->jobs->has(ScanJob::class, null) || $this->einstellungen->scanStand() > 0,
 			'echter_admin' => $this->gruppen->isAdmin($this->uid()),
+			// Regelstand der lokalen Prüfung: Herkunft, Formate, Neuerungen, Fristen (gratis lesbar, mit Plus aktuell)
+			'regelstand' => $this->regelstand->uebersicht(),
 		]);
 	}
 

@@ -5,7 +5,8 @@
 import type { Auffaelligkeit, BelegStatus, Erkennung, PruefErgebnis, Rolle, Verlauf } from './typen.ts'
 
 import { t } from './l10n.ts'
-import { geld } from './format.ts'
+import { datum, gebietsschema, geld } from './format.ts'
+import { feldName } from './regelstand.ts'
 
 const PROFILE: Record<string, string> = {
 	xrechnung: 'XRechnung',
@@ -95,6 +96,15 @@ export function berichtErgebnis(e: string): { text: string, typ: 'success' | 'wa
 	}
 }
 
+/** „Lieferdatum, Abrechnungszeitraum oder Zeitraum der Position“ in der Sprache des Nutzers */
+function oderListe(namen: string[]): string {
+	try {
+		return new Intl.ListFormat(gebietsschema(), { type: 'disjunction' }).format(namen)
+	} catch {
+		return namen.join(' / ')
+	}
+}
+
 /** Satz zu einer Auffälligkeit des lokalen Schnellchecks. */
 export function auffaelligText(a: Auffaelligkeit, waehrung: string | null): string {
 	const soll = geld(a.soll ?? null, waehrung)
@@ -123,6 +133,16 @@ export function auffaelligText(a: Auffaelligkeit, waehrung: string | null): stri
 	case 'faellig_vor_datum': return t('erechnung', 'The due date is before the invoice date.')
 	case 'iban_pruefziffer': return t('erechnung', 'The check digits of the IBAN {ist} are wrong.', { ist })
 	case 'code_unbekannt': return t('erechnung', 'The code {ist} is not in the official code list for this field.', { ist })
+	case 'version_veraltet': return a.soll
+		? t('erechnung', 'This invoice uses {ist}. It was only accepted until {datum}; since then {soll} applies.', { ist, soll: a.soll, datum: datum(a.datum) })
+		: t('erechnung', 'This invoice uses {ist}. It was only accepted until {datum}.', { ist, datum: datum(a.datum) })
+	case 'version_neu': return a.datum
+		? t('erechnung', 'This invoice uses {ist}, which only applies from {datum}.', { ist, datum: datum(a.datum) })
+		: t('erechnung', 'This invoice uses {ist}, which is not in force yet.', { ist })
+	case 'regel_fehlt': return t('erechnung', '{feld} is missing (rule {regel}).', { feld: oderListe((a.felder ?? [a.feld]).map((f) => feldName(f))), regel: a.regel ?? '' })
+	case 'regel_wert': return t('erechnung', '{feld}: the value {ist} should not be used here (rule {regel}).', { feld: feldName(a.feld), ist, regel: a.regel ?? '' })
+	case 'regel_format': return t('erechnung', '{feld} has an unexpected format: {ist} (rule {regel}).', { feld: feldName(a.feld), ist, regel: a.regel ?? '' })
+	case 'regel_verboten': return t('erechnung', '{feld} should not be present here (rule {regel}).', { feld: feldName(a.feld), regel: a.regel ?? '' })
 	default: return a.code
 	}
 }

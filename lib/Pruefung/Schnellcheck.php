@@ -12,20 +12,38 @@ use OCA\ERechnung\Modell\Betrag;
 use OCA\ERechnung\Modell\Rechnung;
 
 /**
- * Lokale Plausibilitätsprüfung (gratis, ohne Netz): Pflichtangaben, Rechenprobe, Fälligkeit, IBAN-Prüfziffer.
- * Mit Plus zusätzlich die gepflegten Codelisten der EN 16931 (Codelisten, Inhaltspaket vom Lizenzserver, lokal geprüft).
+ * Lokale Plausibilitätsprüfung (gratis, ohne Netz): Pflichtangaben, Rechenprobe, Fälligkeit, IBAN-Prüfziffer, Gültigkeit
+ * der Format-Version am Rechnungsdatum. Pflichtangaben und Versionstabelle kommen aus dem Regelstand (eingebaut; mit Plus
+ * das Paket „regelstand“ mit zusätzlichen XRechnung-Regeln). Mit Plus außerdem die gepflegten Codelisten der EN 16931.
  * Ergebnis heißt überall „Auffälligkeiten“, nie „gültig“ – die Normprüfung macht der Prüfdienst.
  * Jede Auffälligkeit ist ein fester Code mit BT-Nummer und Werten; den Text setzt die Oberfläche in der Sprache des Nutzers.
  *
- * @psalm-type Auffaelligkeit = array{code: string, stufe: 'warnung'|'hinweis', feld: ?string, soll?: ?string, ist?: ?string}
+ * @psalm-type Auffaelligkeit = array{code: string, stufe: 'warnung'|'hinweis', feld: ?string, soll?: ?string, ist?: ?string, regel?: string, felder?: list<string>, datum?: ?string}
  */
 final class Schnellcheck {
 	/** Toleranz je Rechenschritt: 1 Cent (in Zehntausendsteln) */
 	private const TOLERANZ = 100;
+	/**
+	 * Steuerbetrag je Zeile (BT-117): Unter einer Währungseinheit Abweichung ist die Rechnung nach EN 16931 gültig
+	 * (BR-CO-17), z. B. bei Rundung je Position oder Währungen ohne Nachkommastellen. Dann nur ein Hinweis.
+	 */
+	private const TOLERANZ_STEUER = Betrag::SKALA;
 
 	public function __construct(
 		private ?Codelisten $codelisten = null,
+		/** ohne Angabe der eingebaute Stand */
+		private ?Regelstand $regelstand = null,
 	) {
+		$this->regelstand ??= new Regelstand();
+	}
+
+	public function regelstand(): Regelstand {
+		return $this->regelstand ??= new Regelstand();
+	}
+
+	/** Kalendertag JJJJ-MM-TT, den es wirklich gibt (nicht 2026-13-45). */
+	private static function istTag(string $s): bool {
+		return preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $s, $m) === 1 && checkdate((int)$m[2], (int)$m[3], (int)$m[1]);
 	}
 
 	/** @return list<Auffaelligkeit> */
@@ -50,28 +68,16 @@ final class Schnellcheck {
 		if ($e->nurBuchungshilfe()) {
 			$hinweis('nur_buchungshilfe', 'BT-24');
 		}
+		$version = $this->regelstand()->versionHinweis($e, $r->datum);
+		if ($version !== null) {
+			$a[] = $version;
+		}
 
-		// Pflichtangaben
-		$pflicht = [
-			['nummer', 'BT-1', $r->nummer],
-			['datum', 'BT-2', $r->datum],
-			['belegtyp', 'BT-3', $r->belegtyp],
-			['waehrung', 'BT-5', $r->waehrung],
-			['verkaeufer', 'BT-27', $r->verkaeufer['name']],
-			['kaeufer', 'BT-44', $r->kaeufer['name']],
-		];
-		foreach ($pflicht as [$was, $feld, $wert]) {
-			if ($wert === null) {
-				$warnung('fehlt_' . $was, $feld);
-			}
+		// Pflichtangaben und weitere deklarative Regeln (Regelstand: Paket vor eingebautem Stand)
+		foreach ($this->regelstand()->pruefe($r, $e) as $regel) {
+			$a[] = $regel;
 		}
-		if ($r->verkaeufer['ust_id'] === null && $r->verkaeufer['steuernr'] === null && ($r->steuervertreter['ust_id'] ?? null) === null) {
-			$warnung('fehlt_steuerkennung', 'BT-31');
-		}
-		if ($r->positionen === [] && !$e->nurBuchungshilfe()) {
-			$warnung('fehlt_position', 'BG-25');
-		}
-		if ($r->datum !== null && preg_match('/^\d{4}-\d{2}-\d{2}$/D', $r->datum) !== 1) {
+		if ($r->datum !== null && !self::istTag($r->datum)) {
 			$warnung('datum_ungueltig', 'BT-2', null, $r->datum);
 		}
 
@@ -94,6 +100,8 @@ final class Schnellcheck {
 		$bt113 = Betrag::lies($s['vorausbezahlt']) ?? 0;
 		$bt114 = Betrag::lies($s['rundung']) ?? 0;
 		$bt115 = Betrag::lies($s['zahlbetrag']);
+		// XRechnung Extension: über Dritte eingezogene Beträge (BT-DEX-002) kommen zum Zahlbetrag dazu
+		$dritte = $r->drittzahlungen;
 
 		if ($r->positionen !== [] && !$r->positionenGekuerzt && $bt106 !== null) {
 			$summe = 0;
@@ -109,6 +117,10 @@ final class Schnellcheck {
 					break;
 				}
 				$summe += $n;
+				if (abs($summe) > Betrag::SUMME_MAX) {
+					$lesbar = false;
+					break;
+				}
 			}
 			if ($lesbar && abs($summe - $bt106) > self::TOLERANZ) {
 				$warnung('summe_positionen', 'BT-106', Betrag::zweiStellen($summe), Betrag::zweiStellen($bt106));
@@ -120,8 +132,8 @@ final class Schnellcheck {
 		if ($bt109 !== null && $bt112 !== null && abs($bt109 + $bt110 - $bt112) > self::TOLERANZ) {
 			$warnung('summe_brutto', 'BT-112', Betrag::zweiStellen($bt109 + $bt110), Betrag::zweiStellen($bt112));
 		}
-		if ($bt112 !== null && $bt115 !== null && abs($bt112 - $bt113 + $bt114 - $bt115) > self::TOLERANZ) {
-			$warnung('summe_zahlbetrag', 'BT-115', Betrag::zweiStellen($bt112 - $bt113 + $bt114), Betrag::zweiStellen($bt115));
+		if ($bt112 !== null && $bt115 !== null && abs($bt112 - $bt113 + $bt114 + $dritte - $bt115) > self::TOLERANZ) {
+			$warnung('summe_zahlbetrag', 'BT-115', Betrag::zweiStellen($bt112 - $bt113 + $bt114 + $dritte), Betrag::zweiStellen($bt115));
 		}
 
 		// Steueraufstellung
@@ -139,11 +151,15 @@ final class Schnellcheck {
 				}
 				$summeSteuer += $betrag;
 				$summeBasis += $basis;
-				if ($satz !== null) {
+				if (abs($summeSteuer) > Betrag::SUMME_MAX || abs($summeBasis) > Betrag::SUMME_MAX) {
+					$lesbar = false;
+					break;
+				}
+				if ($satz !== null && abs($satz) <= 1000 * Betrag::SKALA) {
 					// basis × satz / 100, beide in Zehntausendsteln (Gleitkomma nur für dieses eine Produkt, Ergebnis gerundet)
 					$genau = Betrag::runde2((int)round((float)$basis * (float)$satz / (100.0 * Betrag::SKALA)));
 					if (abs($genau - $betrag) > self::TOLERANZ) {
-						$warnung('steuer_zeile', 'BT-117', Betrag::zweiStellen($genau), Betrag::zweiStellen($betrag));
+						$a[] = ['code' => 'steuer_zeile', 'stufe' => abs($genau - $betrag) < self::TOLERANZ_STEUER ? 'hinweis' : 'warnung', 'feld' => 'BT-117', 'soll' => Betrag::zweiStellen($genau), 'ist' => Betrag::zweiStellen($betrag)];
 					}
 				}
 			}
